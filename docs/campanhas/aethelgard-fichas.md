@@ -21,6 +21,21 @@ Fera do Norte · Anão · Lobo do Mar
 
 <div class="fj-card" markdown>
 
+## Otto Dedo-Duro
+
+Templário · Humano · Sacerdote
+{ .epigrafe }
+
+![Retrato de Otto](../assets/images/aethelgard/grupo/otto.webp){ .fj-retrato loading=lazy }
+
+[Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/otto-nivel-1.pdf)
+
+**Nível 1.** Feita em 29/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/otto-nivel-1.pdf). Veio do Funil. Atributos: 14, 14, 12, 8, 9, 12. Ambicioso (humano): avanço Atributos, +2 em Sabedoria (9 vira 11). PV 12: 8 do nível 0 (7 no dado + 1 de Constituição) + 4 no d8. Antecedente Trombadinha. Bem · Ordem. Preces: Palavra de Cura, Escudo da Fé e Orientação. Divindade: Woltander, por devoção (fora do gerador). Equipamento comprado com 195 po; sobraram 44.
+
+</div>
+
+<div class="fj-card" markdown>
+
 ## Sarrath
 
 O Desperto · Draconato · Empíreo

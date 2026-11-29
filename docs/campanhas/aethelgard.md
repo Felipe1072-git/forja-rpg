@@ -68,7 +68,7 @@ Deus da justiça, da luz e do sol nascente.
 
 **Símbolo.** Uma espada de ponta para baixo, cravada no horizonte, com o sol nascendo atrás do guarda-mão.
 
-**Bênção menor (nível 1).** Sua espada brilha como uma tocha quando você quiser.
+**Bênção menor (nível 1).** Sua arma brilha como uma tocha quando você quiser.
 
 **Bênção maior (nível 5).** **Arma Sagrada.** Pessoal, 10 rodadas. Seus ataques com arma causam +1d6 de dano radiante. Custo 2.
 

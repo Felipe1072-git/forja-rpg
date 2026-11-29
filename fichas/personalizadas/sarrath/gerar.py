@@ -100,7 +100,7 @@ MARCAS = [
 # Woltander: deus da campanha Aethelgard (docs/campanhas/aethelgard.md). Não está no gerador.
 WOLTANDER = [
     ('Domínio: Luz', 'Vantagem em testes para perceber o escondido e para resistir a cegueira.'),
-    ('Bênção menor', 'Sua espada brilha como uma tocha quando você quiser.'),
+    ('Bênção menor', 'Sua arma brilha como uma tocha quando você quiser.'),
     ('Responsabilidades (devoção)', 'Nunca minta a uma autoridade justa. Abrigue quem pedir.'),
     ('Se quebrar uma','Perde as bênçãos e 2 de Sanidade máxima até cumprir a penitência que o Mestre der.'),
 ]
