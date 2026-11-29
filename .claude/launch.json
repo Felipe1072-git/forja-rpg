@@ -14,6 +14,18 @@
       "port": 8000
     },
     {
+      "name": "forja-site-2",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "mkdocs",
+        "serve",
+        "-a",
+        "127.0.0.1:8020"
+      ],
+      "port": 8020
+    },
+    {
       "name": "fichas-build",
       "runtimeExecutable": "python",
       "runtimeArgs": [

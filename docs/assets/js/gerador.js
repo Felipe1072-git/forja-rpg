@@ -303,7 +303,8 @@
       extras.push({ titulo: 'Constelação', itens: [`<b>${md(nome)}</b> (cosmo: ${md(cosmo.toLowerCase())}). ${md(traco)}`] });
     }
     // Marca (Aberração): a primeira Marca, no nível 1; o efeito só vale desperto.
-    if (t['Marca'] && pj.nivel >= 1) {
+    // O Empíreo também tem tabela Marca, mas só com o nome (veja Marcas, mais abaixo).
+    if (t['Marca'] && pj.nivel >= 1 && !temDons(pj.classe)) {
       const [nome, sinal, desperto] = um(t['Marca']);
       extras.push({ titulo: 'Marca', itens: [`<b>${md(nome)}.</b> Sinal: ${md(sinal)} Desperto: ${md(desperto)}`] });
     }

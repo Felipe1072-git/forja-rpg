@@ -1,0 +1,50 @@
+# Fichas do Grupo
+
+As fichas dos personagens de Aethelgard, para revisar entre as sessões. Cada nível ganha uma ficha nova; as antigas ficam aqui.
+
+**Escolhas.** Cada nível anota o que a ficha não mostra: o que foi rolado, o que foi escolhido e o que o Mestre decidiu. Ao subir de nível, acrescente o nível novo no topo.
+
+<div class="fj-card" markdown>
+
+## Harbek
+
+Fera do Norte · Anão · Lobo do Mar
+{ .epigrafe }
+
+![Retrato de Harbek](../assets/images/aethelgard/grupo/harbek.webp){ .fj-retrato loading=lazy }
+
+[Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/harbek-nivel-1.pdf)
+
+**Nível 1.** Feita em 16/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/harbek-nivel-1.pdf). Antecedente Guarda. Neutro · Caos. Habilidades: Parede de Escudos, Machado Arremessado e Grito de Guerra. PV 11.
+
+</div>
+
+<div class="fj-card" markdown>
+
+## Sarrath
+
+O Desperto · Draconato · Empíreo
+{ .epigrafe }
+
+![Retrato de Sarrath](../assets/images/aethelgard/grupo/sarrath.webp){ .fj-retrato loading=lazy }
+
+[Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/sarrath-nivel-1.pdf)
+
+**Nível 1.** Feita em 29/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/sarrath-nivel-1.pdf). Atributos rolados em ordem: 11, 9, 11, 18, 10, 10. Despertar: +1 em Força e +3 em Constituição. PV 19: 7 do nível 0 + 10 no d12 + 2 de Constituição. Linhagem: fogo. Origem 3. Marcas 2 e 14, roladas na mesa (as que o gerador sorteou não valem). Divindade: Woltander. Equipamento por compra livre, com 30 po guardados. Movimento 3: Força 12, abaixo dos 13 da cota de anéis e do escudo de torre.
+
+</div>
+
+<div class="fj-card" markdown>
+
+## Wizzle Quebra-Ossos
+
+Aprendiz · Gnomo · Mago
+{ .epigrafe }
+
+![Retrato de Wizzle](../assets/images/aethelgard/grupo/wizzle.webp){ .fj-retrato loading=lazy }
+
+[Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/wizzle-nivel-1.pdf)
+
+**Nível 1.** Feita em 16/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/wizzle-nivel-1.pdf). Antecedente Trombadinha. Neutro · Ordem. Magias preparadas: Mão Mágica, Enfeitiçar Pessoa, Bola de Fogo e Contramágica; Ilusão vem do gnomo. PV 10, decisão do Mestre: 4 do nível 0 + d4 do nível 1, arredondado para 10.
+
+</div>

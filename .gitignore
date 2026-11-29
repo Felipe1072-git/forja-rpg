@@ -2,6 +2,8 @@
 *.pdf
 # exceção: as fichas do Forja RPG geradas por fichas/gerar_fichas.py
 !docs/assets/fichas/*.pdf
+# exceção: as fichas do grupo de cada campanha, uma por nível (fichas/personalizadas/publicar.py)
+!docs/assets/campanhas/**/*.pdf
 
 # notas do Mestre das campanhas (spoilers): nunca publicar
 *-mestre.md
@@ -9,6 +11,10 @@
 # build do MkDocs e das fichas
 site/
 fichas/build/
+fichas/personalizadas/*/build/
+fichas/personalizadas/*/ficha-*.html
+# nomes dos jogadores das fichas personalizadas (o repositório é público)
+fichas/personalizadas/jogadores.json
 
 # sistema
 .DS_Store

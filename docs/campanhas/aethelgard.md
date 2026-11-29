@@ -132,6 +132,8 @@ Mapa de [Dyson Logos](https://dysonlogos.com).
 
 **Como se conheceram.** Nas fazendas de Java.
 
+**Fichas.** As fichas de cada um, nível por nível, ficam em [Fichas do Grupo](aethelgard-fichas.md).
+
 **Nível 1.** Um draconato paladino, um gnomo mago, um humano sacerdote e um anão ferreiro de guerra. Um lobo do mar chega na próxima sessão.
 
 ## Para Onde Agora?

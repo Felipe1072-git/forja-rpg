@@ -325,6 +325,51 @@
   margin: 0.4em 0 0.4em;
 }
 
+/* retrato colorido de um personagem do grupo (marcado com { .fj-retrato }):
+   canto direito do cartão, como o da ancestralidade, mas sem inverter no tema
+   escuro (é colorido): lá ganha um fundo claro */
+.md-typeset .fj-card:has(img.fj-retrato) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 1em;
+}
+
+.md-typeset .fj-card:has(img.fj-retrato) > * {
+  grid-column: 1 / -1;
+}
+
+/* título, epígrafe e o link da ficha atual ao lado do retrato */
+.md-typeset .fj-card:has(img.fj-retrato) > h2,
+.md-typeset .fj-card:has(img.fj-retrato) > .epigrafe,
+.md-typeset .fj-card:has(img.fj-retrato) > p:has(> a:only-child) {
+  grid-column: 1;
+}
+
+.md-typeset .fj-card:has(img.fj-retrato) > p:has(> a:only-child) {
+  align-self: start;
+  font-weight: 700;
+}
+
+.md-typeset .fj-card > p:has(> img.fj-retrato) {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: start;
+  margin: 0.4em 0;
+}
+
+.md-typeset img.fj-retrato {
+  display: block;
+  width: min(8rem, 30vw);
+  height: auto;
+}
+
+[data-md-color-scheme="slate"] .md-typeset img.fj-retrato {
+  background: #f4efe4;
+  border-radius: 0.5rem;
+  padding: 0.3rem;
+}
+
 /* recorte colorido de um mapa (marcado com { .fj-recorte }): à direita do texto,
    com moldura; não inverte no tema escuro, porque é colorido */
 .md-typeset img.fj-recorte {
