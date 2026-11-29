@@ -27,6 +27,10 @@ Tudo no jogo usa estas quatro faixas:
 | Longe | 7 a 12 casas |
 | Muito longe | 13 casas ou mais (até onde a vista alcança) |
 
+![Um guerreiro numa estrada de lajes: um goblin colado nele (adjacente, 1 casa), um orc correndo a poucos passos (perto, 2 a 6 casas), um arqueiro goblin numa ruína mais adiante (longe, 7 a 12 casas) e uma torre com um dragão no horizonte (muito longe, 13 casas ou mais)](../assets/images/jogo/distancias.webp){ .fj-arte .fj-arte-cena loading=lazy }
+
+*Perto é até onde você chega com um movimento de 6 casas; longe, com dois.*
+
 ## ÁREAS
 
 Efeitos em área cobrem um quadrado de casas centrado num ponto ou em você.
@@ -36,6 +40,8 @@ Efeitos em área cobrem um quadrado de casas centrado num ponto ou em você.
 | Pequena | 3 × 3 | 1 casa ao redor do centro |
 | Média | 5 × 5 | 2 casas ao redor do centro |
 | Grande | 9 × 9 | 4 casas ao redor do centro |
+
+![Vista de cima de um piso de lajes, cada laje uma casa: em volta da laje do impacto, um quadrado queimado de 3 × 3 (área pequena), um hachurado de 5 × 5 (média) e um pontilhado de 9 × 9 (grande)](../assets/images/jogo/areas.webp){ .fj-arte-mapa width=520 loading=lazy }
 
 **Exemplo.** Uma Bola de Fogo em área média, lançada a longe, atinge um quadrado de 5 × 5 casas em qualquer ponto entre 7 e 12 casas de você.
 

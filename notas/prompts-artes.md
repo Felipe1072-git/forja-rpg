@@ -366,6 +366,8 @@ No text, no letters, no numbers, no labels, no arrows, no signature, no watermar
 
 **Se o Gemini errar a contagem de lajes** (comum em grades), peça na mesma conversa: "Keep the same style, but make the grid exactly 11 by 11 flagstones, and the three zones exactly 3 by 3, 5 by 5 and 9 by 9, all centered on the middle stone." Se mesmo assim não fechar, a arte de áreas pode virar um diagrama desenhado à mão em SVG, com a grade exata.
 
+**Feitas e no site** (29/11/2026). As duas saíram do Gemini e foram editadas com Pillow antes do WebP: na de distâncias, o arqueiro foi espelhado para mirar no guerreiro e ganhou uma faixa de rótulos em cima (nome da faixa e casas, fonte Bookman Old Style); na de áreas, a grade veio com o anel grande em 7 × 7 e foi remontada em 9 × 9 (o miolo 5 × 5 original, casas pontilhadas copiadas do anel, linhas redesenhadas) com as três cotas embaixo. Se gerar de novo, confira a contagem antes de pôr no site.
+
 ## NPCs de Campanha
 
 Retratos para as folhas de "Quem É Quem" que o Mestre mostra aos jogadores. Escolha a proporção **1:1** no Gemini. Use uma conversa nova para cada vila, com o prompt abaixo na primeira e depois "Same style, same rules. Next:" + a linha.
