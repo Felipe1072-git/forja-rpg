@@ -47,12 +47,16 @@ plugins:
 hooks:
   - hooks/forja.py
   - hooks/gerador.py
+  - hooks/classes.py
+  - hooks/habilidades.py
 
 extra_css:
   - assets/css/forja.css
 
 extra_javascript:
   - assets/js/gerador.js
+  - assets/js/classes.js
+  - assets/js/habilidades.js
 
 markdown_extensions:
   - tables

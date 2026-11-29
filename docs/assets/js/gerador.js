@@ -1320,6 +1320,16 @@
     const montar = iniciarMontar($('g-montar'));
     const irPara = (aba) => raiz.querySelector(`.fj-g-abas button[data-aba="${aba}"]`).click();
 
+    // Vindo de uma página de classe ("Criar personagem com esta classe"): ?classe=Nome
+    // abre o Montar com a classe escolhida (e deixa ela marcada no Aleatório).
+    const pedida = new URLSearchParams(location.search).get('classe');
+    const iPedida = D.classes.findIndex((c) => c.nome === pedida);
+    if (iPedida >= 0) {
+      $('g-classe').value = String(iPedida);
+      montar.carregarEstado({ classe: D.classes[iPedida].nome });
+      irPara('montar');
+    }
+
     function opcoes() {
       const v = (id) => $(id).value;
       return {
