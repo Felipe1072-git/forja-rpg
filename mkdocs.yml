@@ -125,6 +125,7 @@ nav:
       - Cronomante: classes/cronomante.md
       - Transmutador: classes/transmutador.md
       - Cavaleiro Astral: classes/cavaleiro-astral.md
+      - Aberração: classes/aberracao.md
   - Habilidades:
     - habilidades/index.md
     - Criando Habilidades: habilidades/criando.md

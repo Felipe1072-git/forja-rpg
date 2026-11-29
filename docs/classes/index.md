@@ -60,6 +60,7 @@ Classes estranhas, raras ou poderosas demais para todo mundo. Ficam fora do Pers
 | Cronomante | d6 | Inteligência ou Sabedoria | Adaga, besta leve, bordão | Nenhuma |
 | Transmutador | d8 | Inteligência | Todas as corpo a corpo | Leves e médias |
 | Cavaleiro Astral | d10 | Força ou Sabedoria | Simples | Só a armadura sagrada |
+| Aberração | d8 | Sabedoria | Simples | Leves |
 
 **Vocação.** Toda classe tem uma vocação: um talento simples, sem Mana, que mostra para o que o personagem nasceu. Ela vale desde o nível 0 e nunca se perde.
 

@@ -78,6 +78,14 @@ def _classe(docs, rel, exoticas):
             titulos = [l[1:4] for l in tab[1:]]
         elif re.match(r'^d\d+$', cab[0]) and cab[1] not in ('Habilidade', 'Magia'):
             tabelas[cab[1]] = [l[1:] for l in tab[1:]]
+        # Aberração: | d20 | Habilidade | Custo | Efeito | Desperto |, sem melhorias. As duas colunas
+        # viram um efeito só, e o avanço Melhoria some (não há melhorias para escolher).
+        if cab[0] == 'd20' and cab[1] == 'Habilidade' and cab[3:] == ['Efeito', 'Desperto']:
+            colunas = ['Efeito', '', '', '']
+            for linha in tab[1:]:
+                if len(linha) >= 5:
+                    habilidades.append({'nome': linha[1], 'custo': linha[2],
+                                        'partes': [linha[3] + ' **Desperto:** ' + linha[4], '', '', '']})
         if cab[0] == 'd20' and len(cab) >= 7 and cab[1] in ('Habilidade', 'Magia'):
             colunas = cab[3:]
             # Arcanista Selvagem: colunas Normal, Forte, Lendário e Desastre, sem melhorias. Viram um

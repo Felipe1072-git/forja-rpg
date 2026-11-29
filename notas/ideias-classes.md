@@ -6,10 +6,6 @@ Lista do autor (24/11/2026) para fazer com calma, uma por vez. Todas seriam clas
 
 Elementalista do gelo, separado do Dobrador Elemental. Dois caminhos dentro da classe: o **cavaleiro de gelo** (guerreiro, corpo a corpo) e o **feiticeiro de gelo** (criomante, à distância). O jogador escolhe qual seguir.
 
-## Aberração
-
-Classe lovecraftiana, no clima de Darkest Dungeon: o personagem é ou vira uma aberração.
-
 ## Nobre
 
 Mais fraca em combate, mas com outros benefícios ao longo da progressão. Pensada para campanhas de outro foco (intriga, política).

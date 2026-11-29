@@ -24,6 +24,8 @@
 
   const d = (n) => 1 + Math.floor(Math.random() * n);
   const um = (lista) => lista[Math.floor(Math.random() * lista.length)];
+  // Classe que paga habilidades com Sanidade em vez de Mana (Aberração).
+  const semMana = (c) => (c.regras || []).some(([n]) => n === 'Sem Mana');
   const mod = (v) => Math.floor((v - 10) / 2);
   const sinal = (n) => (n >= 0 ? '+' + n : String(n));
   const embaralhar = (l) => { const c = l.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
@@ -280,6 +282,11 @@
       const [nome, cosmo, traco] = um(t['Constelação']);
       extras.push({ titulo: 'Constelação', itens: [`<b>${md(nome)}</b> (cosmo: ${md(cosmo.toLowerCase())}). ${md(traco)}`] });
     }
+    // Marca (Aberração): a primeira Marca, no nível 1; o efeito só vale desperto.
+    if (t['Marca'] && pj.nivel >= 1) {
+      const [nome, sinal, desperto] = um(t['Marca']);
+      extras.push({ titulo: 'Marca', itens: [`<b>${md(nome)}.</b> Sinal: ${md(sinal)} Desperto: ${md(desperto)}`] });
+    }
     if (t['Assunto inacabado']) extras.push({ titulo: 'Assunto inacabado', itens: [md(um(t['Assunto inacabado'])[0])] });
     if (pj.nivel < 1) return extras;
     // Caprichos (Arcanista Selvagem): um por magia, sorteado na hora em que ela é aprendida.
@@ -517,6 +524,8 @@
     if (pj.nivel >= 1) {
       pj.mana = BASES[pj.classe.base].mana * pj.nivel + m[ip];
       pj.cd = 10 + m[ip];
+      // Classe sem Mana (Aberração): a Mana do nível vira Sanidade extra, sem o mod. do atributo principal.
+      if (semMana(pj.classe)) { pj.sanidade += BASES[pj.classe.base].mana * pj.nivel; pj.mana = null; }
     }
   }
 
@@ -1367,7 +1376,7 @@
         <p class="fj-g-sub">${esc(pj.anc.nome)} · ${esc(c.nome)} de nível ${pj.nivel}${pj.titulo ? ' · ' + esc(pj.titulo) : ''}</p>
         <p><b>Antecedente:</b> ${esc(pj.antecedente[0])} (vantagem para ${esc(pj.antecedente[1])}) · <b>Tendência:</b> ${esc(pj.tendencia)}${pj.nivel >= 1 ? ' · <b>Atributo principal:</b> ' + esc(pj.principal) : ''}</p>
         <p>${linhaAtributos(pj)}</p>
-        <p><b>PV</b> ${pj.pv} · <b>CA</b> ${pj.ca} · <b>Sanidade</b> ${pj.sanidade}${pj.nivel >= 1 ? ` · <b>Mana</b> ${pj.mana} · <b>CD</b> ${pj.cd} · <b>Mana extra máx.</b> ${pj.nivel}` : ''} · <b>Movimento</b> ${pj.movimento} casas · <b>Dado de vida</b> d${c.base}</p>
+        <p><b>PV</b> ${pj.pv} · <b>CA</b> ${pj.ca} · <b>Sanidade</b> ${pj.sanidade}${pj.nivel >= 1 ? (pj.mana === null ? ` · <b>CD</b> ${pj.cd} · <b>Escalonamento máx.</b> ${pj.nivel}` : ` · <b>Mana</b> ${pj.mana} · <b>CD</b> ${pj.cd} · <b>Mana extra máx.</b> ${pj.nivel}`) : ''} · <b>Movimento</b> ${pj.movimento} casas · <b>Dado de vida</b> d${c.base}</p>
         ${voc ? `<p><b>Vocação, ${esc(voc[0])}.</b> ${md(voc[1])}</p>` : ''}
         ${pj.nivel >= 1 && regras ? `<details><summary>Regras da classe</summary>${regras}</details>` : ''}
         ${pj.extras.map((e) => `<p><b>${esc(e.titulo)}:</b></p><ul>${e.itens.map((i) => '<li>' + i + '</li>').join('')}</ul>`).join('')}
@@ -1437,7 +1446,7 @@
     const voc = vocacao(c);
     const caixas = ATR.map((a, i) => `<div class="caixa"><b>${a}</b><span>${pj.atr[i]}</span><small>${sinal(mod(pj.atr[i]))}</small></div>`).join('');
     const nums = [['PV', pj.pv], ['CA', pj.ca], ['Sanidade', pj.sanidade]]
-      .concat(pj.nivel >= 1 ? [['Mana', pj.mana], ['CD', pj.cd], ['Mana extra', pj.nivel]] : [['Movimento', pj.movimento + ' casas'], ['Dado de vida', 'd' + c.base], ['Nível', 0]])
+      .concat(pj.nivel >= 1 ? (pj.mana === null ? [['CD', pj.cd], ['Escalonamento', pj.nivel], ['Desperto em', Math.floor(pj.sanidade / 2)]] : [['Mana', pj.mana], ['CD', pj.cd], ['Mana extra', pj.nivel]]) : [['Movimento', pj.movimento + ' casas'], ['Dado de vida', 'd' + c.base], ['Nível', 0]])
       .map(([t, v]) => `<div class="caixa"><b>${t}</b><span>${v}</span></div>`).join('');
     const habs = linhasHabilidades(pj).map((t) => `<tr><td>${t.nome}</td><td>${esc(t.custo)}</td><td>${t.efeito}</td></tr>`).join('');
     const coluna = temDons(c) ? 'Dom' : 'Habilidade';
