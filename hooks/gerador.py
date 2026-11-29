@@ -78,6 +78,13 @@ def _classe(docs, rel, exoticas):
             titulos = [l[1:4] for l in tab[1:]]
         elif re.match(r'^d\d+$', cab[0]) and cab[1] not in ('Habilidade', 'Magia'):
             tabelas[cab[1]] = [l[1:] for l in tab[1:]]
+        # Criomante: | d20 | Habilidade | Custo | Cavaleiro | Feiticeiro |, sem melhorias: cada versão é
+        # uma coluna (como os elementos do Dobrador), e o avanço Outra versão dá a outra coluna.
+        if cab[0] == 'd20' and cab[1] == 'Habilidade' and cab[3:] == ['Cavaleiro', 'Feiticeiro']:
+            colunas = ['Cavaleiro', 'Feiticeiro']
+            for linha in tab[1:]:
+                if len(linha) >= 5:
+                    habilidades.append({'nome': linha[1], 'custo': linha[2], 'partes': [linha[3], linha[4], '', '']})
         # Aberração: | d20 | Habilidade | Custo | Efeito | Desperto |, sem melhorias. As duas colunas
         # viram um efeito só, e o avanço Melhoria some (não há melhorias para escolher).
         if cab[0] == 'd20' and cab[1] == 'Habilidade' and cab[3:] == ['Efeito', 'Desperto']:

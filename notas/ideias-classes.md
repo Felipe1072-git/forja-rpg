@@ -2,10 +2,6 @@
 
 Lista do autor (24/11/2026) para fazer com calma, uma por vez. Todas seriam classes exóticas, já que as 20 do d20 estão fechadas. Nada aqui é regra ainda.
 
-## Cavaleiro de Gelo / Criomante
-
-Elementalista do gelo, separado do Dobrador Elemental. Dois caminhos dentro da classe: o **cavaleiro de gelo** (guerreiro, corpo a corpo) e o **feiticeiro de gelo** (criomante, à distância). O jogador escolhe qual seguir.
-
 ## Nobre
 
 Mais fraca em combate, mas com outros benefícios ao longo da progressão. Pensada para campanhas de outro foco (intriga, política).

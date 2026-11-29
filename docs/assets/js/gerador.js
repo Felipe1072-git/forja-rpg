@@ -62,12 +62,32 @@
     return Object.assign({}, anc, { tracos });
   }
   function tracoHTML([t, x, origem]) { return `<p><b>${esc(t)}${origem ? ' (' + esc(origem) + ')' : ''}.</b> ${md(x)}</p>`; }
+  // Regras que vão para a ficha: sem a vocação e, numa classe de dois caminhos (Criomante),
+  // só a regra do caminho do atributo principal ("Força: Cavaleiro de Gelo. Inteligência: ...").
+  function regrasDaFicha(pj) {
+    const c = pj.classe;
+    const caminhos = regraDe(c, 'Dois caminhos');
+    const fora = [];
+    if (caminhos) {
+      fora.push('Dois caminhos');
+      for (const m of caminhos[1].matchAll(/(\p{Lu}\p{Ll}+): ([^.]+)\./gu)) if (m[1] !== pj.principal) fora.push(m[2]);
+    }
+    return c.regras.filter(([t]) => !t.startsWith('Vocação') && !fora.includes(t));
+  }
+
   function regraDe(classe, prefixo) { return classe.regras.find(([t]) => t.startsWith(prefixo)); }
   function vocacao(classe) { const r = regraDe(classe, 'Vocação'); return r ? [r[0].replace('Vocação: ', ''), r[1]] : null; }
   function exigeDivindade(classe) {
     return classe.regras.some(([t, txt]) => (t === 'Divindade' && txt.startsWith('Obrigatória')) || t === 'Demônio interior');
   }
   function temColunas(classe) { return classe.colunas.length > 0 && classe.colunas[0] !== 'Efeito'; }
+  // Dobrador: quatro elementos, um sorteado. Criomante: duas versões, a do caminho (atributo principal).
+  function colunaInicial(classe, principal) {
+    if (!temColunas(classe)) return 0;
+    if (classe.colunas.length === 2) return Math.max(0, classe.atributos.indexOf(principal));
+    return d(classe.colunas.length) - 1;
+  }
+  function outraColuna(classe) { return classe.colunas.length === 2 ? 'Outra versão: ' : 'Outro elemento: '; }
   function temDados(texto) { return /\d+d\d+/.test(texto); }
 
   // ---------------------------------------------------------------- Dons (Empíreo)
@@ -244,7 +264,7 @@
   function novoPersonagem(op) {
     const m = estadoAleatorio(op);
     const classe = D.classes.find((c) => c.nome === m.classe);
-    if (m.nivel >= 1) { m.elemento = temColunas(classe) ? d(4) - 1 : 0; preencherHabilidades(m, classe); }
+    if (m.nivel >= 1) { m.elemento = colunaInicial(classe, m.principal); preencherHabilidades(m, classe); }
     const pj = personagemDoEstado(m, op.sortear !== false);
     pj.estado = m;
     return pj;
@@ -360,7 +380,7 @@
     if (temDons(c)) return [['atributos', 1]].filter(([t]) => !usados.includes(t));
     const livres = permitidas(c, pj.tipoMorto).filter((i) => !pj.habilidades.some((h) => h.i === i));
     if (livres.length) op.push(['nova', 35]);
-    const podeMelhorar = pj.habilidades.some((h) => temColunas(c) ? h.colunas.length < 4
+    const podeMelhorar = pj.habilidades.some((h) => temColunas(c) ? h.colunas.length < c.colunas.length
       : c.habilidades[h.i].partes.slice(1).some((p, k) => p && !h.melhorias.includes(k)));
     if (podeMelhorar) op.push(['melhoria', 25]);
     if (pj.habilidades.some((h) => temDados(c.habilidades[h.i].partes.join(' ')))) op.push(['dado', 12]);
@@ -401,7 +421,7 @@
       if (!h) return 'Melhoria: ' + nomeHab(e.i) + ' (você não tem essa habilidade)';
       if (temColunas(c)) {
         if (!h.colunas.includes(e.col)) h.colunas.push(e.col);
-        return 'Outro elemento: ' + nomeHab(e.i) + ' (' + c.colunas[e.col] + ')';
+        return outraColuna(c) + nomeHab(e.i) + ' (' + c.colunas[e.col] + ')';
       }
       if (!h.melhorias.includes(e.k)) h.melhorias.push(e.k);
       const nm = (c.habilidades[e.i].partes[e.k + 1].match(/\*\*(.+?):?\*\*/) || [, 'melhoria'])[1].replace(/:$/, '');
@@ -433,10 +453,10 @@
     }
     if (tipo === 'melhoria') {
       if (temColunas(c)) {
-        const h = um(pj.habilidades.filter((x) => x.colunas.length < 4));
-        const col = um([0, 1, 2, 3].filter((x) => !h.colunas.includes(x)));
+        const h = um(pj.habilidades.filter((x) => x.colunas.length < c.colunas.length));
+        const col = um(c.colunas.map((_, x) => x).filter((x) => !h.colunas.includes(x)));
         h.colunas.push(col);
-        return 'Outro elemento: ' + limpo(c.habilidades[h.i].nome) + ' (' + c.colunas[col] + ')';
+        return outraColuna(c) + limpo(c.habilidades[h.i].nome) + ' (' + c.colunas[col] + ')';
       }
       const cand = pj.habilidades.filter((h) => c.habilidades[h.i].partes.slice(1).some((p, k) => p && !h.melhorias.includes(k)));
       const h = um(cand);
@@ -562,7 +582,9 @@
     if (/^\d+$/.test(custo)) custo = String(parseInt(custo, 10) + h.melhorias.filter((k) => !/^\*\*Domínio/.test(hab.partes[k + 1])).length);
     let efeito;
     if (temColunas(c)) {
-      efeito = h.colunas.map((col) => '<b>' + c.colunas[col] + ':</b> ' + md(comDados(hab.partes[col], h.dados))).join('<br>');
+      // Criomante: a versão do outro caminho custa 1 a mais.
+      const doCaminho = c.colunas.length === 2 ? colunaInicial(c, pj.principal) : null;
+      efeito = h.colunas.map((col) => '<b>' + c.colunas[col] + (doCaminho !== null && col !== doCaminho && /^\d+$/.test(custo) ? ' (custo ' + (parseInt(custo, 10) + 1) + ')' : '') + ':</b> ' + md(comDados(hab.partes[col], h.dados))).join('<br>');
     } else {
       efeito = md(comDados(hab.partes[0], h.dados));
       h.melhorias.slice().sort().forEach((k) => { efeito += '<br>' + md(hab.partes[k + 1]); });
@@ -634,8 +656,8 @@
     }
     if (t === 'melhoria') {
       if (temColunas(c)) {
-        const h = um(pj.habilidades.filter((x) => x.colunas.length < 4));
-        return { tipo: 'melhoria', i: h.i, col: um([0, 1, 2, 3].filter((x) => !h.colunas.includes(x))) };
+        const h = um(pj.habilidades.filter((x) => x.colunas.length < c.colunas.length));
+        return { tipo: 'melhoria', i: h.i, col: um(c.colunas.map((_, x) => x).filter((x) => !h.colunas.includes(x))) };
       }
       const h = um(pj.habilidades.filter((x) => c.habilidades[x.i].partes.slice(1).some((p, k) => p && !x.melhorias.includes(k))));
       return { tipo: 'melhoria', i: h.i, k: um([0, 1, 2].filter((k) => c.habilidades[h.i].partes[k + 1] && !h.melhorias.includes(k))) };
@@ -714,7 +736,7 @@
       pj.divindade = D.divindades.find((x) => x.nome === m.divindade) || null;
     }
 
-    if (m.elemento == null) m.elemento = temColunas(classe) ? d(4) - 1 : 0;
+    if (m.elemento == null) m.elemento = colunaInicial(classe, pj.principal);
     pj.elemento = m.elemento;
     if (temTipos(classe) && !classe.tipos.some((x) => x.nome === m.tipoMorto)) m.tipoMorto = sortearTipoMorto(classe);
     pj.tipoMorto = temTipos(classe) ? m.tipoMorto : null;
@@ -929,7 +951,7 @@
           <div class="fj-g-acoes"><button type="button" data-acao="sortear-desp">🎲 Sortear os que faltam</button></div>
         </div>` : ''}
         ${M.nivel >= 1 && !temDons(c) ? `<div class="fj-g-passo"><h3>4. Habilidades <small>(passe o mouse para ler o efeito)</small></h3>
-          <p><small>As ${n} primeiras são as iniciais. Cada habilidade a mais${temColunas(c) ? ' e cada elemento a mais' : ' e cada melhoria'} gasta um avanço.</small></p>
+          <p><small>As ${n} primeiras são as iniciais. Cada habilidade a mais${temColunas(c) ? (c.colunas.length === 2 ? ' e cada versão a mais' : ' e cada elemento a mais') : ' e cada melhoria'} gasta um avanço.</small></p>
           ${resumo}<div class="fj-g-aviso" hidden></div>
           <div class="fj-g-habs">${habs}</div>
           <div class="fj-g-acoes"><button type="button" data-acao="sortear-habs">Sortear as iniciais que faltam</button></div>
@@ -1035,7 +1057,7 @@
       const descreve = (e) => {
         const nh = e.i != null && c.habilidades[e.i] ? limpo(c.habilidades[e.i].nome) : '';
         if (e.tipo === 'nova') return 'Nova habilidade: ' + nh;
-        if (e.tipo === 'melhoria') return (temColunas(c) ? 'Outro elemento: ' : 'Melhoria: ') + nh;
+        if (e.tipo === 'melhoria') return (temColunas(c) ? outraColuna(c) : 'Melhoria: ') + nh;
         if (e.tipo === 'dado') return '+1 dado: ' + nh;
         return { atributos: 'Atributos', vigor: 'Vigor', treino: 'Treino' }[e.tipo] || e.tipo;
       };
@@ -1363,7 +1385,7 @@
     const voc = vocacao(c);
     const habs = linhasHabilidades(pj).map((t) => `<tr><td>${t.nome}</td><td>${esc(t.custo)}</td><td>${t.efeito}</td></tr>`).join('');
     const coluna = temDons(c) ? 'Dom' : 'Habilidade';
-    const regras = c.regras.filter(([t]) => !t.startsWith('Vocação')).map(([t, x]) => `<p><b>${esc(t)}.</b> ${md(x)}</p>`).join('');
+    const regras = regrasDaFicha(pj).map(([t, x]) => `<p><b>${esc(t)}.</b> ${md(x)}</p>`).join('');
     const tracos = pj.anc.tracos.map(tracoHTML).join('');
     const av = pj.avancos.map((a) => `<li><b>Nível ${a.nivel}${a.motivo ? ' (' + a.motivo + ')' : ''}:</b> ${a.itens.map(esc).join(' · ')}</li>`).join('');
     const ben = bencaos(pj);
@@ -1450,7 +1472,7 @@
       .map(([t, v]) => `<div class="caixa"><b>${t}</b><span>${v}</span></div>`).join('');
     const habs = linhasHabilidades(pj).map((t) => `<tr><td>${t.nome}</td><td>${esc(t.custo)}</td><td>${t.efeito}</td></tr>`).join('');
     const coluna = temDons(c) ? 'Dom' : 'Habilidade';
-    const regras = c.regras.filter(([t]) => !t.startsWith('Vocação')).map(([t, x]) => `<p><b>${esc(t)}.</b> ${md(x)}</p>`).join('');
+    const regras = regrasDaFicha(pj).map(([t, x]) => `<p><b>${esc(t)}.</b> ${md(x)}</p>`).join('');
     const tracos = pj.anc.tracos.map(tracoHTML).join('');
     const av = pj.avancos.map((a) => `<p><b>Nível ${a.nivel}${a.motivo ? ' (' + a.motivo + ')' : ''}:</b> ${a.itens.map(esc).join(' · ')}</p>`).join('');
     const ben = bencaos(pj);
