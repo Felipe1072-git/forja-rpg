@@ -3,6 +3,8 @@
 Gente que olhou para o outro lado e trouxe alguma coisa de volta. A coisa mora dentro deles, e quanto mais a mente racha, mais ela aparece: um olho a mais, uma boca na palma da mão, uma voz que fala junto. Ninguém volta a ser quem era, e todos sabem como isso termina.
 { .epigrafe }
 
+![Aberração de casaco rasgado, com uma boca de dentes na palma da mão erguida, um tentáculo saindo da manga, um terceiro olho abrindo na testa e um braço longo demais de dedos de aranha; atrás dele, uma fenda no ar mostra o vazio e algo enorme olhando](../assets/images/classes/aberracao.webp){ .fj-arte .fj-arte-classe loading=lazy }
+
 **Classe exótica.** Fica fora do Personagem Aleatório. Combine com o Mestre antes de escolher (veja Classes exóticas).
 
 **Base.** d8: 3 habilidades iniciais, 3 de Sanidade por nível, 2 avanços nos níveis 3, 6 e 9 (1 nos outros).
