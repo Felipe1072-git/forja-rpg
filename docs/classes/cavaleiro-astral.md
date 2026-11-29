@@ -3,6 +3,8 @@
 Guerreiros escolhidos por uma constelação. Cada um guarda uma armadura sagrada num relicário e luta de mãos nuas, queimando o cosmo, a pequena estrela que todo ser vivo tem por dentro. Caem, sangram, quebram os ossos, e se levantam de novo, cada vez mais fortes, quando já deviam estar mortos.
 { .epigrafe }
 
+![Cavaleiro Astral de armadura sagrada marcada com estrelas e constelações, o relicário acorrentado nas costas, o punho fechado faiscando de estrelas e a outra mão envolta em fumaça cósmica](../assets/images/classes/cavaleiro-astral.webp){ .fj-arte .fj-arte-classe loading=lazy }
+
 **Classe exótica.** Fica fora do Personagem Aleatório. Combine com o Mestre antes de escolher (veja Classes exóticas).
 
 **Base.** d10: 2 habilidades iniciais, 2 de Mana por nível, 2 avanços nos níveis 5 e 10 (1 nos outros).
