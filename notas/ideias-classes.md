@@ -21,7 +21,3 @@ Mesma ideia do Nobre: progressão própria, força fora do combate.
 ## Pirata / Bucaneiro
 
 Hoje dá para fazer um pirata com o Duelista (que já tem Bravata e Panache) ou com o Guerreiro e uma roupagem de pirata. A ideia é uma classe própria de bucaneiro, com bravatas e maluquices. Conferir o que sobra de diferente do Duelista.
-
-## Guerreiro de armadura sagrada (inspirado em Cavaleiros do Zodíaco)
-
-Guerreiro com uma armadura sagrada, abençoado por constelações. Não pode parecer só um Monge com outra roupagem. Inspirações de golpes: a parede de cristal, a explosão galáctica, os golpes de luz do Leão, a espada no braço (Excalibur). Sem usar os signos do zodíaco ao pé da letra: nomes próprios, como o Lobo do Mar fez com os deuses (o Pai da Guerra, a Senhora da Sorte, o Enganador). Cuidado para não complicar com armaduras demais: focar em algumas habilidades.

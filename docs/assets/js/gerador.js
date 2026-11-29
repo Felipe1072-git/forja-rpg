@@ -275,6 +275,11 @@
       const tipo = pj.classe.tipos.find((x) => x.nome === pj.tipoMorto);
       extras.push({ titulo: (pj.classe.escada ? 'Tipo: ' : 'Forma: ') + tipo.nome, itens: tipo.tracos.map(([n, x]) => `<b>${esc(n)}.</b> ${md(x)}`) });
     }
+    // Constelação (Cavaleiro Astral): o elemento do cosmo e o traço da armadura, desde o nível 0.
+    if (t['Constelação']) {
+      const [nome, cosmo, traco] = um(t['Constelação']);
+      extras.push({ titulo: 'Constelação', itens: [`<b>${md(nome)}</b> (cosmo: ${md(cosmo.toLowerCase())}). ${md(traco)}`] });
+    }
     if (t['Assunto inacabado']) extras.push({ titulo: 'Assunto inacabado', itens: [md(um(t['Assunto inacabado'])[0])] });
     if (pj.nivel < 1) return extras;
     // Caprichos (Arcanista Selvagem): um por magia, sorteado na hora em que ela é aprendida.
@@ -502,6 +507,9 @@
     textos.forEach((t) => {
       const r = t.match(/sua CA é (\d+) \+ mod\. de Destreza(?: \+ mod\. de (\w+))?/);
       if (r) ca = Math.max(ca, parseInt(r[1], 10) + des + (r[2] ? m[ATR.indexOf(r[2])] : 0));
+      // Armadura própria da classe (Cavaleiro Astral): "sua CA é 15, sem desvantagem…".
+      const f = t.match(/sua CA é (\d+), sem desvantagem/);
+      if (f) ca = Math.max(ca, parseInt(f[1], 10));
     });
     if (traco(pj.anc, 'Escamas')) ca += 1;
     pj.ca = ca;
