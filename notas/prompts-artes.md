@@ -309,6 +309,63 @@ Scene: a small, skinny halfling tries to swing a huge greatsword much taller tha
 
 **Vinheta.** A classe `fj-arte-vinheta` deixa a arte pequena, à direita do texto corrido, que passa ao lado dela (como num livro de RPG). Títulos, tabelas e listas de regras começam sempre abaixo dela, então ponha a vinheta antes de um trecho de texto comum. Onde não há texto comum (como em Armaduras), some `.fj-arte-fim`: ela fica pequena e centralizada, fechando a seção. No celular a vinheta vai para o centro.
 
+## Distâncias e Áreas
+
+Duas artes-diagrama para O Básico (`docs/jogo/basico.md`): uma mostra as quatro faixas de distância, a outra as três áreas. A arte dá a noção; os números continuam na tabela, logo acima dela. **Sem texto na arte**: o Gemini erra letras e números, e a tabela já diz quanto é cada coisa. Use uma conversa nova; cada prompt está completo.
+
+Salve como `docs/assets/images/jogo/<arquivo>.webp` (mesmo tratamento das classes). Ponha cada arte logo depois da tabela da sua seção, com a legenda em itálico abaixo:
+
+| Arquivo | Formato | Lugar em `docs/jogo/basico.md` | Markdown |
+|---|---|---|---|
+| distancias | 16:9 | depois da tabela de `## DISTÂNCIA` | `![Um guerreiro numa estrada de pedra: um goblin colado nele, um orc correndo a poucos passos, um arqueiro numa ruína mais adiante e uma torre com um dragão no horizonte](../assets/images/jogo/distancias.webp){ .fj-arte-mapa loading=lazy }` |
+| areas | 1:1 | depois da tabela de `## ÁREAS`, antes do Exemplo | `![Vista de cima de um piso de lajes quadradas: três quadrados, um dentro do outro, marcam as áreas pequena, média e grande em volta do ponto de impacto](../assets/images/jogo/areas.webp){ .fj-arte-mapa loading=lazy }` |
+
+Legendas sugeridas (parágrafo em itálico logo abaixo de cada arte):
+
+- *Adjacente: colado. Perto: um movimento. Longe: dois movimentos. Muito longe: até onde a vista alcança.*
+- *Cada laje é uma casa. Pequena 3 × 3, média 5 × 5, grande 9 × 9.*
+
+**distancias** (16:9)
+
+```text
+Black and white pen-and-ink illustration for an old-school fantasy RPG rulebook, in the gritty OSR style of books like Shadowdark: bold black ink lines, heavy solid blacks, crosshatching and stippling for shadows, rough hand-drawn texture, high contrast, no gray tones, no color. A touch of dark humor is welcome.
+
+The characters are strange, ugly and grotesque, not cute: odd proportions, crooked noses, bad teeth, scars, dirty and worn-out gear. Not cartoonish, not manga, not for children.
+
+Purpose: a rules diagram that explains four distance bands at a glance. It must read clearly even when shown small on a phone screen.
+
+Composition: horizontal 16:9 format, over-the-shoulder view from behind a warrior standing in the bottom-left foreground. In front of him, a long straight old road paved with large square stones runs away into the distance, toward the horizon on the right. Three thin lines of rubble cross the road, splitting it into four clear bands, each with plenty of empty space so the bands never blend together:
+1. ADJACENT, touching the warrior: an ugly goblin right in his face, their blades locked together.
+2. NEAR, a few paces down the road, about one quick dash away: a hulking orc charging toward him with a raised club, still mid-run.
+3. FAR, much further down the road: a skinny goblin archer on top of a broken stone arch, loosing an arrow; the arrow is still in flight halfway to the warrior.
+4. VERY FAR, at the horizon: a tiny silhouette of a ruined tower on a hill, with a small dragon circling above it, as far as the eye can see.
+The figures get clearly smaller with distance, like a strong perspective drawing.
+
+Background: pure flat white (#FFFFFF) sky; the edges of the scene fade into white. No paper texture, no beige, no gradient, no vignette, no frame, no border.
+
+No text, no letters, no numbers, no labels, no arrows or measurement marks, no signature, no watermark.
+```
+
+**areas** (1:1)
+
+```text
+Black and white pen-and-ink illustration for an old-school fantasy RPG rulebook, in the gritty OSR style of books like Shadowdark: bold black ink lines, heavy solid blacks, crosshatching and stippling for shadows, rough hand-drawn texture, high contrast, no gray tones, no color.
+
+Purpose: a rules diagram that explains three square area sizes. It must read clearly even when shown small on a phone screen.
+
+Composition: square 1:1 format, a straight top-down view (looking directly down, no perspective) of a dungeon floor made of large square flagstones in a perfectly regular grid. Each flagstone is one square. Exactly in the center of the image, one flagstone is cracked and scorched: the point of impact of a spell. Around it, three nested squares of flagstones, all centered on that stone, each zone with a clearly different ink texture so they can be told apart instantly:
+1. SMALL: a block of exactly 3 by 3 flagstones around the center, burned solid black with cracks.
+2. MEDIUM: the ring that completes a block of exactly 5 by 5 flagstones, covered in dense crosshatching and scorch marks.
+3. LARGE: the ring that completes a block of exactly 9 by 9 flagstones, covered in light stippling and drifting smoke.
+Outside the 9 by 9 block, a border of plain, clean flagstones shows where the effect ends. A few top-down figures stand in the zones for scale, each filling exactly one flagstone: a goblin knocked flat in the small zone, an orc shielding its face in the medium zone, a skeleton running away in the large zone. The lines between flagstones stay visible everywhere, so the squares can be counted.
+
+Background: pure flat white (#FFFFFF) outside the floor; the edges of the floor fade into white. No paper texture, no beige, no gradient, no vignette, no frame, no border.
+
+No text, no letters, no numbers, no labels, no arrows, no signature, no watermark.
+```
+
+**Se o Gemini errar a contagem de lajes** (comum em grades), peça na mesma conversa: "Keep the same style, but make the grid exactly 11 by 11 flagstones, and the three zones exactly 3 by 3, 5 by 5 and 9 by 9, all centered on the middle stone." Se mesmo assim não fechar, a arte de áreas pode virar um diagrama desenhado à mão em SVG, com a grade exata.
+
 ## NPCs de Campanha
 
 Retratos para as folhas de "Quem É Quem" que o Mestre mostra aos jogadores. Escolha a proporção **1:1** no Gemini. Use uma conversa nova para cada vila, com o prompt abaixo na primeira e depois "Same style, same rules. Next:" + a linha.
