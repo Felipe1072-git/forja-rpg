@@ -23,7 +23,7 @@ Alquimistas que leem a matéria como um texto e reescrevem o que está escrito n
 
 ### TROCA EQUIVALENTE
 
-**Matéria.** Nada sai do nada. Para transmutar, você precisa de matéria sem vida que você toca ou que esteja no chão até perto: metal, pedra, terra, areia ou madeira, em quantidade suficiente para o que vai fazer. Numa masmorra de pedra, sobra matéria; num barco a remo no meio do mar, só o barco e o que você carrega. Sem matéria, a habilidade não funciona e a Mana não é gasta.
+**Matéria.** Nada sai do nada. Para transmutar, você precisa de matéria sem vida que você toca ou que esteja no chão até perto: metal, pedra, terra, areia ou madeira, em quantidade suficiente para o que vai fazer. Numa masmorra de pedra, sobra matéria; num barco a remo no meio do mar, só o barco e o que você carrega. Sem matéria, a habilidade não funciona e a Mana não é gasta. A Transmutação Livre vai além da matéria sem vida (veja Círculos e Improviso).
 
 **Duração.** O que você cria dura 10 rodadas, salvo se a habilidade disser outra coisa. Depois, desfaz-se e volta a ser o que era.
 
@@ -38,7 +38,7 @@ Alquimistas que leem a matéria como um texto e reescrevem o que está escrito n
 
 **Vida.** As habilidades marcadas com *(vida)* transmutam carne: criaturas, plantas vivas, o seu próprio corpo. Para elas, a matéria é você: ao usar uma, além da Mana, você perde PV iguais ao custo. Essa perda não pode ser curada pela mesma habilidade.
 
-**O preço.** A Transmutação Proibida cobra ainda mais: ao usá-la, role 1d6 na tabela abaixo. A Prótese repõe uma mão, um olho ou uma perna perdidos.
+**O preço.** A Transmutação Proibida e a Transmutação Livre em vida cobram ainda mais: role 1d6 na tabela abaixo. A Prótese repõe uma mão, um olho ou uma perna perdidos.
 
 | d6 | O preço |
 |---|---|
@@ -51,19 +51,23 @@ Alquimistas que leem a matéria como um texto e reescrevem o que está escrito n
 
 ### CÍRCULOS E IMPROVISO
 
-**Círculos.** Cada círculo paga um improviso: uma transmutação que não está na sua lista. Ao terminar um descanso longo, desenhe círculos em quantidade igual ao seu modificador de Inteligência (mínimo 1): nas luvas, no chão, na pele. Anote na ficha. Círculos que sobram não se acumulam.
+**Círculos.** Ao terminar um descanso longo, desenhe círculos em número igual ao seu modificador de Inteligência (mínimo 1): nas luvas, no chão, na pele. Anote na ficha. Círculos que sobram não se acumulam.
 
-**Transmutação Livre.** Gaste um círculo e diga o que quer fazer; o Mestre diz o tamanho e o custo em Mana (veja a tabela abaixo). Leva uma ação, segue a Troca Equivalente e dura 10 rodadas.
+**Transmutação Livre.** Gaste um círculo e transmute qualquer coisa até perto em outra: o chão abre, o fogo vira pétalas, a espada do inimigo vira fumaça. Não custa Mana. Leva uma ação, ou uma reação para parar um ataque antes da rolagem. O que ela pode fazer depende do seu grau.
 
-**Limites do improviso.** A Transmutação Livre não funciona em criaturas vivas. Se o improviso ferir alguém (uma pedra que cai, uma ponta que sai do chão), causa 1d6 de dano, e o alvo faz um teste de resistência (Destreza) para evitar. E ela nunca copia uma habilidade da sua lista: se o que você quer já é uma habilidade do Transmutador, você precisa tê-la.
+| Nível | Grau | Tamanho | Duração | Dano |
+|---|---|---|---|---|
+| 1 | Menor | Área pequena | 10 rodadas | Até 1d6 |
+| 5 | Maior | Área média | 1 hora | Até 2d6 |
+| 9 | Grande Obra | Área grande | Para sempre, se você quiser | Até 4d6 |
 
-| Tamanho | Mana | Exemplos |
-|---|---|---|
-| Menor | 1 | Um degrau na parede, uma alça, tapar um buraco, uma barra para travar a porta |
-| Moderado | 2 | Uma grade na frente da porta, uma rampa, uma corrente presa no chão, uma arma simples |
-| Maior | 4 | Derrubar o teto de um corredor, uma ponte curta sobre um abismo, uma escada até o andar de cima |
+**Contra a vontade.** Toda criatura afetada sem querer faz um teste de resistência contra a sua CD: Destreza contra dano, Constituição contra transmutar o corpo. Para parar um ataque ou uma magia, quem atacou faz o teste com o atributo do ataque. Quem passa não é afetado, mas o círculo e o preço já foram pagos.
 
-Por exemplo: o grupo foge por um corredor de pedra. O transmutador gasta um círculo e diz: "Fecho o corredor atrás de nós." O Mestre diz que é moderado: 2 de Mana, e o corredor fica fechado por 10 rodadas. Se ele quisesse uma parede no meio do combate, para se proteger, seria a Muralha de Ferro, e ele precisaria ter essa habilidade.
+**Transmutar vida.** Se o improviso mexe numa criatura viva, numa planta ou no seu corpo, role na tabela O Preço. Transformada por inteiro, uma criatura mantém a mente e os PV, ganha o corpo e o movimento da forma nova e perde o que a forma não permite: um sapo não fala, não segura armas e não usa habilidades.
+
+**Limites.** O improviso nunca copia uma habilidade da sua lista: se o que você quer já é uma habilidade do Transmutador (curar, prender numa jaula, trazer alguém de volta), você precisa tê-la.
+
+Por exemplo: o mago inimigo lança uma bola de fogo no grupo. O transmutador gasta um círculo e, em reação, transmuta o fogo em pétalas. O mago faz um teste de Inteligência contra a CD do transmutador e falha: a bola de fogo vira uma chuva de pétalas e ninguém se queima.
 
 ## METAIS
 
@@ -82,15 +86,15 @@ Usados por Transmutar Metal. A transmutação muda só o metal: o objeto mantém
 
 | Nível | XP para subir | PV | Mana máxima | Mana extra máx. | Avanços | Especial |
 |---|---|---|---|---|---|---|
-| 1 | 10 | 1d8 + mod. de Con | 3 + mod. de Int | 1 | — | 3 habilidades iniciais · proficiências · bênção menor* |
+| 1 | 10 | 1d8 + mod. de Con | 3 + mod. de Int | 1 | — | 3 habilidades iniciais · proficiências · Transmutação Livre menor · bênção menor* |
 | 2 | 20 | +1d8 | 6 + mod. de Int | 2 | 1 | — |
 | 3 | 30 | +1d8 | 9 + mod. de Int | 3 | **2** | — |
 | 4 | 40 | +1d8 | 12 + mod. de Int | 4 | 1 | — |
-| 5 | 50 | +1d8 | 15 + mod. de Int | 5 | 1 | Bênção maior* |
+| 5 | 50 | +1d8 | 15 + mod. de Int | 5 | 1 | Transmutação Livre maior · bênção maior* |
 | 6 | 60 | +1d8 | 18 + mod. de Int | 6 | **2** | — |
 | 7 | 70 | +1d8 | 21 + mod. de Int | 7 | 1 | — |
 | 8 | 80 | +1d8 | 24 + mod. de Int | 8 | 1 | — |
-| 9 | 90 | +1d8 | 27 + mod. de Int | 9 | **2** | Milagre* |
+| 9 | 90 | +1d8 | 27 + mod. de Int | 9 | **2** | Grande Obra · milagre* |
 | 10 | — | +1d8 | 30 + mod. de Int | 10 | 1 | Nível máximo |
 
 **Mana máxima** soma o modificador do seu atributo principal: Inteligência.
@@ -135,7 +139,7 @@ Todas são magia (transmutação) e usam Inteligência. As de 1 a 15 transmutam 
 | 11 | **Desmontar** | 3 | Ação. Escolha uma arma ou armadura de metal, não mágica, de uma criatura até perto. Ela faz um teste de resistência (Destreza). Se falhar, a arma vira pó, ou a armadura se abre e dá −3 de CA, por 10 rodadas. | **Arma na mão:** a arma desfeita se refaz na sua mão, sua por 10 rodadas. | **Desnudo:** a armadura cai inteira: a CA dela vira 10 + modificador de Destreza. | **Área:** todas as armas de metal numa área pequena até perto. |
 | 12 | **Prisão de Pedra** | 4 | Ação. Uma jaula de pedra se fecha em volta de uma criatura até perto, que faz um teste de resistência (Destreza). Se falhar, fica presa por 10 rodadas: não sai do lugar e só ataca quem estiver adjacente à jaula. Para sair, ela precisa passar num teste de Força contra a sua CD ou quebrar a jaula (pedra, veja Resistência). | **Fechada:** a jaula não tem frestas: ninguém ataca de dentro para fora nem de fora para dentro. | **Dupla:** mais uma criatura. Escalonamento: +1 alvo por +1 de Mana. | **Apertar:** no início de cada turno dela, a presa sofre 1d6 de dano contundente. |
 | 13 | **Pedra de Transmutação** | 1 | Um turno de exploração. Guarde numa pedra pequena uma habilidade sua de custo até 3, ou um improviso (gaste o círculo agora). Pague agora o custo da habilidade, mais 1; se ela for *(vida)*, perca os PV agora também. Você pode pagar Mana extra e usar melhorias que tenha, como se a usasse. A pedra guarda a transmutação até ser quebrada, mesmo depois de descansos. Quem a segura pode quebrá-la com uma ação: a habilidade acontece a partir de quem quebrou, sem gastar Mana, com a sua CD e o seu modificador de Inteligência, e quem quebrou escolhe os alvos. Só existe uma pedra sua por vez. | **Quebra rápida:** quebrar a pedra é um movimento. | **Mais forte:** guarda habilidades de custo até 5. | **Segunda pedra:** você pode ter duas pedras ao mesmo tempo. |
-| 14 | **Bater Palmas** | 2 | Você transmuta sem desenhar. Ao fazer uma Transmutação Livre, pague o custo desta habilidade além do custo do improviso, em vez de gastar um círculo. Não há limite de vezes. | **Rápido:** o improviso leva um movimento em vez de uma ação. | **Golpe:** se o improviso ferir alguém, causa 2d6 de dano em vez de 1d6. | **Mãos no chão:** pague o custo desta habilidade a mais para usar uma habilidade de matéria sua como movimento em vez de ação. |
+| 14 | **Golem** | 4 | Ação. A matéria até perto se levanta num golem do seu tamanho, feito do que estava ali: a porta de madeira vira um golem de madeira, a grade vira um golem de metal. Dura 10 rodadas. Ficha: CA 14, 4 PV por nível seu, movimento de 6 casas, punho d20 + seu mod. de Inteligência, dano 1d8 contundente. Ele tem o ponto fraco do material (veja Resistência), age no seu turno e obedece ordens simples. | **Grande:** ele é Grande, tem o dobro dos PV e causa 2d8. | **Duradouro:** dura 1 hora. | **Estilhaço:** quando cai a 0 PV, ele explode: criaturas adjacentes fazem um teste de resistência (Destreza): 2d6 de dano contundente, metade se passarem. |
 | 15 | **Grande Círculo** | 6 | Ação. O chão de uma área grande à sua volta vira um campo de lanças. Inimigos nela fazem um teste de resistência (Destreza): 3d6 de dano perfurante, metade se passar. Por 10 rodadas, a área é terreno difícil para inimigos, e você e seus aliados nela têm cobertura. Escalonamento: +1d6 por +1 de Mana. | **Arsenal:** cada aliado na área ganha uma arma corpo a corpo de metal à escolha dele, por 10 rodadas. | **Fortaleza:** uma muralha fecha a borda da área; só você abre passagem nela, com uma ação livre. | **Segunda onda:** no início do seu próximo turno, as lanças atacam de novo. |
 | 16 | **Remendar Carne** *(vida)* | 2 | Ação. Você costura a carne de uma criatura adjacente: ela cura 2d6 PV. Escalonamento: +1d6 por +1 de Mana. | **Alcance:** alcance até perto. | **Fechar a ferida:** se ela estiver morrendo, é estabilizada antes da cura. | **Reimplantar:** recoloque uma parte do corpo cortada há menos de 1 hora. |
 | 17 | **Pele de Ferro** *(vida)* | 3 | Ação. A pele de você ou de um aliado adjacente vira metal por 10 rodadas: +2 de CA, e os ataques desarmados dele causam 1d8 de dano. | **Punhos de Ferro:** os ataques desarmados causam 1d10 e, se forem seus, usam Inteligência. | **Resistente:** também resistência a dano cortante, perfurante e contundente. | **Alcance:** um aliado até perto. |
