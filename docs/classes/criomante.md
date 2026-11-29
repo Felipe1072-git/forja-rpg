@@ -3,6 +3,8 @@
 Gente que carrega o inverno por dentro. Uns cobrem a espada de gelo e avançam pela frente, outros cospem lanças de gelo de longe. Tudo que eles tocam fica mais lento, e o que fica lento demais racha.
 { .epigrafe }
 
+![Criomante elfa de armadura e capa de pele, com tranças e cicatrizes no rosto, segurando com as duas mãos uma espada coberta de gelo; lanças de gelo flutuam em volta dela e o chão racha de frio](../assets/images/classes/criomante.webp){ .fj-arte .fj-arte-classe loading=lazy }
+
 **Classe exótica.** Fica fora do Personagem Aleatório. Combine com o Mestre antes de escolher (veja Classes exóticas).
 
 **Base.** d8: 3 habilidades iniciais, 3 de Mana por nível, 2 avanços nos níveis 3, 6 e 9 (1 nos outros).
