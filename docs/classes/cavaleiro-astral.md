@@ -31,18 +31,18 @@ Guerreiros escolhidos por uma constelação. Cada um guarda uma armadura sagrada
 
 | d12 | Constelação | Cosmo | Traço da armadura |
 |---|---|---|---|
-| 1 | A Fênix Negra | Fogo | Resistência a fogo. Quando você se levanta de novo, criaturas adjacentes sofrem 1d6 de dano de fogo. |
-| 2 | A Coroa do Norte | Gelo | Resistência a gelo. Gelo e neve não são terreno difícil para você. |
+| 1 | A Fênix Negra | Fogo | Quando você se levanta de novo, volta com o dobro dos PV. |
+| 2 | A Coroa do Norte | Gelo | Quem acertar você com um ataque corpo a corpo fica lento até o fim do próximo turno dele. |
 | 3 | O Corcel Alado | Tempestade | +2 casas de movimento. |
 | 4 | O Touro de Bronze | Terra | Você não pode ser empurrado nem derrubado contra a sua vontade. |
-| 5 | O Sol Caído | Radiante | Quando quiser, a armadura brilha como uma tocha. |
+| 5 | O Sol Caído | Radiante | A armadura brilha como uma tocha quando você quiser. Uma vez por combate, com uma reação, cegue uma criatura adjacente até o fim do próximo turno dela (resistência de Constituição evita). |
 | 6 | O Corvo | Necrótico | Visão no escuro até perto. |
 | 7 | A Lança | Arcano | Seus golpes desarmados alcançam 2 casas. |
-| 8 | O Olho Aberto | Psíquico | Você não pode ser surpreendido. |
+| 8 | O Olho Aberto | Psíquico | Você não pode ser surpreendido e tem vantagem em testes para ver através de ilusões. |
 | 9 | A Serpente Alada | Veneno | Imunidade a veneno e a doenças. |
 | 10 | O Escudo | Terra | +1 de CA. |
 | 11 | A Corrente | Arcano | Vantagem para agarrar, e ninguém tira de você o que você segura. |
-| 12 | O Lobo Branco | Gelo | Vantagem em testes para rastrear e farejar. |
+| 12 | O Lobo Branco | Gelo | Você sente o cheiro de criaturas até perto, mesmo invisíveis ou escondidas, e tem vantagem para rastrear. |
 
 **Habilidades iniciais.** Escolha 2 na lista ou role 1d20 duas vezes. Para começar rápido: Meteoros de Luz e Proteção da Armadura.
 
