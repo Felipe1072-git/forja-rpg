@@ -15,7 +15,7 @@ Ferreiros de mãos queimadas que sabem que tudo pode ser consertado, melhorado o
 
 **Armaduras.** Leves, médias e escudo.
 
-**Vocação: Oficina.** Com ferramentas de ferreiro, você conserta qualquer item mundano danificado em 1 turno de exploração. No tempo livre, a atividade Fabricar vale para qualquer item mundano, não só os do seu antecedente.
+**Vocação: Oficina.** Com ferramentas de ferreiro, você conserta qualquer item mundano danificado em 1 turno de exploração. No tempo livre, a atividade Fabricar vale para qualquer item mundano, não só os do seu antecedente. **Ajuste:** durante um descanso longo, com ferramentas, ajuste uma arma mundana. Ela ganha uma propriedade (acuidade, alcance, arremesso ou versátil) ou perde uma que atrapalha (recarga ou pesada). Em troca, o dado de dano cai um passo (d12 → d10 → d8 → d6 → d4). Cada arma aceita um ajuste por vez.
 
 **Engenhocas.** Suas habilidades são engenharia, não magia: não podem ser dissipadas nem anuladas por antimagia, exceto as marcadas como *(runa)*. A Mana representa material, peças e pólvora. Ataques com suas engenhocas usam Inteligência.
 

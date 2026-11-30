@@ -184,13 +184,11 @@ def moldura():
     k = 0.072
     s.append(f'<rect x="{cx - 9}" y="{m - 7}" width="18" height="11" fill="{BRANCO}"/>')
     s.append(f'<g transform="translate({cx - 100 * k:.2f} {m - 128 * k:.2f}) scale({k})">{simbolo_interno()}</g>')
-    s.append(f'<rect x="{cx - 8}" y="{H - m - 3}" width="16" height="6" fill="{BRANCO}"/>')
     s.append(f'<path d="{escudo(cx - 2.6, H - m - 2.8, cx + 2.6, H - m + 3.2)}" fill="{CARMIM}" stroke="{TINTA}" stroke-width=".3"/>')
     for k in (-1, 1):
         s.append(losango(cx + k * 5.5, H - m, 1.3, OURO))
     for x in (m, W - m):
         cy = H / 2
-        s.append(f'<rect x="{x - 3}" y="{cy - 8}" width="6" height="16" fill="{BRANCO}"/>')
         s.append(sol(x, cy, 1.6, raios=8, comp=1.0))
     s.append('</svg>')
     return ''.join(s)

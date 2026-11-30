@@ -21,6 +21,21 @@ Fera do Norte · Anão · Lobo do Mar
 
 <div class="fj-card" markdown>
 
+## Norvik Meia-Orelha
+
+Pai dos Golens · Anão · Ferreiro de Guerra
+{ .epigrafe }
+
+![Retrato de Norvik](../assets/images/aethelgard/grupo/norvik.webp){ .fj-retrato loading=lazy }
+
+[Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/norvik-nivel-1.pdf)
+
+**Nível 1.** Feita em 30/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/norvik-nivel-1.pdf). Veio do Funil. Atributos: 15, 16, 13, 14, 12, 12. PV 17: nível 0, 7 no dado + 1 do Robusto; nível 1, 7 no d8 (com vantagem) + 1 de Constituição + 1 do Robusto (o gerador não somava o Robusto do nível 0). Antecedente Artista. Bem · Neutro. Habilidades: Martelada, Bomba de Pólvora e Armadura de Batalha. Divindade: Brannor, o Martelo, por devoção (fora do gerador). Equipamento comprado com 212 po; sobraram 104.
+
+</div>
+
+<div class="fj-card" markdown>
+
 ## Otto Dedo-Duro
 
 Templário · Humano · Sacerdote

@@ -43,7 +43,7 @@ O Calendário de Aethelgard. O ano atual é **248**.
 
 ## Os Deuses
 
-Por enquanto, o grupo criou uma só divindade. Todo sacerdote e paladino da campanha segue Woltander (veja Divindades).
+Por enquanto, o grupo segue duas divindades: Woltander, de todo sacerdote e paladino da campanha, e Brannor, o Martelo (veja Divindades).
 
 <div class="fj-card" markdown>
 
@@ -77,6 +77,35 @@ Deus da justiça, da luz e do sol nascente.
 **O que ele quer.** Acabar com uma linhagem inteira. Hoje, a linhagem de demônios que sai pela Grande Fenda, e com ela a própria Fenda.
 
 **Como ele fala.** Quase nunca fala direto com alguém. Quando fala, é por um reflexo: na água, num espelho, numa lâmina polida.
+
+</div>
+
+<div class="fj-card" markdown>
+
+## Brannor, o Martelo
+
+Deus da forja.
+{ .epigrafe }
+
+![Símbolo de Brannor: um martelo de guerra pousado na bigorna, soltando faíscas](../assets/images/aethelgard/brannor.svg){ .fj-arte-ancestral loading=lazy }
+
+**Entidade.** Deus da forja.
+
+**Tendência.** Bem e Ordem.
+
+**Domínio.** Forja (fogo). Vantagem em testes para forjar, consertar e avaliar metais.
+
+**Vínculo.** Devoção.
+
+**Responsabilidades.** Termine toda obra que começar. Nunca quebre um juramento.
+
+**Símbolo.** Um martelo de guerra pousado na bigorna, soltando faíscas.
+
+**Bênção menor (nível 1).** Resistência a dano de fogo.
+
+**Bênção maior (nível 5).** **Arma Sagrada.** Pessoal, 10 rodadas. Seus ataques com arma causam +1d6 de dano de fogo. Custo 2.
+
+**Milagre (nível 9).** **Avatar.** Pessoal, 10 rodadas. Você voa, ganha +2 de CA e seus ataques causam +1d6 de dano de fogo. Custo 8. Uma vez por descanso longo, sem gastar Mana.
 
 </div>
 

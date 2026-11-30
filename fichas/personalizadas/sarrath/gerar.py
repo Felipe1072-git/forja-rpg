@@ -270,11 +270,9 @@ def moldura(semente):
     # meio de cima e de baixo: um olho; meio dos lados: estrela
     for cy in (m, H - m):
         cx = W / 2
-        svg.append(f'<rect x="{cx - 8}" y="{cy - 3}" width="16" height="6" fill="{BRANCO}"/>')
         svg.append(olho(cx, cy, 7.5))
     for cx in (m, W - m):
         cy = H / 2
-        svg.append(f'<rect x="{cx - 3}" y="{cy - 8}" width="6" height="16" fill="{BRANCO}"/>')
         svg.append(estrela4(cx, cy, 3.6, OURO))
         svg.append(f'<circle cx="{cx}" cy="{cy - 6}" r="0.5" fill="{ANIL}"/><circle cx="{cx}" cy="{cy + 6}" r="0.5" fill="{ANIL}"/>')
     svg.append('</svg>')
