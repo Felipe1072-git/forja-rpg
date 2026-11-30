@@ -22,3 +22,21 @@ O nível máximo é 10.
 **Constituição.** Se o seu modificador de Constituição aumentar, some a diferença ao seu PV máximo, uma vez.
 
 **Os deuses protegem os heróis.** Se tirar 1 em um dado de vida ao subir de nível, você pode rolar de novo. Uma vez por nível.
+
+## MULTICLASSE (OPCIONAL)
+
+Regra opcional. Com o Mestre, você pode aprender habilidades de outra classe. Sua classe não muda.
+
+**Nova habilidade de fora.** Com o avanço Nova habilidade, você pode escolher uma habilidade da lista de uma outra classe clássica. Escolha essa classe na primeira vez. Depois, ela não muda.
+
+**Só a lista.** Você não ganha a vocação, as proficiências, a Mana, o dado de vida nem as regras próprias da outra classe. Só as habilidades da lista.
+
+**Atributo.** As habilidades de fora usam um atributo principal da outra classe.
+
+**Sua classe primeiro.** Você nunca pode ter mais habilidades de fora do que da sua classe.
+
+**Combine com o Mestre.** Habilidades que dependem de uma regra da outra classe (grimório, divindade, forma animal…) só entram se o Mestre aprovar, e ele pode ajustar o texto.
+
+**Exóticas.** Classes exóticas não multiclassam. Um personagem de classe exótica não pega habilidades de fora, e ninguém pega habilidades da lista de uma classe exótica.
+
+**Exemplo.** Um Paladino de nível 4 ganha Nova habilidade e escolhe Palavra Cortante, da lista do Bardo. Ela usa Carisma, que também é o atributo do Bardo. Daqui em diante, as habilidades de fora dele só podem vir do Bardo, e ele nunca terá mais habilidades do Bardo do que do Paladino.

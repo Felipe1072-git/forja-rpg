@@ -65,7 +65,7 @@ Classes estranhas, raras ou poderosas demais para todo mundo. Ficam fora do Pers
 
 **Vocação.** Toda classe tem uma vocação: um talento simples, sem Mana, que mostra para o que o personagem nasceu. Ela vale desde o nível 0 e nunca se perde.
 
-**Classe fixa.** Você escolhe sua classe na criação do personagem, no nível 0 ou 1. Ela nunca muda.
+**Classe fixa.** Você escolhe sua classe na criação do personagem, no nível 0 ou 1. Ela nunca muda. Com a regra opcional de Multiclasse, você pode aprender habilidades de outra classe (veja Avanço de Nível).
 
 ## HABILIDADES DA CLASSE
 
