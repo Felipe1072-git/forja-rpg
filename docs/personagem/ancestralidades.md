@@ -157,7 +157,7 @@ Descendentes de dragões, com escamas e sopro elemental.
 
 **Escamas.** +1 de CA.
 
-**Sopro.** Ação, uma vez por descanso curto, sem gastar Mana. Criaturas numa área pequena adjacente a você fazem um teste de resistência (Destreza): 2d6 de dano do seu elemento. 4d6 a partir do nível 5 e 6d6 a partir do nível 9.
+**Sopro.** Ação, uma vez por descanso curto, sem gastar Mana. Criaturas numa área pequena adjacente a você fazem um teste de resistência (Destreza): 2d6 de dano do seu elemento, metade se passar. 4d6 a partir do nível 5 e 6d6 a partir do nível 9.
 
 </div>
 

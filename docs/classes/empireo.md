@@ -88,7 +88,7 @@ Cada degrau soma ao que você já tinha: um Empíreo com Força 16 tem os três 
 | 12 | **Braço do Céu.** Passiva. Vantagem em testes de Força para erguer, empurrar e arrombar. +2 espaços de carga. |
 | 14 | **Golpe Celeste.** Custo 2. Ação. Ataque com arma corpo a corpo com +1d6 de dano. Se acertar, o alvo é empurrado 2 casas. Escalonamento: +1d6 por +1 de Mana. |
 | 16 | **Peso dos Céus.** Passiva. Quando você acerta um crítico corpo a corpo, o alvo fica caído. |
-| 18 | **Terremoto.** Custo 4. Ação. Bata no chão: quem estiver numa área pequena ao seu redor faz um teste de resistência (Destreza). Quem falha sofre 2d6 de dano de contusão e fica caído. Escalonamento: +1d6 por +1 de Mana. |
+| 18 | **Terremoto.** Custo 4. Ação. Bata no chão: quem estiver numa área pequena ao seu redor faz um teste de resistência (Destreza). Cada uma sofre 2d6 de dano de contusão, metade se passar; quem falha também fica caído. Escalonamento: +1d6 por +1 de Mana. |
 | 20 | **Ápice: Braço que Move Montanhas.** Passiva. Você ergue, empurra e quebra o que só um gigante conseguiria: portões, estátuas, muralhas. Seus ataques corpo a corpo causam dano dobrado em objetos e construções, e o Golpe Celeste empurra 6 casas. |
 
 ### ASA DA DESTREZA
@@ -98,7 +98,7 @@ Cada degrau soma ao que você já tinha: um Empíreo com Força 16 tem os três 
 | 12 | **Pena ao Vento.** Passiva. Você não sofre dano de queda. Vantagem em testes de equilíbrio. |
 | 14 | **Esquiva Alada.** Custo 2. Reação. +1 de CA contra um ataque. Se ele errar, mova-se até 2 casas sem provocar ataques de oportunidade. |
 | 16 | **Reflexo Celeste.** Passiva. Vantagem na iniciativa tática e em testes de resistência de Destreza. |
-| 18 | **Chuva de Penas.** Custo 4. Ação. Lance penas de luz em até três criaturas até longe. Cada uma faz um teste de resistência (Destreza) ou sofre 1d6 de dano radiante. Escalonamento: +1d6 por +1 de Mana. |
+| 18 | **Chuva de Penas.** Custo 4. Ação. Lance penas de luz em até três criaturas até longe. Cada uma faz um teste de resistência (Destreza): 1d6 de dano radiante, metade se passar. Escalonamento: +1d6 por +1 de Mana. |
 | 20 | **Ápice: Mais Rápido que a Luz.** Passiva. Você ganha um movimento extra em cada turno e nunca provoca ataques de oportunidade. |
 
 ### ASA DA CONSTITUIÇÃO
@@ -118,7 +118,7 @@ Cada degrau soma ao que você já tinha: um Empíreo com Força 16 tem os três 
 | 12 | **Língua dos Anjos.** Passiva. Você lê qualquer idioma escrito, até os mortos e os mágicos. |
 | 14 | **Olhar que Pesa.** Custo 1. Ação. Olhe uma criatura até perto. O Mestre diz os PV atuais, a CA e uma resistência ou fraqueza dela. |
 | 16 | **Memória Perfeita.** Passiva. Você lembra tudo o que viu, leu ou ouviu, sem teste. Vantagem em testes para decifrar códigos, mapas, runas e enigmas. |
-| 18 | **Raio do Entendimento.** Custo 3. Ação. Um raio de luz contra uma criatura até longe: teste de resistência (Destreza) ou 2d6 de dano radiante. Escalonamento: +1d6 por +1 de Mana. |
+| 18 | **Raio do Entendimento.** Custo 3. Ação. Um raio de luz contra uma criatura até longe: teste de resistência (Destreza): 2d6 de dano radiante, metade se passar. Escalonamento: +1d6 por +1 de Mana. |
 | 20 | **Ápice: Mente do Empíreo.** Ninguém lê nem muda a sua mente: você não pode ficar enfeitiçado. **Visão do Alto** (custo 4, ação): faça uma pergunta ao Mestre sobre o lugar em que você está. Ele responde com a verdade, em poucas palavras. |
 
 ### ASA DA SABEDORIA
@@ -128,7 +128,7 @@ Cada degrau soma ao que você já tinha: um Empíreo com Força 16 tem os três 
 | 12 | **Olhos Atentos.** Passiva. Vantagem em testes para perceber o escondido e para rastrear. |
 | 14 | **Toque de Luz.** Custo 1. Ação. Cure 1d6 PV numa criatura adjacente. Escalonamento: +1d6 por +1 de Mana. |
 | 16 | **Olhos do Céu.** Passiva. Você enxerga no escuro até perto e vê criaturas invisíveis até perto. |
-| 18 | **Julgamento.** Custo 4. Ação. Mortos-vivos e demônios numa área pequena até perto fazem um teste de resistência (Sabedoria). Quem falha sofre 2d6 de dano radiante e fica amedrontado por 1 rodada. Escalonamento: +2d6 por +1 de Mana. |
+| 18 | **Julgamento.** Custo 4. Ação. Mortos-vivos e demônios numa área pequena até perto fazem um teste de resistência (Sabedoria). Cada um sofre 2d6 de dano radiante, metade se passar; quem falha também fica amedrontado por 1 rodada. Escalonamento: +2d6 por +1 de Mana. |
 | 20 | **Ápice: Olho que Tudo Vê.** Passiva. Até longe, você vê tudo: no escuro, invisível, escondido ou disfarçado. Você sabe quando alguém mente para você. |
 
 ### ASA DO CARISMA

@@ -49,7 +49,7 @@ ATAQUES = [
     # nome, tipo, bônus, dano, alcance, nota
     ('Bordão', 'corpo a corpo', '+2', '1d4 + 2', 'Adjacente', 'Contusão. Com as duas mãos: 1d6 + 2.'),
     ('Bola de Fogo', '5 de Mana', 'CD 13', '2d6', 'Área média até longe',
-     'Fogo. Resistência de Destreza. +1 de Mana: 3d6.'),
+     'Fogo. Resistência de Destreza: metade se passar. +1 de Mana: 3d6.'),
 ]
 
 MAGIAS = [
@@ -60,7 +60,7 @@ MAGIAS = [
     ('Enfeitiçar Pessoa', '4', 'Ação · resistência CD 13',
      'Um humanoide até perto faz um teste de resistência (Sabedoria). Se falhar, fica enfeitiçado por 10 rodadas.', ''),
     ('Bola de Fogo', '5', 'Ação · resistência CD 13',
-     'Uma área média até longe. Quem estiver nela faz um teste de resistência (Destreza): 2d6 de dano de fogo. '
+     'Uma área média até longe. Quem estiver nela faz um teste de resistência (Destreza): 2d6 de dano de fogo, metade se passar. '
      'Escalonamento: +1d6 por +1 de Mana.', ''),
     ('Contramágica', '3', 'Reação',
      'Quando uma criatura até perto usar uma magia, faça um teste de Inteligência contra a CD de habilidade dela. '

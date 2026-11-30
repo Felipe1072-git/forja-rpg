@@ -66,7 +66,7 @@ HABILIDADES = [
       ('Amassar', 'o alvo sofre −1 de CA até consertar a armadura.'),
       ('Ecos do aço', 'o alvo também fica surdo por 1 rodada.')]),
     ('Bomba de Pólvora', '3', 'Ação · área pequena até perto',
-     'Resistência (Destreza) CD 12: <b>1d8</b> de dano de fogo.', '+1d8 por +1 de Mana',
+     'Resistência (Destreza) CD 12: <b>1d8</b> de dano de fogo, metade se passar.', '+1d8 por +1 de Mana',
      [('Estilhaços', 'o dano também conta como perfurante, e quem falha fica caído.'),
       ('Pavio longo', 'explode no início do seu próximo turno, numa área média.'),
       ('Braço forte', 'arremesse até longe.')]),

@@ -52,9 +52,9 @@ ATAQUES = [
     ('Espada longa', 'corpo a corpo', '+1', '1d8 + 1', 'Adjacente',
      'Cortante. Com as duas mãos (sem o escudo): 1d10 + 1.'),
     ('Raio do Entendimento', '3 de Mana', 'CD 14', '2d6', 'Uma criatura até longe',
-     'Radiante. Resistência de Destreza. +1 de Mana: 3d6.'),
+     'Radiante. Resistência de Destreza: metade se passar. +1 de Mana: 3d6.'),
     ('Sopro de fogo', '1× por descanso curto', 'CD 14', '2d6', 'Área pequena adjacente',
-     'Fogo. Resistência de Destreza. Não gasta Mana.'),
+     'Fogo. Resistência de Destreza: metade se passar. Não gasta Mana.'),
     ('Arco curto', 'à distância', '−1', '1d6 − 1', 'Longe',
      'Perfurante. Duas mãos: largue o escudo. Gasta flecha.'),
 ]
@@ -66,12 +66,12 @@ DONS_ATIVOS = [
     ('Fôlego do Céu', '2', 'Ação', 'Constituição 14',
      'Cure 1d8 PV em você. Escalonamento: +1d8 por +1 de Mana.'),
     ('Raio do Entendimento', '3', 'Ação', 'Inteligência 18',
-     'Um raio de luz contra uma criatura até longe: teste de resistência (Destreza) CD 14 ou 2d6 de dano '
-     'radiante. Escalonamento: +1d6 por +1 de Mana.'),
+     'Um raio de luz contra uma criatura até longe: teste de resistência (Destreza) CD 14: 2d6 de dano '
+     'radiante, metade se passar. Escalonamento: +1d6 por +1 de Mana.'),
 ]
 SOPRO = ('Sopro de Fogo', 'Ação · 1× por descanso curto · sem Mana', 'Draconato',
          'Criaturas numa área pequena adjacente a você fazem um teste de resistência (Destreza) CD 14: '
-         '2d6 de dano de fogo.')
+         '2d6 de dano de fogo, metade se passar.')
 
 DONS_PASSIVOS = [
     ('Braço do Céu', 'Força 12', 'Vantagem em testes de Força para erguer, empurrar e arrombar. +2 espaços de carga.'),

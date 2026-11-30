@@ -140,7 +140,7 @@ Crie suas bênçãos ou role nas tabelas. "Elemento divino" é o elemento da sua
 | 8 | **Expulsar.** Área pequena ao seu redor, 10 rodadas, resistência (Sabedoria). Os inimigos da divindade ficam amedrontados. | 5 |
 | 9 | **Silêncio.** Longe, área pequena, 10 rodadas. Nenhum som entra nem sai; magias faladas falham ali. | 4 |
 | 10 | **Purificar.** Adjacente. Remove um veneno, uma doença ou uma maldição menor. | 2 |
-| 11 | **Fogo Divino.** Longe, um alvo, resistência (Destreza). 2d6 de dano do elemento divino. | 3 |
+| 11 | **Fogo Divino.** Longe, um alvo, resistência (Destreza). 2d6 de dano do elemento divino, metade se passar. | 3 |
 | 12 | **Santuário.** Adjacente, um aliado, 10 rodadas. Quem tentar atacá-lo faz um teste de Sabedoria ou escolhe outro alvo. | 3 |
 | 13 | **Andar sobre a Água.** Você e os aliados adjacentes, 1 hora. | 3 |
 | 14 | **Falar com os Mortos.** Adjacente. Um cadáver responde 3 perguntas. | 2 |
@@ -156,13 +156,13 @@ Crie suas bênçãos ou role nas tabelas. "Elemento divino" é o elemento da sua
 | 1 | **Palavra Divina.** Longe, área média, 10 rodadas, resistência (Sabedoria) a cada rodada. Inimigos ficam paralisados. | 7 |
 | 2 | **Avatar.** Pessoal, 10 rodadas. Você voa, ganha +2 de CA e seus ataques causam +1d6 de dano do elemento divino. | 8 |
 | 3 | **Restauração.** Perto, área grande. Aliados curam 6d6 PV. | 9 |
-| 4 | **Chuva Sagrada.** Muito longe, área grande, resistência (Destreza). 6d6 de dano do elemento divino. | 11 |
+| 4 | **Chuva Sagrada.** Muito longe, área grande, resistência (Destreza). 6d6 de dano do elemento divino, metade se passar. | 11 |
 | 5 | **Peregrinação.** Você e até cinco aliados se teleportam para um lugar sagrado da divindade. | 11 |
 | 6 | **Ressurreição.** Adjacente. Uma criatura morta há até 1 dia volta à vida com 1 PV. | Todo o Limite |
-| 7 | **Terremoto.** Longe, área grande, resistência (Destreza). 4d6 de dano de terra, e quem falha fica caído. | 9 |
+| 7 | **Terremoto.** Longe, área grande, resistência (Destreza). 4d6 de dano de terra, metade se passar, e quem falha fica caído. | 9 |
 | 8 | **Muralha Sagrada.** Longe, 10 rodadas. Uma muralha de 9 casas que inimigos não atravessam. | 8 |
 | 9 | **Dia Santo.** Você e até cinco aliados, 1 dia. Vantagem em testes de resistência e +1 em ataques. | 9 |
-| 10 | **Praga.** Muito longe, área grande, resistência (Constituição). 4d6 de dano de veneno, e quem falha fica doente por 1 dia. | 11 |
+| 10 | **Praga.** Muito longe, área grande, resistência (Constituição). 4d6 de dano de veneno, metade se passar, e quem falha fica doente por 1 dia. | 11 |
 | 11 | **Exílio.** Perto, até três criaturas de outro plano, resistência (Carisma). Elas voltam para o plano de origem. | 9 |
 | 12 | **Visão do Além.** Faça 3 perguntas à divindade. As respostas são verdadeiras. | 7 |
 | 13 | **Tempestade Divina.** Muito longe, área grande, 10 rodadas. A cada rodada, um raio cai em cada inimigo que você escolher: 2d6 de dano de tempestade. | 12 |
