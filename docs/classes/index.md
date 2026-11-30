@@ -46,7 +46,7 @@ Classes estranhas, raras ou poderosas demais para todo mundo. Ficam fora do Pers
 | Cavaleiro Profano | d10 | Força ou Carisma | Todas as corpo a corpo e bestas | Todas e escudo |
 | Lâmina Silenciosa | d8 | Destreza | Adaga, boleadeira, cimitarra, corrente de lâminas, lança, shuriken, zarabatana | Leves |
 | Lobo do Mar | d8 | Força ou Constituição | Adaga, arco longo, espada longa, lança, machadinha, machado de batalha, machado grande | Leves, médias e escudo |
-| Ferreiro de Guerra | d8 | Inteligência | Simples, maça, martelo de guerra, bestas | Leves, médias e escudo |
+| Ferreiro de Guerra | d8 | Inteligência | Todas | Leves, médias e escudo |
 | Sangue de Dragão | d10 | Constituição ou Carisma | Todas | Leves, médias e escudo |
 | Dobrador Elemental | d8 | Destreza ou Sabedoria | Simples | Nenhuma |
 | Quebra-Feitiço | d10 | Força ou Constituição | Todas | Leves e médias |

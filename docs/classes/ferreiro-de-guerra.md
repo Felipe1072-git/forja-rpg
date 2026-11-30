@@ -11,7 +11,7 @@ Ferreiros de mãos queimadas que sabem que tudo pode ser consertado, melhorado o
 
 **Atributo principal.** Inteligência.
 
-**Armas.** Simples, maça, martelo de guerra, bestas.
+**Armas.** Todas.
 
 **Armaduras.** Leves, médias e escudo.
 
