@@ -49,8 +49,9 @@ P = {
 
 ATAQUES = [
     # nome, tipo, bônus, dano, alcance, nota
-    ('Martelo de guerra', 'corpo a corpo · Força', '+2', '1d8 + 2', 'Adjacente',
-     'Contusão. Com as duas mãos (sem o escudo): 1d10 + 2. Martelada: +1d8.'),
+    # Ajuste da Oficina: ganhou acuidade, o dado caiu de d8 para d6 (e o versátil de d10 para d8).
+    ('Martelo de guerra', 'corpo a corpo · ajustado', '+3', '1d6 + 3', 'Adjacente',
+     'Contusão. Acuidade (Destreza). Duas mãos, sem o escudo: 1d8 + 3. Martelada: +1d8.'),
     ('Corrente de lâminas', 'corpo a corpo · Destreza', '+3', '1d6 + 3', 'Até 2 casas',
      'Cortante. Acuidade, alcance. Vai com o escudo.'),
     ('Besta pesada', 'à distância · Destreza', '+3', '1d10 + 3', 'Muito longe',
@@ -108,7 +109,7 @@ TRACOS = [
 
 EQUIP_USADO = [
     ('Armadura de Batalha', 'CA 16; quebrou, monte outra em 1 semana de tempo livre'),
-    ('Martelo de guerra', '1d8, contusão, versátil 1d10'),
+    ('Martelo de guerra', 'ajustado: 1d6, contusão, acuidade, versátil 1d8'),
     ('Escudo de torre', '+3 de CA, Força 13, ocupa uma mão; desvantagem em furtividade'),
     ('Símbolo sagrado de Brannor', 'acessório'),
 ]
@@ -412,7 +413,7 @@ def pagina2():
           <p class="peq">Melhorias: marque na carta da engenhoca, na frente.</p>""")}
         {secao('Antecedente e Idiomas', f"""<p><b>{p['antecedente']}.</b> {p['antecedente_txt']}</p>
           <p class="peq-t">Idiomas: a língua do seu povo e mais 2 (Int +2).</p><div class="linhas l2"></div>""")}
-        {secao(f"Saga de {p['nome']}", '<p class="peq">Como você perdeu meia orelha, que obra você ainda não terminou, e para quem você canta.</p><div class="linhas encher"></div>', 'cresce')}
+        {secao(f"Saga de {p['nome']}", '<p class="saga">Neto de Dorgrim Mão-de-Brasa, armeiro do batalhão onde Agniezka lutou. Ela tirou o avô ferido de um campo de batalha, e ele morreu devendo o favor. Deixou ao neto o martelo velho e um recado: <i>"Ela resmunga, mas não fecha a porta."</i> A orelha foi a primeira lição: o aço estourou na têmpera. Veio a Torre Vermelha pagar a dívida e aprender com ela.</p><div class="linhas encher"></div>', 'cresce')}
       </div>
     </div>
   </div>
@@ -571,6 +572,7 @@ ol.carga { list-style: none; padding: 0; margin: 0; }
 .exa small { font-size: 8.2pt; }
 .peq { font-size: 8.4pt; font-style: italic; margin: .3mm 0 0; }
 .condicoes { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 3mm; margin-top: 2mm; font-size: 9pt; }
+.saga { font-size: 8.8pt; line-height: 1.25; }
 .oficina { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
 .sec p { font-size: 9pt; }
 ol.passos { margin: .6mm 0 1mm; padding-left: 4.5mm; font-size: 8.6pt; }
