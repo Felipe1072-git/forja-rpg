@@ -32,6 +32,21 @@ Ferreiros de mãos queimadas que sabem que tudo pode ser consertado, melhorado o
 | Pena de grifo | Botas | Movimento, 2 de Mana: salte até perto, sem provocar ataques de oportunidade. |
 | Glândula de aranha gigante | Luvas | Escale paredes e tetos com o movimento normal. |
 
+**Dias de forja.** Fabricar e forjar contam dias de trabalho numa forja, com ferramentas de ferreiro. Marque os dias: você pode parar e continuar em outro tempo livre.
+
+| Item | Tempo | Custo |
+|---|---|---|
+| Mundano de até 10 po | 1 dia | Metade do preço |
+| Mundano de 11 a 100 po | 3 dias | Metade do preço |
+| Mundano de mais de 100 po | 1 semana | Metade do preço |
+| Obra-prima | 1 semana | Um material de fera ou raro |
+
+**Às pressas.** Leve metade do tempo e faça um teste de Inteligência CD 12. Se falhar, o item sai frágil.
+
+**Com ajuda.** Uma forja boa ou outro ferreiro trabalhando com você corta 1 dia de cada semana.
+
+**Sem forja.** Só com as ferramentas, o tempo dobra. Uma obra-prima exige forja.
+
 **Habilidades iniciais.** Escolha 3 na lista ou role 1d20 três vezes. Para começar rápido: Martelada, Ajudante Mecânico e Bomba de Pólvora.
 
 ## PROGRESSÃO DO FERREIRO DE GUERRA

@@ -172,6 +172,7 @@ Além disso, você **carrega** um número de espaços igual ao seu modificador d
 | Espelho | 10 po | 1 | — |
 | Kit de primeiros socorros | 5 po | 1 | 5 usos. Vantagem em testes para estabilizar |
 | Ferramentas de ladrão | 25 po | 1 | Necessárias para abrir fechaduras e desarmar armadilhas |
+| Ferramentas de ferreiro | 25 po | 1 | Necessárias para consertar e forjar metal |
 | Símbolo sagrado | 5 po | — | Acessório |
 | Flechas (20) | 1 po | 20 | Munição |
 | Virotes (20) | 1 po | 20 | Munição |

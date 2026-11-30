@@ -380,6 +380,8 @@ def pagina2():
            <div class="ouro"><span>Ouro</span><span class="branco largo"></span><span>po</span>
              <small class="cinza">(começa com {p['ouro']}; até 100 po não ocupam espaço)</small></div>""")}
         {secao('Traços de Anão', f'<div class="tracos">{tracos}</div>')}
+        {secao('Antecedente e Idiomas', f"""<p><b>{p['antecedente']}.</b> {p['antecedente_txt']}</p>
+          <p class="peq-t">Idiomas: a língua do seu povo e mais 2 (Int +2).</p><div class="linhas l2"></div>""")}
         {secao('Saque e Tesouros', '<div class="linhas encher"></div>', 'cresce')}
       </div>
       <div class="col">
@@ -396,14 +398,24 @@ def pagina2():
               ['Amedrontado', 'Atordoado', 'Caído', 'Cego', 'Enfeitiçado', 'Lento', 'Paralisado', 'Surdo'])}</div>
         """)}
         {secao('Oficina', f"""
-          <p><b>Material de fera.</b> Quando uma criatura poderosa cai perto de você, só você vê a parte que guarda
-            o poder dela. Colher leva 1 turno de exploração; cada criatura dá um material.</p>
-          <p><b>Obra-Prima.</b> No tempo livre, 1 semana: um item mágico com um traço da criatura, mais fraco que
-            o original. Você mantém 1 obra-prima (metade do nível, mínimo 1).</p>
+          <p><b>Material de fera.</b> Criatura poderosa caiu perto de você: só você vê a parte que guarda o poder
+            dela. Colher leva 1 turno de exploração.</p>
+          <p><b>Obra-Prima.</b> 1 semana de forja: item mágico com um traço da criatura, mais fraco que o original.
+            Você mantém 1.</p>
+          <p><b>Dias de forja.</b> Às pressas: metade do tempo, Int CD 12 ou sai frágil. Com ajuda: −1 dia por
+            semana. Sem forja: o dobro. Mundano: 1 dia (até 10 po), 3 (até 100), 1 semana (mais).</p>
           <p><b>Ajuste.</b> Num descanso longo, com ferramentas: uma arma mundana ganha acuidade, alcance, arremesso
             ou versátil, ou perde recarga ou pesada. O dado cai um passo (d8 → d6). Um ajuste por arma.</p>
-          <div class="oficina"><div><p class="peq-t">Materiais guardados:</p><div class="linhas l3"></div></div>
-            <div><p class="peq-t">Obra-prima:</p><div class="linhas l3"></div></div></div>""")}
+          <div class="projeto">
+            <div class="proj-topo"><span class="proj-nome">Elmo de Faro</span><span class="proj-tag">em projeto</span></div>
+            <p class="proj-sub">Obra-prima · elmo com a mandíbula do cão infernal na viseira</p>
+            <p><b>Traço passivo.</b> Você sente o cheiro de criaturas até perto, mesmo invisíveis ou escondidas.
+              Vantagem para rastrear pelo cheiro.</p>
+            <p class="proj-req"><span class="caixa marcada"></span><b>Material:</b> escamas e carcaça do cão infernal da Velistra.
+              <b>Onde:</b> forja da Agniezka. <b>Tempo:</b> 6 dias (1 semana, −1 com a ajuda dela).</p>
+            <div class="proj-dias"><span>Dias de forja</span>{caixas(6)}<span class="pronto"><span class="caixa"></span><b>Pronto</b></span></div>
+          </div>
+          <p class="peq-t">Outros materiais:</p><div class="linhas l1"></div>""")}
         {secao('Subir de Nível', f"""<p class="peq">Ao chegar a {p['xp_proximo']} XP:</p>
           <ol class="passos"><li>+1d8 PV com vantagem, +1 do Robusto (se tirar 1, role de novo, uma vez).</li>
           <li>+3 de Mana máxima. Mana extra máx. = seu nível.</li>
@@ -411,8 +423,6 @@ def pagina2():
             +1 dado, +2 em atributos, Vigor (+1d8 PV) ou Treino.</li>
           <li>Se o mod. de Con subiu, some a diferença ao PV.</li></ol>
           <p class="peq">Melhorias: marque na carta da engenhoca, na frente.</p>""")}
-        {secao('Antecedente e Idiomas', f"""<p><b>{p['antecedente']}.</b> {p['antecedente_txt']}</p>
-          <p class="peq-t">Idiomas: a língua do seu povo e mais 2 (Int +2).</p><div class="linhas l2"></div>""")}
         {secao(f"Saga de {p['nome']}", '<p class="saga">Neto de Dorgrim Mão-de-Brasa, armeiro do batalhão onde Agniezka lutou. Ela tirou o avô ferido de um campo de batalha, e ele morreu devendo o favor. Deixou ao neto o martelo velho e um recado: <i>"Ela resmunga, mas não fecha a porta."</i> A orelha foi a primeira lição: o aço estourou na têmpera. Veio a Torre Vermelha pagar a dívida e aprender com ela.</p><div class="linhas encher"></div>', 'cresce')}
       </div>
     </div>
@@ -573,7 +583,21 @@ ol.carga { list-style: none; padding: 0; margin: 0; }
 .peq { font-size: 8.4pt; font-style: italic; margin: .3mm 0 0; }
 .condicoes { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 3mm; margin-top: 2mm; font-size: 9pt; }
 .saga { font-size: 8.8pt; line-height: 1.25; }
-.oficina { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.projeto { border: .45mm solid var(--tinta); border-radius: 1mm; padding: 1.6mm 2.4mm 1.4mm; position: relative; margin-top: 1.4mm; }
+.projeto::before { content: ""; position: absolute; left: -.45mm; right: -.45mm; top: -.45mm; height: 1.2mm; background: var(--latao); }
+.proj-topo { display: flex; justify-content: space-between; align-items: center; margin-top: .4mm; }
+.proj-nome { font-family: "Cinzel"; font-weight: 700; font-size: 10.5pt; }
+.proj-tag { font-family: "Cinzel"; font-size: 6.4pt; letter-spacing: .08em; color: #fff; background: var(--brasa);
+  padding: .3mm 1.6mm; border-radius: 1mm; }
+.projeto p.proj-sub { font-size: 7.8pt; font-style: italic; color: var(--brasa); margin: .2mm 0 .8mm; }
+.projeto p { margin-bottom: .8mm; }
+.projeto p.proj-req { font-size: 8.2pt; }
+.caixa.marcada { background: var(--tinta); }
+.proj-dias { display: flex; align-items: center; gap: .9mm; font-size: 8pt; font-style: italic; }
+.proj-dias > span:first-child { margin-right: 1mm; }
+.proj-dias .caixa { margin-right: 0; }
+.pronto { margin-left: auto; display: flex; align-items: center; gap: .8mm; font-style: normal; }
+.linhas.l1 { height: 5.8mm; }
 .sec p { font-size: 9pt; }
 ol.passos { margin: .6mm 0 1mm; padding-left: 4.5mm; font-size: 8.6pt; }
 ol.passos li { margin-bottom: .2mm; }
