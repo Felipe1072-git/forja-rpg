@@ -20,6 +20,92 @@
     return new TextDecoder().decode(claro);
   }
 
+  /* A Teia Desenhada: pontos e fios lidos do data-teia, gravado pelo area_mestre.py.
+     Toque num ponto para ver só os fios dele; toque fora para ver todos. */
+  const SVG = 'http://www.w3.org/2000/svg';
+  const TIPOS = { aliado: 'Aliados', inimigo: 'Inimigos', 'família': 'Família' };
+  const lado = s => s.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
+
+  function desenharTeia(caixa) {
+    const { pontos, fios } = JSON.parse(caixa.dataset.teia);
+    const no = (tag, attrs) => {
+      const e = document.createElementNS(SVG, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    };
+    const altura = Math.max(...pontos.map(p => p[3])) + 40;
+    caixa.innerHTML = `
+      <div class="fj-teia-legenda">${Object.entries(TIPOS).map(([t, nome]) =>
+        `<span><i class="fj-teia-fio-${lado(t)}"></i>${nome}</span>`).join('')}</div>
+      <div class="fj-teia-quadro"></div>
+      <div class="fj-teia-nota" aria-live="polite"></div>`;
+    const svg = no('svg', { viewBox: `0 0 680 ${altura}`, role: 'img', 'aria-label': 'Teia dos personagens' });
+    caixa.querySelector('.fj-teia-quadro').appendChild(svg);
+    const nota = caixa.querySelector('.fj-teia-nota');
+    const gFios = svg.appendChild(no('g', {}));
+    const gPontos = svg.appendChild(no('g', {}));
+    const P = {};
+    pontos.forEach(([nome, l, x, y, texto]) => { P[nome] = { nome, lado: l, x, y, texto }; });
+
+    const linhas = fios.filter(([de, para]) => P[de] && P[para]).map(([de, para, tipo, texto]) => ({
+      de, para, tipo, texto,
+      el: gFios.appendChild(no('line', {
+        x1: P[de].x, y1: P[de].y, x2: P[para].x, y2: P[para].y, class: `fj-teia-fio fj-teia-fio-${lado(tipo)}`
+      }))
+    }));
+
+    Object.values(P).forEach(p => {
+      const g = gPontos.appendChild(no('g', {
+        class: `fj-teia-ponto fj-teia-lado-${lado(p.lado)}`, tabindex: 0, role: 'button', 'aria-label': p.nome
+      }));
+      const r = g.appendChild(no('rect', { y: p.y - 15, height: 30, rx: 15 }));
+      const t = g.appendChild(no('text', { x: p.x, y: p.y, 'text-anchor': 'middle', 'dominant-baseline': 'central' }));
+      t.textContent = p.nome;
+      const w = (t.getComputedTextLength() || p.nome.length * 7.5) + 24;
+      r.setAttribute('x', p.x - w / 2);
+      r.setAttribute('width', w);
+      p.el = g;
+      const escolher = ev => { ev.stopPropagation(); focar(p); };
+      g.addEventListener('click', escolher);
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolher(ev); } });
+    });
+
+    function mostrarNota(p, meus) {
+      nota.innerHTML = '';
+      if (!p) { nota.textContent = 'Toque num personagem para ver os fios dele.'; return; }
+      const titulo = nota.appendChild(document.createElement('strong'));
+      titulo.textContent = p.nome;
+      nota.appendChild(document.createElement('span')).textContent = ` · ${p.lado}`;
+      nota.appendChild(document.createElement('p')).textContent = p.texto;
+      const lista = nota.appendChild(document.createElement('ul'));
+      meus.forEach(f => {
+        const li = lista.appendChild(document.createElement('li'));
+        li.className = `fj-teia-item-${lado(f.tipo)}`;
+        const outro = f.de === p.nome ? f.para : f.de;
+        li.appendChild(document.createElement('strong')).textContent = outro;
+        li.appendChild(document.createTextNode(`: ${f.texto}`));
+      });
+    }
+
+    function focar(p) {
+      const perto = new Set(p ? [p.nome] : Object.keys(P));
+      const meus = [];
+      linhas.forEach(f => {
+        const ligado = !p || f.de === p.nome || f.para === p.nome;
+        f.el.classList.toggle('fj-teia-apagado', !ligado);
+        if (p && ligado) { meus.push(f); perto.add(f.de); perto.add(f.para); }
+      });
+      Object.values(P).forEach(q => {
+        q.el.classList.toggle('fj-teia-apagado', !perto.has(q.nome));
+        q.el.classList.toggle('fj-teia-escolhido', q === p);
+      });
+      mostrarNota(p, meus);
+    }
+
+    svg.addEventListener('click', () => focar(null));
+    mostrarNota(null);
+  }
+
   function iniciar() {
     const raiz = document.getElementById('fj-area-mestre');
     if (!raiz) return;
@@ -59,6 +145,7 @@
     function mostrarConteudo(html) {
       raiz.innerHTML = `<div class="fj-area-conteudo">${html}</div>
         <p><button type="button" class="md-button fj-trancar">Trancar</button></p>`;
+      raiz.querySelectorAll('.fj-teia').forEach(desenharTeia);
       raiz.querySelectorAll('.fj-area-conteudo table').forEach(tab => {
         const rolo = document.createElement('div');
         rolo.className = 'md-typeset__scrollwrap';

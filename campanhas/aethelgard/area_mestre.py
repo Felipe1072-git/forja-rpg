@@ -6,6 +6,8 @@ O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
 - Início (`docs/area-mestre/index.md`): a introdução, Os Lugares (com links),
   A Teia, a Mistura de Ideias e Como Preencher;
 - uma página para cada lugar numerado (`## N. Nome`);
+- uma página para "A Teia Desenhada": as tabelas Personagens e Fios viram um
+  desenho interativo (o navegador desenha; veja `separar_teia`);
 - uma página para "O Relógio do Fim" (todos os passos de Agora juntos);
 - uma página para "A Treva: o Mapa", com o mapa da Treva (`mapa-treva.png`).
 
@@ -25,6 +27,7 @@ Uso:
     python campanhas/aethelgard/area_mestre.py SENHA
 """
 import base64
+from html import escape
 import io
 import json
 import os
@@ -49,6 +52,7 @@ ITERACOES = 250_000
 
 # Seções sem número que ganham página própria, e o que entra no começo delas.
 EXTRAS = {
+    'A Teia Desenhada': [],
     'O Relógio do Fim': [],
     'A Treva: o Mapa': ['Toque no mapa para ampliar.', '',
                         '![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, '
@@ -134,6 +138,32 @@ def montar():
     return partes
 
 
+def separar_teia(md):
+    """Tira as tabelas Personagens e Fios da Teia Desenhada e devolve (markdown, dados).
+
+    Tudo a partir do parágrafo **Personagens.** é dado: some do texto e vira o desenho.
+    """
+    if '| Personagem | Lado |' not in md:
+        return md, None
+    texto, _, dados = md.partition('**Personagens.**')
+    pontos, fios = [], []
+    for linha in dados.split('\n'):
+        cel = [c.strip() for c in linha.strip().strip('|').split('|')]
+        if not linha.startswith('|') or set(cel[0]) <= set('-') or cel[0] in ('Personagem', 'De'):
+            continue
+        if len(cel) == 4 and re.fullmatch(r'\d+\s*,\s*\d+', cel[2]):
+            x, y = (int(v) for v in cel[2].split(','))
+            pontos.append([cel[0], cel[1], x, y, cel[3]])
+        elif len(cel) == 4:
+            fios.append(cel)
+    nomes = {p[0] for p in pontos}
+    for de, para, *_ in fios:
+        for nome in (de, para):
+            if nome not in nomes:
+                print(f'Teia: o fio {de} -> {para} cita "{nome}", que não está em Personagens')
+    return texto + '\n\nFJ-TEIA\n', {'pontos': pontos, 'fios': fios}
+
+
 def cifrar(texto, senha):
     sal, iv = os.urandom(16), os.urandom(12)
     kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=ITERACOES)
@@ -160,7 +190,11 @@ def main():
     DADOS.mkdir(parents=True, exist_ok=True)
     feitas = set()
     for parte, titulo, md in partes:
+        md, teia = separar_teia(md)
         html = embutir_imagens(markdown.markdown(md, extensions=['tables', 'attr_list', 'md_in_html']))
+        if teia:
+            dados = escape(json.dumps(teia, ensure_ascii=False), quote=True)
+            html = html.replace('<p>FJ-TEIA</p>', f'<div class="fj-teia" data-teia="{dados}"></div>')
         (DADOS / f'{parte}.json').write_text(json.dumps(cifrar(html, senha)), encoding='utf-8')
         (PAGINAS / f'{parte}.md').write_text(pagina(parte, titulo), encoding='utf-8')
         feitas.add(parte)

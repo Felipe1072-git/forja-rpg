@@ -1923,3 +1923,49 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-zoom { overflow: auto; max-height: 80vh; border: 2px solid var(--fj-linha); background: #fff; margin: 1em 0; }
 .md-typeset .fj-zoom img { display: block; width: 100%; max-width: none; cursor: zoom-in; }
 .md-typeset .fj-zoom.fj-zoom-ativo img { width: 250%; cursor: zoom-out; }
+
+/* Área do Mestre: A Teia Desenhada (assets/js/area-mestre.js) */
+.fj-teia {
+  --fj-teia-aliado: #2f7d63; --fj-teia-inimigo: #a8321f; --fj-teia-familia: #6a4fa3;
+  --fj-teia-fadas: #a83f6e; --fj-teia-drows: #6a4fa3; --fj-teia-vivos: #2f7d63; --fj-teia-grupo: #9a6a0c;
+  --fj-teia-fenda: #a8321f; --fj-teia-mortos: #4f6475; --fj-teia-outros: #6b6257;
+}
+[data-md-color-scheme="slate"] .fj-teia {
+  --fj-teia-aliado: #5fbf98; --fj-teia-inimigo: #e0776d; --fj-teia-familia: #a493de;
+  --fj-teia-fadas: #e08ab0; --fj-teia-drows: #a493de; --fj-teia-vivos: #5fbf98; --fj-teia-grupo: #e0b04a;
+  --fj-teia-fenda: #e0776d; --fj-teia-mortos: #93a9ba; --fj-teia-outros: #b3a894;
+}
+.md-typeset .fj-teia-legenda { display: flex; flex-wrap: wrap; gap: .4em 1.2em; font-size: .8rem; margin: 1em 0 .5em; }
+.md-typeset .fj-teia-legenda span { display: inline-flex; align-items: center; gap: .45em; }
+.md-typeset .fj-teia-legenda i { display: inline-block; width: 28px; border-top: 3px solid; }
+.md-typeset .fj-teia-legenda .fj-teia-fio-aliado { border-color: var(--fj-teia-aliado); }
+.md-typeset .fj-teia-legenda .fj-teia-fio-inimigo { border-top-style: dashed; border-color: var(--fj-teia-inimigo); }
+.md-typeset .fj-teia-legenda .fj-teia-fio-familia { border-top-style: dotted; border-color: var(--fj-teia-familia); }
+.md-typeset .fj-teia-quadro { overflow-x: auto; border: 2px solid var(--fj-linha); -webkit-overflow-scrolling: touch; }
+.md-typeset .fj-teia-quadro svg { display: block; width: 100%; min-width: 600px; height: auto; font-family: var(--fj-titulo-italico); }
+.fj-teia-fio { stroke-width: 1.6; stroke-linecap: round; transition: opacity .2s; }
+.fj-teia-fio.fj-teia-fio-aliado { stroke: var(--fj-teia-aliado); }
+.fj-teia-fio.fj-teia-fio-inimigo { stroke: var(--fj-teia-inimigo); stroke-dasharray: 6 4; }
+.fj-teia-fio.fj-teia-fio-familia { stroke: var(--fj-teia-familia); stroke-dasharray: 1 5; stroke-width: 2.4; }
+.fj-teia-ponto { cursor: pointer; transition: opacity .2s; outline: none; }
+.fj-teia-ponto rect { stroke-width: 1.5; fill: color-mix(in srgb, var(--fj-teia-cor) 16%, var(--md-default-bg-color)); stroke: var(--fj-teia-cor); }
+.fj-teia-ponto text { font-size: 14px; fill: var(--md-default-fg-color); }
+.fj-teia-ponto:focus-visible rect, .fj-teia-escolhido rect { stroke-width: 3; }
+.fj-teia-lado-fadas { --fj-teia-cor: var(--fj-teia-fadas); }
+.fj-teia-lado-drows { --fj-teia-cor: var(--fj-teia-drows); }
+.fj-teia-lado-vivos { --fj-teia-cor: var(--fj-teia-vivos); }
+.fj-teia-lado-grupo { --fj-teia-cor: var(--fj-teia-grupo); }
+.fj-teia-lado-fenda { --fj-teia-cor: var(--fj-teia-fenda); }
+.fj-teia-lado-mortos { --fj-teia-cor: var(--fj-teia-mortos); }
+.fj-teia-lado-outros { --fj-teia-cor: var(--fj-teia-outros); }
+.fj-teia-apagado { opacity: .1; }
+.md-typeset .fj-teia-nota {
+  position: sticky; bottom: 0; z-index: 1; min-height: 4.5em; padding: .7em .9em; margin-top: .5em;
+  background: var(--md-default-bg-color); border: 2px solid var(--fj-linha); font-size: .85rem;
+}
+.md-typeset .fj-teia-nota p { margin: .3em 0; }
+.md-typeset .fj-teia-nota ul { margin: .3em 0 0; padding: 0; list-style: none; }
+.md-typeset .fj-teia-nota li { margin: .15em 0; padding-left: .8em; border-left: 3px solid; }
+.md-typeset .fj-teia-nota li.fj-teia-item-aliado { border-color: var(--fj-teia-aliado); }
+.md-typeset .fj-teia-nota li.fj-teia-item-inimigo { border-left-style: dashed; border-color: var(--fj-teia-inimigo); }
+.md-typeset .fj-teia-nota li.fj-teia-item-familia { border-left-style: dotted; border-color: var(--fj-teia-familia); }
