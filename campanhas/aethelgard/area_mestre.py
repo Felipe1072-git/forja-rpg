@@ -6,6 +6,7 @@ O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
 - Início (`docs/area-mestre/index.md`): a introdução, Os Lugares (com links),
   A Teia, a Mistura de Ideias e Como Preencher;
 - uma página para cada lugar numerado (`## N. Nome`);
+- uma página para "O Relógio do Fim" (todos os passos de Agora juntos);
 - uma página para "A Treva: o Mapa", com o mapa da Treva (`mapa-treva.png`).
 
 Cada parte vira HTML, as imagens são embutidas, e tudo é cifrado com AES-GCM
@@ -48,6 +49,7 @@ ITERACOES = 250_000
 
 # Seções sem número que ganham página própria, e o que entra no começo delas.
 EXTRAS = {
+    'O Relógio do Fim': [],
     'A Treva: o Mapa': ['Toque no mapa para ampliar.', '',
                         '![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, '
                         'a Cidade-Teia dos drows e a Garganta ao sul, e o lago da superfície '
