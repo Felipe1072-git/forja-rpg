@@ -57,6 +57,7 @@ extra_javascript:
   - assets/js/gerador.js
   - assets/js/classes.js
   - assets/js/habilidades.js
+  - assets/js/area-mestre.js
 
 markdown_extensions:
   - tables
@@ -162,3 +163,4 @@ nav:
       - Fichas do Grupo: campanhas/aethelgard-fichas.md
       - A Cidadela Escarlate: campanhas/cidadela-escarlate.md
       - A Cidade Perdida: campanhas/cidade-perdida.md
+      - Área do Mestre: campanhas/mestre.md

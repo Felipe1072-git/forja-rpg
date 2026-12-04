@@ -1907,3 +1907,19 @@ body:has(.fj-vizinhas) .md-footer__inner {
     animation: none;
   }
 }
+
+/* Área do Mestre: senha e mapa com zoom (assets/js/area-mestre.js) */
+.md-typeset .fj-senha { max-width: 28rem; margin: 1.5em 0; }
+.md-typeset .fj-senha label { display: block; font-family: var(--fj-titulo); font-size: 1.2em; margin-bottom: .3em; }
+.md-typeset .fj-senha-linha { display: flex; gap: .5em; flex-wrap: wrap; }
+.md-typeset .fj-senha input {
+  flex: 1 1 12rem; min-height: 44px; padding: 0 .75em; font: inherit; font-size: 16px;
+  color: var(--fj-tinta); background: transparent; border: 2px solid var(--fj-linha);
+}
+.md-typeset .fj-senha .md-button { min-height: 44px; margin: 0; }
+.md-typeset .fj-senha-msg { min-height: 1.5em; margin: .4em 0 0; color: var(--fj-sangue); }
+[data-md-color-scheme="slate"] .md-typeset .fj-senha-msg { color: #e0776d; }
+.md-typeset .fj-area-conteudo .md-typeset__scrollwrap { overflow-x: auto; }
+.md-typeset .fj-zoom { overflow: auto; max-height: 80vh; border: 2px solid var(--fj-linha); background: #fff; margin: 1em 0; }
+.md-typeset .fj-zoom img { display: block; width: 100%; max-width: none; cursor: zoom-in; }
+.md-typeset .fj-zoom.fj-zoom-ativo img { width: 250%; cursor: zoom-out; }
