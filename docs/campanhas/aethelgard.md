@@ -155,7 +155,11 @@ Uma região de Drayone. Java fica no leste, perto da costa, cercada pelas fazend
 
 ![Mapa da região pintado à mão: Java no leste, Torre Vermelha e a Floresta Branca ao norte do lago, o Deserto de Pedra a sudoeste](../assets/images/aethelgard/mapa-drayone-pintado.webp){ .fj-arte loading=lazy }
 
-Mapa de [Dyson Logos](https://dysonlogos.com), pintado à mão pelo Mestre. Para contar os hexágonos, veja a [versão em preto e branco](../assets/images/aethelgard/mapa-drayone.webp).
+O original, em preto e branco, com os hexágonos:
+
+![Mapa da região em preto e branco, com os hexágonos: Java no leste, Torre Vermelha e a Floresta Branca ao norte do lago, o Deserto de Pedra a sudoeste](../assets/images/aethelgard/mapa-drayone.webp){ .fj-arte loading=lazy }
+
+Mapa de [Dyson Logos](https://dysonlogos.com), pintado à mão pelo Mestre.
 
 ## O Grupo
 
