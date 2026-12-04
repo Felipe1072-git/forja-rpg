@@ -1,14 +1,22 @@
 """Área do Mestre do site: cifra o mundo de Aethelgard com uma senha.
 
 O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
-`*-mestre.md`), com o mapa da Treva (`mapa-treva.png`) embutido na seção
-"A Treva: o Mapa" e um sumário no topo. Este script converte o Markdown em
-HTML, embute as imagens e cifra tudo com AES-GCM, numa chave tirada da senha
-(PBKDF2). O site só recebe o arquivo cifrado, `docs/assets/data/area-mestre.json`;
-a página `docs/campanhas/mestre.md` pede a senha e decifra no navegador
-(`docs/assets/js/area-mestre.js`).
+`*-mestre.md`). O script divide o arquivo em páginas:
 
-Rode de novo sempre que mudar o mundo ou o mapa. A senha não fica guardada em
+- Início (`docs/area-mestre/index.md`): a introdução, Os Lugares (com links),
+  A Teia, a Mistura de Ideias e Como Preencher;
+- uma página para cada lugar numerado (`## N. Nome`);
+- uma página para "A Treva: o Mapa", com o mapa da Treva (`mapa-treva.png`).
+
+Cada parte vira HTML, as imagens são embutidas, e tudo é cifrado com AES-GCM
+numa chave tirada da senha (PBKDF2). O site só recebe os arquivos cifrados,
+em `docs/assets/data/mestre/<parte>.json`, e páginas quase vazias em
+`docs/area-mestre/`, que pedem a senha e decifram no navegador
+(`docs/assets/js/area-mestre.js`). A senha certa fica guardada no navegador e
+abre todas as páginas.
+
+Rode de novo sempre que mudar o mundo ou o mapa. Lugar novo pede também uma
+linha no `nav` do `mkdocs.yml`; o script avisa. A senha não fica guardada em
 lugar nenhum. Maiúsculas e espaços não contam: "Porta Velha 7" e
 "portavelha7" são a mesma senha.
 
@@ -16,12 +24,12 @@ Uso:
     python campanhas/aethelgard/area_mestre.py SENHA
 """
 import base64
-import html as htmllib
 import io
 import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import markdown
@@ -31,23 +39,37 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 AQUI = Path(__file__).resolve().parent
+RAIZ = AQUI.parents[1]
 MUNDO = AQUI / 'mundo-mestre.md'
-TITULO_MAPA = '## A Treva: o Mapa'
-MAPA = ('![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, a Cidade-Teia '
-        'dos drows e a Garganta ao sul, e o lago da superfície em tracejado azul](mapa-treva.png)')
-SAIDA = AQUI.parents[1] / 'docs' / 'assets' / 'data' / 'area-mestre.json'
+PAGINAS = RAIZ / 'docs' / 'area-mestre'
+DADOS = RAIZ / 'docs' / 'assets' / 'data' / 'mestre'
+MKDOCS = RAIZ / 'mkdocs.yml'
 ITERACOES = 250_000
+
+# Seções sem número que ganham página própria, e o que entra no começo delas.
+EXTRAS = {
+    'A Treva: o Mapa': ['Toque no mapa para ampliar.', '',
+                        '![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, '
+                        'a Cidade-Teia dos drows e a Garganta ao sul, e o lago da superfície '
+                        'em tracejado azul](mapa-treva.png)', ''],
+}
+# Ordem das seções na página Início (as outras vêm depois, na ordem do arquivo).
+ORDEM_INICIO = ['Os Lugares', 'A Teia', 'Mistura de Ideias']
 
 
 def normalizar(senha):
     return re.sub(r'\s+', '', senha).lower()
 
 
-def embutir_imagens(html, pasta):
+def slug(texto):
+    t = unicodedata.normalize('NFD', texto).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def embutir_imagens(html):
     """Troca cada <img src="arquivo"> local por uma imagem WebP embutida."""
     def troca(m):
-        caminho = (pasta / m.group(2)).resolve()
-        im = Image.open(caminho).convert('RGB')
+        im = Image.open((AQUI / m.group(2)).resolve()).convert('RGB')
         buf = io.BytesIO()
         im.save(buf, 'WEBP', quality=82, method=6)
         dado = base64.b64encode(buf.getvalue()).decode('ascii')
@@ -55,41 +77,102 @@ def embutir_imagens(html, pasta):
     return re.sub(r'(<img[^>]*?src=")(?!data:|https?:)([^"]+)(")', troca, html)
 
 
-def montar_markdown():
+def dividir():
+    """Devolve (introdução, [(título, linhas)]) para cada seção ## do mundo."""
     linhas = MUNDO.read_text(encoding='utf-8').split('\n')
-    if linhas and linhas[0].startswith('# '):
-        linhas = linhas[1:]  # a página do site já tem o título
-    if TITULO_MAPA in linhas:
-        i = linhas.index(TITULO_MAPA)
-        linhas[i + 1:i + 1] = ['', 'Toque no mapa para ampliar.', '', MAPA]
-    return '\n'.join(linhas)
+    intro, secoes = [], []
+    for linha in linhas:
+        if linha.startswith('# '):
+            continue
+        if linha.startswith('## '):
+            secoes.append((linha[3:].strip(), []))
+        elif secoes:
+            secoes[-1][1].append(linha)
+        else:
+            intro.append(linha)
+    return intro, secoes
 
 
-def sumario(tokens):
-    itens = ''.join(f'<li><a href="#{t["id"]}">{htmllib.escape(htmllib.unescape(t["name"]))}</a></li>'
-                    for t in tokens)
-    return f'<nav class="fj-sumario"><p class="fj-sumario-titulo">Sumário</p><ul>{itens}</ul></nav>'
+def montar():
+    """Devolve as partes: [(parte, título da página, markdown)], com o Início primeiro."""
+    intro, secoes = dividir()
+    lugares = {}   # número da tabela -> (título, parte)
+    paginas, inicio = [], []
+    for titulo, corpo in secoes:
+        m = re.match(r'(\d+)\.\s+(.*)', titulo)
+        if m:
+            nome = m.group(2)
+            lugares[m.group(1)] = (nome, slug(nome))
+            paginas.append((slug(nome), nome, '\n'.join(corpo)))
+        elif titulo in EXTRAS:
+            paginas.append((slug(titulo), titulo, '\n'.join(EXTRAS[titulo] + corpo)))
+        else:
+            inicio.append((titulo, corpo))
+    titulos = {nome: parte for nome, parte in lugares.values()}
+
+    def ligar(texto, base):
+        # "(veja A Grande Fenda)" vira link para a página do lugar
+        def troca(m):
+            alvo = titulos.get(m.group(1))
+            return f'(veja [{m.group(1)}]({base}{alvo}/))' if alvo else m.group(0)
+        return re.sub(r'\(veja ([^)]+)\)', troca, texto)
+
+    def linha_lugar(linha):
+        m = re.match(r'\| (\d+) \| ([^|]+?) \|(.*)', linha)
+        if m and m.group(1) in lugares:
+            return f'| {m.group(1)} | [{m.group(2)}]({lugares[m.group(1)][1]}/) |{m.group(3)}'
+        return linha
+
+    inicio.sort(key=lambda s: ORDEM_INICIO.index(s[0]) if s[0] in ORDEM_INICIO else len(ORDEM_INICIO))
+    md_inicio = '\n'.join(intro)
+    for titulo, corpo in inicio:
+        md_inicio += f'\n\n## {titulo}\n' + '\n'.join(linha_lugar(l) for l in corpo)
+    partes = [('index', 'Área do Mestre', ligar(md_inicio, ''))]
+    partes += [(p, t, ligar(md, '../')) for p, t, md in paginas]
+    return partes
+
+
+def cifrar(texto, senha):
+    sal, iv = os.urandom(16), os.urandom(12)
+    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=ITERACOES)
+    chave = kdf.derive(normalizar(senha).encode('utf-8'))
+    b64 = lambda b: base64.b64encode(b).decode('ascii')
+    return {'v': 1, 'iter': ITERACOES, 'sal': b64(sal), 'iv': b64(iv),
+            'dados': b64(AESGCM(chave).encrypt(iv, texto.encode('utf-8'), None))}
+
+
+def pagina(parte, titulo):
+    if parte == 'index':
+        return ('# Área do Mestre\n\nSó para o Mestre de Aethelgard. Jogador, volte para o '
+                '[Guia da Campanha](../campanhas/aethelgard.md).\n\n'
+                '<div id="fj-area-mestre" data-parte="index"></div>\n')
+    return f'# {titulo}\n\n<div id="fj-area-mestre" data-parte="{parte}"></div>\n'
 
 
 def main():
     senha = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('FORJA_SENHA_MESTRE')
     if not senha:
         sys.exit('Passe a senha: python campanhas/aethelgard/area_mestre.py SENHA')
-    md = markdown.Markdown(extensions=['tables', 'attr_list', 'md_in_html', 'toc'])
-    corpo = md.convert(montar_markdown())
-    html = sumario(md.toc_tokens) + embutir_imagens(corpo, AQUI)
-
-    sal, iv = os.urandom(16), os.urandom(12)
-    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=ITERACOES)
-    chave = kdf.derive(normalizar(senha).encode('utf-8'))
-    cifrado = AESGCM(chave).encrypt(iv, html.encode('utf-8'), None)
-
-    b64 = lambda b: base64.b64encode(b).decode('ascii')
-    SAIDA.parent.mkdir(parents=True, exist_ok=True)
-    SAIDA.write_text(json.dumps({'v': 1, 'iter': ITERACOES, 'sal': b64(sal), 'iv': b64(iv),
-                                 'dados': b64(cifrado)}), encoding='utf-8')
-    print(f'{SAIDA.relative_to(AQUI.parents[1])}: {SAIDA.stat().st_size // 1024} KB, '
-          f'{len(md.toc_tokens)} seções')
+    partes = montar()
+    PAGINAS.mkdir(parents=True, exist_ok=True)
+    DADOS.mkdir(parents=True, exist_ok=True)
+    feitas = set()
+    for parte, titulo, md in partes:
+        html = embutir_imagens(markdown.markdown(md, extensions=['tables', 'attr_list', 'md_in_html']))
+        (DADOS / f'{parte}.json').write_text(json.dumps(cifrar(html, senha)), encoding='utf-8')
+        (PAGINAS / f'{parte}.md').write_text(pagina(parte, titulo), encoding='utf-8')
+        feitas.add(parte)
+    # apaga páginas e dados de lugares que saíram do mundo
+    for velho in list(PAGINAS.glob('*.md')) + list(DADOS.glob('*.json')):
+        if velho.stem not in feitas:
+            velho.unlink()
+    total = sum(f.stat().st_size for f in DADOS.glob('*.json')) // 1024
+    print(f'{len(partes)} páginas, {total} KB cifrados')
+    nav = MKDOCS.read_text(encoding='utf-8')
+    faltam = [f'    - "{t}": area-mestre/{p}.md' for p, t, _ in partes
+              if p != 'index' and f'area-mestre/{p}.md' not in nav]
+    if faltam:
+        print('Faltam no nav do mkdocs.yml, na seção Área do Mestre:\n' + '\n'.join(faltam))
 
 
 if __name__ == '__main__':

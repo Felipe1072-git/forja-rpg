@@ -1,15 +1,15 @@
-/* Área do Mestre: pede a senha e decifra assets/data/area-mestre.json no navegador.
+/* Área do Mestre: pede a senha e decifra assets/data/mestre/<parte>.json no navegador.
    O arquivo é gerado por campanhas/aethelgard/area_mestre.py (AES-GCM, chave PBKDF2).
    A senha certa fica guardada neste navegador até o Mestre tocar em "Trancar". */
 (function () {
-  const DADOS = new URL('../data/area-mestre.json', document.currentScript.src).href;
+  const PASTA = new URL('../data/mestre/', document.currentScript.src).href;
   const CHAVE = 'fj-area-mestre';
 
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const normalizar = s => s.replace(/\s+/g, '').toLowerCase();
 
-  async function decifrar(senha) {
-    const resp = await fetch(DADOS, { cache: 'no-cache' });
+  async function decifrar(senha, parte) {
+    const resp = await fetch(PASTA + parte + '.json', { cache: 'no-cache' });
     if (!resp.ok) throw new Error('sem-arquivo');
     const p = await resp.json();
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalizar(senha)), 'PBKDF2', false, ['deriveKey']);
@@ -23,6 +23,7 @@
   function iniciar() {
     const raiz = document.getElementById('fj-area-mestre');
     if (!raiz) return;
+    const parte = raiz.dataset.parte || 'index';
 
     function mostrarForm(msg) {
       raiz.innerHTML = `
@@ -46,7 +47,7 @@
 
     async function abrir(senha, guardar, aviso) {
       try {
-        const html = await decifrar(senha);
+        const html = await decifrar(senha, parte);
         if (guardar) try { localStorage.setItem(CHAVE, senha); } catch (e) { /* navegador sem armazenamento */ }
         mostrarConteudo(html);
       } catch (e) {

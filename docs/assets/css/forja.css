@@ -1923,7 +1923,3 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-zoom { overflow: auto; max-height: 80vh; border: 2px solid var(--fj-linha); background: #fff; margin: 1em 0; }
 .md-typeset .fj-zoom img { display: block; width: 100%; max-width: none; cursor: zoom-in; }
 .md-typeset .fj-zoom.fj-zoom-ativo img { width: 250%; cursor: zoom-out; }
-.md-typeset .fj-sumario { border: 2px solid var(--fj-linha); padding: .4em 1em; margin: 1em 0 2em; }
-.md-typeset .fj-sumario-titulo { font-family: var(--fj-titulo); font-size: 1.2em; margin: .2em 0; }
-.md-typeset .fj-sumario ul { columns: 2 14rem; margin: .3em 0 .6em; padding-left: 1.2em; }
-.md-typeset .fj-sumario li { margin: 0 0 .35em; break-inside: avoid; }
