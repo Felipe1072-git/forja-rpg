@@ -72,7 +72,7 @@ JOGADORES = RAIZ / 'fichas' / 'personalizadas' / 'jogadores.json'
 # A página ganha o slug do título; o PDF vai cifrado junto, para baixar.
 MATERIAL = [
     ('Campanha', 'Notas da Campanha', 'aethelgard-mestre.md', None),
-    ('Campanha', 'Sessão 1: O Sino da Capela', 'o-sino-da-capela-mestre.md', None),
+    ('Campanha', 'Sessão 1: O Sino da Capela', 'o-sino-da-capela-mestre.md', 'o-sino-da-capela-v4-mestre.pdf'),
     ('Campanha', 'De Java a Torre Vermelha', 'aethelgard/viagem-torre-vermelha-mestre.md',
      'aethelgard/pdf/viagem-torre-vermelha.pdf'),
     ('Campanha', 'A Mãe dos Morros', 'aethelgard/mae-dos-morros-mestre.md', 'aethelgard/pdf/mae-dos-morros.pdf'),
