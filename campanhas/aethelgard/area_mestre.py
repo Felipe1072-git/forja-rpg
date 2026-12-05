@@ -66,6 +66,11 @@ EXTRAS = {
 # Ordem das seções na página Início (as outras vêm depois, na ordem do arquivo).
 ORDEM_INICIO = ['Os Lugares', 'A Teia', 'Mistura de Ideias']
 
+# Calendário de Aethelgard e o mês da marca 1 do Relógio do Fim (sugestão: November de 248)
+MESES = ['Janvar', 'Fevrar', 'Marcion', 'Abrel', 'Maiel', 'Junar', 'Julvar', 'Agoston', 'Setember',
+         'Otubrin', 'November', 'Dezember']
+INICIO_RELOGIO = {'mes': 10, 'ano': 248}
+
 CAMPANHAS = AQUI.parent
 JOGADORES = RAIZ / 'fichas' / 'personalizadas' / 'jogadores.json'
 # Material de mesa: (grupo, título da página, nota em campanhas/, PDF em campanhas/ ou None).
@@ -178,13 +183,16 @@ def montar():
     """Devolve as partes: [(parte, título da página, markdown)], com o Início primeiro."""
     intro, secoes = dividir()
     lugares = {}   # número da tabela -> (título, parte)
-    paginas, inicio = [], []
+    paginas, inicio, agora = [], [], []
     for titulo, corpo in secoes:
         m = re.match(r'(\d+)\.\s+(.*)', titulo)
         if m:
             nome = m.group(2)
             lugares[m.group(1)] = (nome, slug(nome))
             paginas.append((slug(nome), nome, '\n'.join(corpo)))
+            passos = passos_agora(corpo)
+            if passos:
+                agora.append({'nome': nome, 'parte': slug(nome), 'passos': passos})
         elif titulo in EXTRAS:
             paginas.append((slug(titulo), titulo, '\n'.join(EXTRAS[titulo] + corpo)))
         else:
@@ -218,11 +226,43 @@ def montar():
         md_inicio += f'\n\n## {titulo}\n' + '\n'.join(linha_lugar(l) for l in corpo)
     partes = [{'parte': 'index', 'titulo': 'Área do Mestre', 'md': ligar(md_inicio, ''), 'base': AQUI}]
     partes += [{'parte': p, 'titulo': t, 'md': ligar(md, '../'), 'base': AQUI} for p, t, md in paginas]
+    for p in partes:
+        if p['titulo'] == 'O Relógio do Fim':
+            p['md'], p['relogio'] = separar_relogio(p['md'], agora)
     for _, titulo, arquivo, pdf in MATERIAL:
         md, base = ler_material(arquivo)
         partes.append({'parte': slug(titulo), 'titulo': titulo, 'md': md, 'base': base,
                        'pdf': CAMPANHAS / pdf if pdf else None})
     return partes
+
+
+def passos_agora(corpo):
+    """Os passos numerados logo depois do parágrafo **Agora.** de um lugar, sem negrito."""
+    passos, dentro = [], False
+    for linha in corpo:
+        if linha.strip() == '**Agora.**':
+            dentro = True
+        elif dentro:
+            m = re.match(r'\d+\.\s+(.*)', linha)
+            if m:
+                passos.append(re.sub(r'\*+', '', m.group(1)).strip())
+            elif linha.strip() and passos:
+                break
+    return passos
+
+
+def separar_relogio(md, agora):
+    """Troca a linha **Relógio.** pelo relógio clicável e devolve (markdown, dados).
+
+    As eras vêm dos títulos ### Era N: Nome (marcas A a B); os relógios dos lugares,
+    dos passos de Agora de cada cartão.
+    """
+    eras = [{'nome': m.group(2), 'de': int(m.group(3)), 'ate': int(m.group(4))}
+            for m in re.finditer(r'^### Era (\d+): (.+?) \(marcas (\d+) a (\d+)\)', md, re.M)]
+    md, n = re.subn(r'^\*\*Relógio\.\*\*.*$', 'FJ-RELOGIO', md, count=1, flags=re.M)
+    if not n:
+        print('Relógio: não achei a linha **Relógio.**')
+    return md, {'eras': eras, 'lugares': agora, 'meses': MESES, 'inicio': INICIO_RELOGIO}
 
 
 def separar_teia(md):
@@ -303,6 +343,9 @@ def main():
         if teia:
             dados = escape(json.dumps(teia, ensure_ascii=False), quote=True)
             html = html.replace('<p>FJ-TEIA</p>', f'<div class="fj-teia" data-teia="{dados}"></div>')
+        if p.get('relogio'):
+            dados = escape(json.dumps(p['relogio'], ensure_ascii=False), quote=True)
+            html = html.replace('<p>FJ-RELOGIO</p>', f'<div class="fj-relogio" data-relogio="{dados}"></div>')
         mudadas += gravar_cifrado(DADOS / f'{parte}.json', html.encode('utf-8'), senha)
         feitas.add(parte)
         pdf = None

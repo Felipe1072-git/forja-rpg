@@ -109,6 +109,235 @@
     mostrarNota(null);
   }
 
+  /* O Relógio do Fim: um relógio de 12 marcas, um relógio de 4 passos por lugar,
+     eventos que o grupo parou e quem tomou o castelo. O estado fica neste navegador;
+     o código de "Levar para outro aparelho" copia tudo. */
+  const ESTADO_RELOGIO = 'fj-relogio-aethelgard';
+
+  function arco(cx, cy, R, r, a0, a1) {
+    const p = (raio, a) => [cx + raio * Math.cos(a), cy + raio * Math.sin(a)].map(v => v.toFixed(2)).join(' ');
+    const grande = a1 - a0 > Math.PI ? 1 : 0;
+    if (r <= 0) return `M ${cx} ${cy} L ${p(R, a0)} A ${R} ${R} 0 ${grande} 1 ${p(R, a1)} Z`;
+    return `M ${p(R, a0)} A ${R} ${R} 0 ${grande} 1 ${p(R, a1)} L ${p(r, a1)} A ${r} ${r} 0 ${grande} 0 ${p(r, a0)} Z`;
+  }
+
+  function desenharRelogio(caixa, conteudo) {
+    const dados = JSON.parse(caixa.dataset.relogio);
+    const no = (tag, attrs) => {
+      const e = document.createElementNS(SVG, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    };
+    let estado = { marca: 0, parados: {}, lugares: {}, tomou: null };
+    try { Object.assign(estado, JSON.parse(localStorage.getItem(ESTADO_RELOGIO)) || {}); } catch (e) { /* nada */ }
+    const guardar = () => { try { localStorage.setItem(ESTADO_RELOGIO, JSON.stringify(estado)); } catch (e) { /* nada */ } };
+    const eraDe = n => dados.eras.findIndex(e => n >= e.de && n <= e.ate);
+    const mesDe = n => {
+      const i = dados.inicio.mes + n - 1;
+      return `${dados.meses[((i % 12) + 12) % 12]} de ${dados.inicio.ano + Math.floor(i / 12)}`;
+    };
+
+    caixa.innerHTML = `
+      <div class="fj-rel-topo">
+        <div class="fj-rel-anel"></div>
+        <div class="fj-rel-info">
+          <p class="fj-rel-marca-atual"></p>
+          <p class="fj-rel-era"></p>
+          <p class="fj-rel-botoes">
+            <button type="button" class="md-button fj-rel-voltar">− Voltar</button>
+            <button type="button" class="md-button md-button--primary fj-rel-avancar">Marcar o mês +</button>
+          </p>
+          <p class="fj-rel-ir"></p>
+        </div>
+      </div>
+      <p class="fj-rel-dica">Toque numa marca para ir direto a ela. Embaixo, toque em <em>Parar</em> num evento que o grupo impediu, e numa linha da tabela de quem tomou o castelo.</p>
+      <h3 class="fj-rel-titulo">Relógios dos lugares</h3>
+      <p class="fj-rel-dica">Um relógio de 4 passos para cada lugar. Toque num passo quando ele acontecer; toque de novo para desfazer.</p>
+      <div class="fj-rel-lugares"></div>
+      <details class="fj-rel-guardar">
+        <summary>Levar para outro aparelho</summary>
+        <p>O relógio fica guardado só neste navegador. Para usar em outro, copie o código aqui e cole lá.</p>
+        <p class="fj-rel-botoes">
+          <button type="button" class="md-button fj-rel-copiar">Copiar código</button>
+          <button type="button" class="md-button fj-rel-colar">Colar código</button>
+          <button type="button" class="md-button fj-rel-zerar">Zerar tudo</button>
+        </p>
+        <p class="fj-rel-msg" role="status"></p>
+      </details>`;
+
+    /* O anel de 12 marcas */
+    const svg = no('svg', { viewBox: '0 0 200 200', role: 'group', 'aria-label': 'Relógio do Fim, 12 marcas' });
+    caixa.querySelector('.fj-rel-anel').appendChild(svg);
+    const fatias = [];
+    for (let n = 1; n <= 12; n++) {
+      const a0 = -Math.PI / 2 + (n - 1) * Math.PI / 6 + 0.035;
+      const a1 = -Math.PI / 2 + n * Math.PI / 6 - 0.035;
+      const g = svg.appendChild(no('g', { class: `fj-rel-fatia fj-rel-era-${eraDe(n) + 1}`, tabindex: 0, role: 'button',
+        'aria-label': `Marca ${n}, ${mesDe(n)}` }));
+      g.appendChild(no('path', { d: arco(100, 100, 94, 60, a0, a1) }));
+      const meio = (a0 + a1) / 2;
+      const t = g.appendChild(no('text', { x: 100 + 77 * Math.cos(meio), y: 100 + 77 * Math.sin(meio),
+        'text-anchor': 'middle', 'dominant-baseline': 'central' }));
+      t.textContent = n;
+      const escolher = () => { estado.marca = estado.marca === n ? n - 1 : n; guardar(); atualizar(); };
+      g.addEventListener('click', escolher);
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolher(); } });
+      fatias.push(g);
+    }
+    const centro = svg.appendChild(no('text', { x: 100, y: 94, class: 'fj-rel-centro', 'text-anchor': 'middle', 'dominant-baseline': 'central' }));
+    const centroMes = svg.appendChild(no('text', { x: 100, y: 120, class: 'fj-rel-centro-mes', 'text-anchor': 'middle', 'dominant-baseline': 'central' }));
+
+    caixa.querySelector('.fj-rel-voltar').addEventListener('click', () => { estado.marca = Math.max(0, estado.marca - 1); guardar(); atualizar(); });
+    caixa.querySelector('.fj-rel-avancar').addEventListener('click', () => { estado.marca = Math.min(12, estado.marca + 1); guardar(); atualizar(); });
+
+    /* Os eventos de cada marca, no texto embaixo */
+    const marcas = {};   // n -> [elementos da marca]
+    const eventos = [];
+    conteudo.querySelectorAll('p > strong:first-child').forEach(forte => {
+      const m = forte.textContent.match(/^(?:Marca (\d+)|Em qualquer fim, na marca (\d+))/);
+      if (!m) return;
+      const n = Number(m[1] || m[2]);
+      const p = forte.parentElement;
+      p.classList.add('fj-rel-marca');
+      if (m[1]) p.id = `marca-${n}`;
+      (marcas[n] = marcas[n] || []).push(p);
+      const lista = p.nextElementSibling;
+      if (lista && lista.tagName === 'UL') {
+        lista.querySelectorAll(':scope > li').forEach(li => {
+          const nome = (li.querySelector('strong') || li).textContent.replace(/\.$/, '').trim();
+          const botao = document.createElement('button');
+          botao.type = 'button';
+          botao.className = 'fj-rel-parar';
+          li.appendChild(botao);
+          botao.addEventListener('click', () => {
+            if (estado.parados[nome]) delete estado.parados[nome]; else estado.parados[nome] = true;
+            guardar(); atualizar();
+          });
+          li.classList.add('fj-rel-evento');
+          eventos.push({ n, nome, li, botao });
+          marcas[n].push(li);
+        });
+      }
+    });
+
+    /* Quem tomou o castelo: as linhas da tabela */
+    const linhasTomou = [];
+    conteudo.querySelectorAll('table').forEach(tab => {
+      const cab = tab.querySelector('th');
+      if (!cab || cab.textContent.trim() !== 'Quem tomou') return;
+      tab.classList.add('fj-rel-tomou');
+      tab.querySelectorAll('tbody tr').forEach(tr => {
+        const nome = tr.cells[0].textContent.trim();
+        tr.tabIndex = 0;
+        const escolher = () => { estado.tomou = estado.tomou === nome ? null : nome; guardar(); atualizar(); };
+        tr.addEventListener('click', escolher);
+        tr.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolher(); } });
+        linhasTomou.push({ nome, tr });
+      });
+    });
+
+    /* Um relógio de 4 passos por lugar */
+    const cartoes = dados.lugares.map(l => {
+      const art = caixa.querySelector('.fj-rel-lugares').appendChild(document.createElement('article'));
+      art.className = 'fj-rel-lugar';
+      const topo = art.appendChild(document.createElement('div'));
+      topo.className = 'fj-rel-lugar-topo';
+      const mini = no('svg', { viewBox: '0 0 50 50', 'aria-hidden': 'true' });
+      topo.appendChild(mini);
+      const pedacos = [0, 1, 2, 3].map(i => mini.appendChild(no('path', {
+        d: arco(25, 25, 22, 0, -Math.PI / 2 + i * Math.PI / 2 + 0.06, -Math.PI / 2 + (i + 1) * Math.PI / 2 - 0.06)
+      })));
+      const titulo = topo.appendChild(document.createElement('a'));
+      titulo.href = `../${l.parte}/`;
+      titulo.textContent = l.nome;
+      const lista = art.appendChild(document.createElement('ol'));
+      const itens = l.passos.map((passo, i) => {
+        const li = lista.appendChild(document.createElement('li'));
+        li.tabIndex = 0;
+        li.setAttribute('role', 'button');
+        li.textContent = passo;
+        const escolher = () => {
+          const atual = estado.lugares[l.parte] || 0;
+          estado.lugares[l.parte] = atual === i + 1 ? i : i + 1;
+          guardar(); atualizar();
+        };
+        li.addEventListener('click', escolher);
+        li.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolher(); } });
+        return li;
+      });
+      return { l, art, pedacos, itens };
+    });
+
+    function atualizar() {
+      const n = estado.marca;
+      fatias.forEach((g, i) => {
+        g.classList.toggle('fj-rel-cheia', i < n);
+        g.classList.toggle('fj-rel-ultima', i === n - 1);
+      });
+      centro.textContent = n ? `Marca ${n}` : 'Início';
+      centroMes.textContent = n ? mesDe(n) : 'nada marcado';
+      const era = n ? dados.eras[eraDe(n)] : null;
+      caixa.querySelector('.fj-rel-marca-atual').textContent = n ? `Marca ${n} de 12 · ${mesDe(n)}` : 'Nenhuma marca ainda';
+      caixa.querySelector('.fj-rel-era').textContent = era ? `Era ${eraDe(n) + 1}: ${era.nome}` :
+        `A marca 1 cai em ${mesDe(1)}.`;
+      const proxima = Math.min(12, n + 1);
+      const ir = caixa.querySelector('.fj-rel-ir');
+      ir.innerHTML = '';
+      if (n < 12) {
+        const a = ir.appendChild(document.createElement('a'));
+        a.href = `#marca-${proxima}`;
+        a.textContent = `O que vem na marca ${proxima} ↓`;
+      }
+      caixa.querySelector('.fj-rel-voltar').disabled = n === 0;
+      caixa.querySelector('.fj-rel-avancar').disabled = n === 12;
+      Object.entries(marcas).forEach(([k, els]) => els.forEach(el => {
+        el.classList.toggle('fj-rel-passou', Number(k) < n);
+        el.classList.toggle('fj-rel-agora', Number(k) === n);
+      }));
+      eventos.forEach(ev => {
+        const parado = !!estado.parados[ev.nome];
+        ev.li.classList.toggle('fj-rel-parado', parado);
+        ev.botao.textContent = parado ? 'Parado ✓' : 'Parar';
+        ev.botao.setAttribute('aria-pressed', parado);
+      });
+      linhasTomou.forEach(({ nome, tr }) => {
+        tr.classList.toggle('fj-rel-escolhida', estado.tomou === nome);
+        tr.classList.toggle('fj-rel-apagada', !!estado.tomou && estado.tomou !== nome);
+      });
+      cartoes.forEach(({ l, art, pedacos, itens }) => {
+        const k = estado.lugares[l.parte] || 0;
+        pedacos.forEach((p, i) => p.classList.toggle('fj-rel-cheia', i < k));
+        itens.forEach((li, i) => {
+          li.classList.toggle('fj-rel-feito', i < k);
+          li.classList.toggle('fj-rel-proximo', i === k);
+        });
+        art.classList.toggle('fj-rel-fim', k >= l.passos.length);
+      });
+    }
+
+    const msg = caixa.querySelector('.fj-rel-msg');
+    caixa.querySelector('.fj-rel-copiar').addEventListener('click', async () => {
+      const codigo = btoa(unescape(encodeURIComponent(JSON.stringify(estado))));
+      try { await navigator.clipboard.writeText(codigo); msg.textContent = 'Código copiado.'; }
+      catch (e) { window.prompt('Copie o código:', codigo); }
+    });
+    caixa.querySelector('.fj-rel-colar').addEventListener('click', () => {
+      const codigo = window.prompt('Cole o código do outro aparelho:');
+      if (!codigo) return;
+      try {
+        estado = Object.assign({ marca: 0, parados: {}, lugares: {}, tomou: null },
+          JSON.parse(decodeURIComponent(escape(atob(codigo.trim())))));
+        guardar(); atualizar(); msg.textContent = 'Relógio carregado.';
+      } catch (e) { msg.textContent = 'Esse código não funcionou.'; }
+    });
+    caixa.querySelector('.fj-rel-zerar').addEventListener('click', () => {
+      if (!window.confirm('Zerar o relógio, os eventos parados e os relógios dos lugares?')) return;
+      estado = { marca: 0, parados: {}, lugares: {}, tomou: null };
+      guardar(); atualizar(); msg.textContent = 'Zerado.';
+    });
+    atualizar();
+  }
+
   function iniciar() {
     const raiz = document.getElementById('fj-area-mestre');
     if (!raiz) return;
@@ -155,6 +384,7 @@
         `<div class="fj-area-conteudo">${html}</div>
         <p><button type="button" class="md-button fj-trancar">Trancar</button></p>`;
       raiz.querySelectorAll('.fj-teia').forEach(desenharTeia);
+      raiz.querySelectorAll('.fj-relogio').forEach(c => desenharRelogio(c, raiz.querySelector('.fj-area-conteudo')));
       if (pdf) {
         const botao = raiz.querySelector('.fj-baixar');
         const msg = raiz.querySelector('.fj-baixar-msg');
@@ -185,7 +415,7 @@
         rolo.appendChild(caixa);
         caixa.appendChild(tab);
       });
-      raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre)').forEach(img => {
+      raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre):not(.fj-arte-mapa)').forEach(img => {
         const caixa = document.createElement('div');
         caixa.className = 'fj-zoom';
         img.replaceWith(caixa);
