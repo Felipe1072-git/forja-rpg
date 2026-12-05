@@ -165,16 +165,29 @@ nav:
       - A Cidade Perdida: campanhas/cidade-perdida.md
   - Área do Mestre:
     - area-mestre/index.md
-    - A Teia Desenhada: area-mestre/a-teia-desenhada.md
-    - O Relógio do Fim: area-mestre/o-relogio-do-fim.md
-    - Java: area-mestre/java.md
-    - Torre Vermelha: area-mestre/torre-vermelha.md
-    - O Reino Élfico: area-mestre/o-reino-elfico.md
-    - A Corte das Fadas: area-mestre/a-corte-das-fadas.md
-    - A Fortaleza Anã: area-mestre/a-fortaleza-ana.md
-    - A Torre da Ilha: area-mestre/a-torre-da-ilha.md
-    - A Grande Fenda: area-mestre/a-grande-fenda.md
-    - A Cidade Perdida: area-mestre/a-cidade-perdida.md
-    - A Terra Morta: area-mestre/a-terra-morta.md
-    - Os Drows da Treva: area-mestre/os-drows-da-treva.md
-    - "A Treva: o Mapa": area-mestre/a-treva-o-mapa.md
+    - Campanha:
+      - Notas da Campanha: area-mestre/notas-da-campanha.md
+      - "Sessão 1: O Sino da Capela": area-mestre/sessao-1-o-sino-da-capela.md
+      - De Java a Torre Vermelha: area-mestre/de-java-a-torre-vermelha.md
+      - A Mãe dos Morros: area-mestre/a-mae-dos-morros.md
+      - A Mina da Treva: area-mestre/a-mina-da-treva.md
+      - "Torre Vermelha: a Vila": area-mestre/torre-vermelha-a-vila.md
+      - Quem É Quem em Torre Vermelha: area-mestre/quem-e-quem-em-torre-vermelha.md
+      - Bestiário: area-mestre/bestiario.md
+    - Cidadela Escarlate:
+      - A Cidadela Escarlate: area-mestre/a-cidadela-escarlate.md
+      - Miniaturas da Cidadela: area-mestre/miniaturas-da-cidadela.md
+    - Mundo:
+      - A Teia Desenhada: area-mestre/a-teia-desenhada.md
+      - O Relógio do Fim: area-mestre/o-relogio-do-fim.md
+      - Java: area-mestre/java.md
+      - Torre Vermelha: area-mestre/torre-vermelha.md
+      - O Reino Élfico: area-mestre/o-reino-elfico.md
+      - A Corte das Fadas: area-mestre/a-corte-das-fadas.md
+      - A Fortaleza Anã: area-mestre/a-fortaleza-ana.md
+      - A Torre da Ilha: area-mestre/a-torre-da-ilha.md
+      - A Grande Fenda: area-mestre/a-grande-fenda.md
+      - A Cidade Perdida: area-mestre/a-cidade-perdida.md
+      - A Terra Morta: area-mestre/a-terra-morta.md
+      - Os Drows da Treva: area-mestre/os-drows-da-treva.md
+      - "A Treva: o Mapa": area-mestre/a-treva-o-mapa.md

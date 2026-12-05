@@ -1969,3 +1969,12 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-teia-nota li.fj-teia-item-aliado { border-color: var(--fj-teia-aliado); }
 .md-typeset .fj-teia-nota li.fj-teia-item-inimigo { border-left-style: dashed; border-color: var(--fj-teia-inimigo); }
 .md-typeset .fj-teia-nota li.fj-teia-item-familia { border-left-style: dotted; border-color: var(--fj-teia-familia); }
+
+/* Área do Mestre: material de mesa (retratos, PDF, linhas de material) */
+.md-typeset .fj-baixar-linha { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1em; }
+.md-typeset .fj-baixar-linha .md-button { min-height: 44px; margin: 0; }
+.md-typeset .fj-area-conteudo h3 { clear: both; }
+.md-typeset .fj-area-conteudo img.fj-retrato-mestre {
+  float: right; width: 96px; height: auto; margin: 0 0 .6em 1em; border: 2px solid var(--fj-linha);
+}
+.md-typeset .fj-area-conteudo p.material { border-left: 3px solid var(--fj-linha); padding-left: .7em; font-size: .9em; }

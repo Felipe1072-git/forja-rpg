@@ -8,16 +8,19 @@
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const normalizar = s => s.replace(/\s+/g, '').toLowerCase();
 
-  async function decifrar(senha, parte) {
-    const resp = await fetch(PASTA + parte + '.json', { cache: 'no-cache' });
+  async function decifrarBytes(senha, arquivo) {
+    const resp = await fetch(PASTA + arquivo + '.json', { cache: 'no-cache' });
     if (!resp.ok) throw new Error('sem-arquivo');
     const p = await resp.json();
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalizar(senha)), 'PBKDF2', false, ['deriveKey']);
     const chave = await crypto.subtle.deriveKey(
       { name: 'PBKDF2', hash: 'SHA-256', salt: b64(p.sal), iterations: p.iter },
       base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const claro = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, chave, b64(p.dados));
-    return new TextDecoder().decode(claro);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, chave, b64(p.dados));
+  }
+
+  async function decifrar(senha, parte) {
+    return new TextDecoder().decode(await decifrarBytes(senha, parte));
   }
 
   /* A Teia Desenhada: pontos e fios lidos do data-teia, gravado pelo area_mestre.py.
@@ -131,10 +134,13 @@
       });
     }
 
+    let senhaAberta = null;
+
     async function abrir(senha, guardar, aviso) {
       try {
         const html = await decifrar(senha, parte);
         if (guardar) try { localStorage.setItem(CHAVE, senha); } catch (e) { /* navegador sem armazenamento */ }
+        senhaAberta = senha;
         mostrarConteudo(html);
       } catch (e) {
         if (!aviso) return mostrarForm('');
@@ -143,9 +149,33 @@
     }
 
     function mostrarConteudo(html) {
-      raiz.innerHTML = `<div class="fj-area-conteudo">${html}</div>
+      const pdf = raiz.dataset.pdf;
+      raiz.innerHTML = (pdf ? `<p class="fj-baixar-linha"><button type="button" class="md-button fj-baixar">Baixar PDF para imprimir</button>
+          <span class="fj-baixar-msg" role="status"></span></p>` : '') +
+        `<div class="fj-area-conteudo">${html}</div>
         <p><button type="button" class="md-button fj-trancar">Trancar</button></p>`;
       raiz.querySelectorAll('.fj-teia').forEach(desenharTeia);
+      if (pdf) {
+        const botao = raiz.querySelector('.fj-baixar');
+        const msg = raiz.querySelector('.fj-baixar-msg');
+        botao.addEventListener('click', async () => {
+          msg.textContent = 'Preparando…';
+          try {
+            const bytes = await decifrarBytes(senhaAberta, pdf);
+            const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = pdf;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            msg.textContent = '';
+          } catch (e) {
+            msg.textContent = 'Não consegui abrir o PDF.';
+          }
+        });
+      }
       raiz.querySelectorAll('.fj-area-conteudo table').forEach(tab => {
         const rolo = document.createElement('div');
         rolo.className = 'md-typeset__scrollwrap';
@@ -155,7 +185,7 @@
         rolo.appendChild(caixa);
         caixa.appendChild(tab);
       });
-      raiz.querySelectorAll('.fj-area-conteudo img').forEach(img => {
+      raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre)').forEach(img => {
         const caixa = document.createElement('div');
         caixa.className = 'fj-zoom';
         img.replaceWith(caixa);

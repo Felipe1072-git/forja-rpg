@@ -9,7 +9,11 @@ O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
 - uma página para "A Teia Desenhada": as tabelas Personagens e Fios viram um
   desenho interativo (o navegador desenha; veja `separar_teia`);
 - uma página para "O Relógio do Fim" (todos os passos de Agora juntos);
-- uma página para "A Treva: o Mapa", com o mapa da Treva (`mapa-treva.png`).
+- uma página para "A Treva: o Mapa", com o mapa da Treva (`mapa-treva.png`);
+- uma página para cada material de mesa da lista MATERIAL (notas da campanha,
+  viagem, vila, ganchos, bestiário, Cidadela Escarlate), com o PDF de impressão
+  para baixar, quando houver. Os nomes dos jogadores
+  (`fichas/personalizadas/jogadores.json`) viram os nomes dos personagens.
 
 Cada parte vira HTML, as imagens são embutidas, e tudo é cifrado com AES-GCM
 numa chave tirada da senha (PBKDF2). O site só recebe os arquivos cifrados,
@@ -62,6 +66,25 @@ EXTRAS = {
 # Ordem das seções na página Início (as outras vêm depois, na ordem do arquivo).
 ORDEM_INICIO = ['Os Lugares', 'A Teia', 'Mistura de Ideias']
 
+CAMPANHAS = AQUI.parent
+JOGADORES = RAIZ / 'fichas' / 'personalizadas' / 'jogadores.json'
+# Material de mesa: (grupo, título da página, nota em campanhas/, PDF em campanhas/ ou None).
+# A página ganha o slug do título; o PDF vai cifrado junto, para baixar.
+MATERIAL = [
+    ('Campanha', 'Notas da Campanha', 'aethelgard-mestre.md', None),
+    ('Campanha', 'Sessão 1: O Sino da Capela', 'o-sino-da-capela-mestre.md', None),
+    ('Campanha', 'De Java a Torre Vermelha', 'aethelgard/viagem-torre-vermelha-mestre.md',
+     'aethelgard/pdf/viagem-torre-vermelha.pdf'),
+    ('Campanha', 'A Mãe dos Morros', 'aethelgard/mae-dos-morros-mestre.md', 'aethelgard/pdf/mae-dos-morros.pdf'),
+    ('Campanha', 'A Mina da Treva', 'aethelgard/mina-da-treva-mestre.md', 'aethelgard/pdf/mina-da-treva.pdf'),
+    ('Campanha', 'Torre Vermelha: a Vila', 'aethelgard/torre-vermelha-mestre.md', 'aethelgard/pdf/torre-vermelha.pdf'),
+    ('Campanha', 'Quem É Quem em Torre Vermelha', 'aethelgard/torre-vermelha-npcs.md',
+     'aethelgard/pdf/torre-vermelha-npcs.pdf'),
+    ('Campanha', 'Bestiário', 'bestiario-mestre.md', None),
+    ('Cidadela Escarlate', 'A Cidadela Escarlate', 'cidadela-escarlate-mestre.md', None),
+    ('Cidadela Escarlate', 'Miniaturas da Cidadela', 'cidadela-escarlate-miniaturas-mestre.md', None),
+]
+
 
 def normalizar(senha):
     return re.sub(r'\s+', '', senha).lower()
@@ -72,15 +95,67 @@ def slug(texto):
     return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
 
 
-def embutir_imagens(html):
-    """Troca cada <img src="arquivo"> local por uma imagem WebP embutida."""
-    def troca(m):
-        im = Image.open((AQUI / m.group(2)).resolve()).convert('RGB')
+def embutir_imagens(html, base=AQUI):
+    """Troca cada <img src="arquivo"> local por uma imagem WebP embutida.
+
+    Retratos (classe fj-retrato-mestre) encolhem para 360 px; o resto fica inteiro.
+    """
+    def troca(tag):
+        m = re.search(r'src="(?!data:|https?:)([^"]+)"', tag.group(0))
+        if not m:
+            return tag.group(0)
+        im = Image.open((base / m.group(1)).resolve()).convert('RGB')
+        if 'fj-retrato-mestre' in tag.group(0):
+            im.thumbnail((360, 360))
         buf = io.BytesIO()
         im.save(buf, 'WEBP', quality=82, method=6)
         dado = base64.b64encode(buf.getvalue()).decode('ascii')
-        return f'{m.group(1)}data:image/webp;base64,{dado}{m.group(3)}'
-    return re.sub(r'(<img[^>]*?src=")(?!data:|https?:)([^"]+)(")', troca, html)
+        return tag.group(0).replace(m.group(0), f'src="data:image/webp;base64,{dado}"')
+    return re.sub(r'<img[^>]*>', troca, html)
+
+
+def sem_jogadores(md):
+    """Troca o nome de cada jogador pelo nome do personagem dele."""
+    if not JOGADORES.exists():
+        return md
+    for personagem, jogador in json.loads(JOGADORES.read_text(encoding='utf-8')).items():
+        nomes = {jogador, jogador.replace('Natan', 'Nathan')}
+        for nome in nomes:
+            md = re.sub(rf' \({re.escape(nome)}\)', '', md)   # "Norvik (Fulano)" vira "Norvik"
+            md = re.sub(rf'\b{re.escape(nome)}\b', personagem.title(), md)
+    return md.replace('| Jogador | Personagem |', '| Personagem | Quem é |')
+
+
+def cartoes_npc(md, base):
+    """Cartões de Quem É Quem (### Nome, retrato:, papel:) viram título, retrato e papel."""
+    def cartao(m):
+        nome, corpo = m.group(1).strip(), m.group(2)
+        if nome == '—':
+            return ''
+        ret = re.search(r'^retrato:\s*(\S+)', corpo, re.M)
+        papel = re.search(r'^papel:\s*(.+)$', corpo, re.M)
+        texto = re.sub(r'^(retrato|papel):.*$\n?', '', corpo, flags=re.M).strip()
+        saida = f'### {nome}\n\n'
+        if ret:
+            achado = next((p for p in (base / 'retratos').glob(ret.group(1) + '.*')), None)
+            if achado:
+                saida += f'![{nome}](retratos/{achado.name}){{ .fj-retrato-mestre }}\n\n'
+        if papel:
+            saida += f'*{papel.group(1).strip()}*\n\n'
+        return saida + texto + '\n\n'
+    md = re.sub(r'^Cada cartão:.*$', '', md, flags=re.M)
+    return re.sub(r'^### (.+)\n((?:(?!^### ).*\n?)*)', cartao, md, flags=re.M)
+
+
+def ler_material(arquivo):
+    """Lê uma nota de mesa e limpa o que é só do PDF (título, marcadores <!-- -->)."""
+    caminho = CAMPANHAS / arquivo
+    md = caminho.read_text(encoding='utf-8')
+    md = re.sub(r'^# .*\n', '', md, count=1)
+    md = re.sub(r'<!--.*?-->\n?', '', md, flags=re.S)
+    if 'retrato:' in md:
+        md = cartoes_npc(md, caminho.parent)
+    return sem_jogadores(md), caminho.parent
 
 
 def dividir():
@@ -131,10 +206,22 @@ def montar():
 
     inicio.sort(key=lambda s: ORDEM_INICIO.index(s[0]) if s[0] in ORDEM_INICIO else len(ORDEM_INICIO))
     md_inicio = '\n'.join(intro)
+    # Material de Mesa logo depois da introdução: o que se usa na sessão
+    md_inicio += '\n\n## Material de Mesa\n'
+    grupo = None
+    for g, titulo, _, pdf in MATERIAL:
+        if g != grupo:
+            md_inicio += f'\n**{g}.**\n\n'
+            grupo = g
+        md_inicio += f'- [{titulo}]({slug(titulo)}/)' + (' (com PDF)' if pdf else '') + '\n'
     for titulo, corpo in inicio:
         md_inicio += f'\n\n## {titulo}\n' + '\n'.join(linha_lugar(l) for l in corpo)
-    partes = [('index', 'Área do Mestre', ligar(md_inicio, ''))]
-    partes += [(p, t, ligar(md, '../')) for p, t, md in paginas]
+    partes = [{'parte': 'index', 'titulo': 'Área do Mestre', 'md': ligar(md_inicio, ''), 'base': AQUI}]
+    partes += [{'parte': p, 'titulo': t, 'md': ligar(md, '../'), 'base': AQUI} for p, t, md in paginas]
+    for _, titulo, arquivo, pdf in MATERIAL:
+        md, base = ler_material(arquivo)
+        partes.append({'parte': slug(titulo), 'titulo': titulo, 'md': md, 'base': base,
+                       'pdf': CAMPANHAS / pdf if pdf else None})
     return partes
 
 
@@ -164,21 +251,40 @@ def separar_teia(md):
     return texto + '\n\nFJ-TEIA\n', {'pontos': pontos, 'fios': fios}
 
 
-def cifrar(texto, senha):
+def chave(senha, sal, iteracoes=ITERACOES):
+    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=iteracoes)
+    return kdf.derive(normalizar(senha).encode('utf-8'))
+
+
+def cifrar(dados, senha):
     sal, iv = os.urandom(16), os.urandom(12)
-    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=ITERACOES)
-    chave = kdf.derive(normalizar(senha).encode('utf-8'))
     b64 = lambda b: base64.b64encode(b).decode('ascii')
     return {'v': 1, 'iter': ITERACOES, 'sal': b64(sal), 'iv': b64(iv),
-            'dados': b64(AESGCM(chave).encrypt(iv, texto.encode('utf-8'), None))}
+            'dados': b64(AESGCM(chave(senha, sal)).encrypt(iv, dados, None))}
 
 
-def pagina(parte, titulo):
+def gravar_cifrado(destino, dados, senha):
+    """Cifra e grava, mas só se o conteúdo mudou: assim o git não guarda cópias iguais."""
+    if destino.exists():
+        try:
+            p = json.loads(destino.read_text(encoding='utf-8'))
+            b = base64.b64decode
+            velho = AESGCM(chave(senha, b(p['sal']), p['iter'])).decrypt(b(p['iv']), b(p['dados']), None)
+            if velho == dados:
+                return False
+        except Exception:
+            pass
+    destino.write_text(json.dumps(cifrar(dados, senha)), encoding='utf-8')
+    return True
+
+
+def pagina(parte, titulo, pdf=None):
     if parte == 'index':
         return ('# Área do Mestre\n\nSó para o Mestre de Aethelgard. Jogador, volte para o '
                 '[Guia da Campanha](../campanhas/aethelgard.md).\n\n'
                 '<div id="fj-area-mestre" data-parte="index"></div>\n')
-    return f'# {titulo}\n\n<div id="fj-area-mestre" data-parte="{parte}"></div>\n'
+    extra = f' data-pdf="{pdf}"' if pdf else ''
+    return f'# {titulo}\n\n<div id="fj-area-mestre" data-parte="{parte}"{extra}></div>\n'
 
 
 def main():
@@ -188,25 +294,32 @@ def main():
     partes = montar()
     PAGINAS.mkdir(parents=True, exist_ok=True)
     DADOS.mkdir(parents=True, exist_ok=True)
-    feitas = set()
-    for parte, titulo, md in partes:
-        md, teia = separar_teia(md)
-        html = embutir_imagens(markdown.markdown(md, extensions=['tables', 'attr_list', 'md_in_html']))
+    feitas, mudadas = set(), 0
+    for p in partes:
+        parte = p['parte']
+        md, teia = separar_teia(p['md'])
+        html = markdown.markdown(md, extensions=['tables', 'attr_list', 'md_in_html'])
+        html = embutir_imagens(html, p['base'])
         if teia:
             dados = escape(json.dumps(teia, ensure_ascii=False), quote=True)
             html = html.replace('<p>FJ-TEIA</p>', f'<div class="fj-teia" data-teia="{dados}"></div>')
-        (DADOS / f'{parte}.json').write_text(json.dumps(cifrar(html, senha)), encoding='utf-8')
-        (PAGINAS / f'{parte}.md').write_text(pagina(parte, titulo), encoding='utf-8')
+        mudadas += gravar_cifrado(DADOS / f'{parte}.json', html.encode('utf-8'), senha)
         feitas.add(parte)
-    # apaga páginas e dados de lugares que saíram do mundo
+        pdf = None
+        if p.get('pdf'):
+            pdf = f'{parte}.pdf'
+            mudadas += gravar_cifrado(DADOS / f'{pdf}.json', p['pdf'].read_bytes(), senha)
+            feitas.add(pdf)
+        (PAGINAS / f'{parte}.md').write_text(pagina(parte, p['titulo'], pdf), encoding='utf-8')
+    # apaga páginas e dados que saíram do mundo ou da lista MATERIAL
     for velho in list(PAGINAS.glob('*.md')) + list(DADOS.glob('*.json')):
         if velho.stem not in feitas:
             velho.unlink()
     total = sum(f.stat().st_size for f in DADOS.glob('*.json')) // 1024
-    print(f'{len(partes)} páginas, {total} KB cifrados')
+    print(f'{len(partes)} páginas, {total} KB cifrados, {mudadas} arquivos mudaram')
     nav = MKDOCS.read_text(encoding='utf-8')
-    faltam = [f'    - "{t}": area-mestre/{p}.md' for p, t, _ in partes
-              if p != 'index' and f'area-mestre/{p}.md' not in nav]
+    faltam = [f'    - "{p["titulo"]}": area-mestre/{p["parte"]}.md' for p in partes
+              if p['parte'] != 'index' and f'area-mestre/{p["parte"]}.md' not in nav]
     if faltam:
         print('Faltam no nav do mkdocs.yml, na seção Área do Mestre:\n' + '\n'.join(faltam))
 
