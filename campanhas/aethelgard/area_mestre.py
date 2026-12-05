@@ -237,15 +237,26 @@ def montar():
 
 
 def passos_agora(corpo):
-    """Os passos numerados logo depois do parágrafo **Agora.** de um lugar, sem negrito."""
+    """Os passos numerados depois do parágrafo **Agora.** de um lugar.
+
+    Cada passo começa com *Marca N.* ou *Marca N, se X tomou o castelo.*; vira
+    {'texto', 'marca', 'dono'} para o relógio do lugar andar junto com o grande.
+    """
     passos, dentro = [], False
     for linha in corpo:
-        if linha.strip() == '**Agora.**':
+        if linha.strip().startswith('**Agora.**'):
             dentro = True
         elif dentro:
             m = re.match(r'\d+\.\s+(.*)', linha)
             if m:
-                passos.append(re.sub(r'\*+', '', m.group(1)).strip())
+                texto = m.group(1)
+                q = re.match(r'\*Marca (\d+)(?:, se (.+?) tomou o castelo)?\.\*\s*(.*)', texto)
+                marca, dono = (int(q.group(1)), q.group(2)) if q else (None, None)
+                if q:
+                    texto = q.group(3)
+                else:
+                    print(f'Relógio: passo sem *Marca N.*: {texto[:50]}')
+                passos.append({'texto': re.sub(r'\*+', '', texto).strip(), 'marca': marca, 'dono': dono})
             elif linha.strip() and passos:
                 break
     return passos

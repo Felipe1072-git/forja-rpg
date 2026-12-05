@@ -128,7 +128,7 @@
       for (const k in attrs) e.setAttribute(k, attrs[k]);
       return e;
     };
-    let estado = { marca: 0, parados: {}, lugares: {}, tomou: null };
+    let estado = { marca: 0, parados: {}, tomou: null };
     try { Object.assign(estado, JSON.parse(localStorage.getItem(ESTADO_RELOGIO)) || {}); } catch (e) { /* nada */ }
     const guardar = () => { try { localStorage.setItem(ESTADO_RELOGIO, JSON.stringify(estado)); } catch (e) { /* nada */ } };
     const eraDe = n => dados.eras.findIndex(e => n >= e.de && n <= e.ate);
@@ -150,9 +150,9 @@
           <p class="fj-rel-ir"></p>
         </div>
       </div>
-      <p class="fj-rel-dica">Toque numa marca para ir direto a ela. Embaixo, toque em <em>Parar</em> num evento que o grupo impediu, e numa linha da tabela de quem tomou o castelo.</p>
+      <p class="fj-rel-dica">Toque numa marca para ir direto a ela. Embaixo, toque em <em>Parar</em> num evento que o grupo impediu, e, na Era 4, em <em>Foi este</em> no dono do castelo.</p>
       <h3 class="fj-rel-titulo">Relógios dos lugares</h3>
-      <p class="fj-rel-dica">Um relógio de 4 passos para cada lugar. Toque num passo quando ele acontecer; toque de novo para desfazer.</p>
+      <p class="fj-rel-dica">Os mesmos eventos, agrupados por lugar. Eles andam sozinhos com o relógio grande: cada passo acontece na marca escrita nele. Toque num passo só se o grupo o impediu (ele fica riscado); toque de novo para desfazer.</p>
       <div class="fj-rel-lugares"></div>
       <details class="fj-rel-guardar">
         <summary>Levar para outro aparelho</summary>
@@ -220,20 +220,24 @@
       }
     });
 
-    /* Quem tomou o castelo: as linhas da tabela */
+    /* Quem tomou o castelo: os blocos "#### Se … tomou", cada um com um botão */
     const linhasTomou = [];
-    conteudo.querySelectorAll('table').forEach(tab => {
-      const cab = tab.querySelector('th');
-      if (!cab || cab.textContent.trim() !== 'Quem tomou') return;
-      tab.classList.add('fj-rel-tomou');
-      tab.querySelectorAll('tbody tr').forEach(tr => {
-        const nome = tr.cells[0].textContent.trim();
-        tr.tabIndex = 0;
-        const escolher = () => { estado.tomou = estado.tomou === nome ? null : nome; guardar(); atualizar(); };
-        tr.addEventListener('click', escolher);
-        tr.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolher(); } });
-        linhasTomou.push({ nome, tr });
-      });
+    conteudo.querySelectorAll('h4').forEach(h4 => {
+      const m = h4.textContent.trim().match(/^Se (.+) tomou$/);
+      if (!m) return;
+      const nome = m[1];
+      const bloco = document.createElement('div');
+      bloco.className = 'fj-rel-dono';
+      h4.before(bloco);
+      const lista = h4.nextElementSibling;
+      bloco.appendChild(h4);
+      if (lista && lista.tagName === 'UL') bloco.appendChild(lista);
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'fj-rel-parar';
+      h4.appendChild(botao);
+      botao.addEventListener('click', () => { estado.tomou = estado.tomou === nome ? null : nome; guardar(); atualizar(); });
+      linhasTomou.push({ nome, tr: bloco, botao });
     });
 
     /* Um relógio de 4 passos por lugar */
@@ -255,10 +259,13 @@
         const li = lista.appendChild(document.createElement('li'));
         li.tabIndex = 0;
         li.setAttribute('role', 'button');
-        li.textContent = passo;
+        const quando = li.appendChild(document.createElement('span'));
+        quando.className = 'fj-rel-quando';
+        quando.textContent = passo.marca ? `Marca ${passo.marca}` + (passo.dono ? `, se ${passo.dono} tomou` : '') : '';
+        li.appendChild(document.createTextNode(passo.texto));
+        const chave = `${l.parte}:${i}`;
         const escolher = () => {
-          const atual = estado.lugares[l.parte] || 0;
-          estado.lugares[l.parte] = atual === i + 1 ? i : i + 1;
+          if (estado.parados[chave]) delete estado.parados[chave]; else estado.parados[chave] = true;
           guardar(); atualizar();
         };
         li.addEventListener('click', escolher);
@@ -300,18 +307,31 @@
         ev.botao.textContent = parado ? 'Parado ✓' : 'Parar';
         ev.botao.setAttribute('aria-pressed', parado);
       });
-      linhasTomou.forEach(({ nome, tr }) => {
-        tr.classList.toggle('fj-rel-escolhida', estado.tomou === nome);
-        tr.classList.toggle('fj-rel-apagada', !!estado.tomou && estado.tomou !== nome);
+      linhasTomou.forEach(({ nome, tr, botao }) => {
+        const este = estado.tomou === nome;
+        tr.classList.toggle('fj-rel-escolhida', este);
+        tr.classList.toggle('fj-rel-apagada', !!estado.tomou && !este);
+        botao.textContent = este ? 'Foi este ✓' : 'Foi este';
+        botao.setAttribute('aria-pressed', este);
       });
       cartoes.forEach(({ l, art, pedacos, itens }) => {
-        const k = estado.lugares[l.parte] || 0;
-        pedacos.forEach((p, i) => p.classList.toggle('fj-rel-cheia', i < k));
-        itens.forEach((li, i) => {
-          li.classList.toggle('fj-rel-feito', i < k);
-          li.classList.toggle('fj-rel-proximo', i === k);
+        let proximo = -1, feitos = 0;
+        l.passos.forEach((passo, i) => {
+          const parado = !!estado.parados[`${l.parte}:${i}`];
+          const outroDono = !!passo.dono && !!estado.tomou && estado.tomou !== passo.dono;
+          const chegou = passo.marca && passo.marca <= n && (!passo.dono || estado.tomou === passo.dono);
+          const feito = chegou && !parado && !outroDono;
+          if (feito) feitos++;
+          if (!feito && !parado && !outroDono && proximo < 0) proximo = i;
+          const li = itens[i];
+          li.classList.toggle('fj-rel-feito', feito);
+          li.classList.toggle('fj-rel-parado', parado);
+          li.classList.toggle('fj-rel-descartado', outroDono && !parado);
+          pedacos[i].classList.toggle('fj-rel-cheia', feito);
+          pedacos[i].classList.toggle('fj-rel-riscada', parado || outroDono);
         });
-        art.classList.toggle('fj-rel-fim', k >= l.passos.length);
+        itens.forEach((li, i) => li.classList.toggle('fj-rel-proximo', i === proximo));
+        art.classList.toggle('fj-rel-fim', feitos === l.passos.length);
       });
     }
 
@@ -325,14 +345,14 @@
       const codigo = window.prompt('Cole o código do outro aparelho:');
       if (!codigo) return;
       try {
-        estado = Object.assign({ marca: 0, parados: {}, lugares: {}, tomou: null },
+        estado = Object.assign({ marca: 0, parados: {}, tomou: null },
           JSON.parse(decodeURIComponent(escape(atob(codigo.trim())))));
         guardar(); atualizar(); msg.textContent = 'Relógio carregado.';
       } catch (e) { msg.textContent = 'Esse código não funcionou.'; }
     });
     caixa.querySelector('.fj-rel-zerar').addEventListener('click', () => {
       if (!window.confirm('Zerar o relógio, os eventos parados e os relógios dos lugares?')) return;
-      estado = { marca: 0, parados: {}, lugares: {}, tomou: null };
+      estado = { marca: 0, parados: {}, tomou: null };
       guardar(); atualizar(); msg.textContent = 'Zerado.';
     });
     atualizar();

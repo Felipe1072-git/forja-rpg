@@ -2027,6 +2027,11 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-rel-lugar ol li.fj-rel-feito { color: var(--md-default-fg-color--light); border-left-color: var(--fj-rel-era-2); }
 .md-typeset .fj-rel-lugar ol li.fj-rel-feito::marker { content: "✓ "; color: var(--fj-rel-era-2); }
 .md-typeset .fj-rel-lugar ol li.fj-rel-proximo { font-weight: 600; border-left-color: var(--md-default-fg-color); }
+.md-typeset .fj-rel-lugar ol li.fj-rel-parado { text-decoration: line-through; opacity: .5; }
+.md-typeset .fj-rel-lugar ol li.fj-rel-descartado { opacity: .4; }
+.md-typeset .fj-rel-quando { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--fj-rel-era-2); }
+.md-typeset li.fj-rel-parado .fj-rel-quando, .md-typeset li.fj-rel-descartado .fj-rel-quando { color: inherit; }
+.md-typeset .fj-rel-lugar-topo svg path.fj-rel-riscada { fill: transparent; stroke-dasharray: 2 3; opacity: .5; }
 .md-typeset .fj-rel-guardar { margin-top: 1.2em; font-size: .8rem; }
 .md-typeset .fj-rel-guardar summary { cursor: pointer; font-weight: 700; }
 /* as marcas e os eventos no texto */
@@ -2039,8 +2044,11 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-rel-parar { margin-left: .5em; padding: .05em .6em; font: inherit; font-size: .72rem; border: 1px solid currentColor;
   border-radius: 1em; background: transparent; color: var(--md-default-fg-color--light); cursor: pointer; text-decoration: none; display: inline-block; }
 .md-typeset li.fj-rel-parado .fj-rel-parar { color: var(--fj-rel-ok); border-color: var(--fj-rel-ok); opacity: 1; }
-.md-typeset table.fj-rel-tomou tbody tr { cursor: pointer; }
-.md-typeset table.fj-rel-tomou tr.fj-rel-escolhida td { background: color-mix(in srgb, var(--fj-rel-era-2) 14%, transparent); font-weight: 600; }
-.md-typeset table.fj-rel-tomou tr.fj-rel-apagada td { opacity: .4; }
+.md-typeset .fj-rel-dono { border: 2px solid var(--fj-linha); padding: .2em .9em .1em; margin: .8em 0; }
+.md-typeset .fj-rel-dono h4 { margin: .5em 0 .2em; display: flex; align-items: center; justify-content: space-between; gap: .5em; }
+.md-typeset .fj-rel-dono ul { margin-top: .3em; }
+.md-typeset .fj-rel-dono.fj-rel-escolhida { border-color: var(--fj-rel-era-2); border-width: 3px; }
+.md-typeset .fj-rel-dono.fj-rel-escolhida .fj-rel-parar { color: var(--fj-rel-era-2); border-color: var(--fj-rel-era-2); }
+.md-typeset .fj-rel-dono.fj-rel-apagada { opacity: .4; }
 /* mapas das regiões na Área do Mestre: cabem na tela sem rolar */
 .md-typeset .fj-area-conteudo img.fj-arte-mapa { max-height: 72vh; width: auto; }
