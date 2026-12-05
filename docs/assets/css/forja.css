@@ -2052,3 +2052,17 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-rel-dono.fj-rel-apagada { opacity: .4; }
 /* mapas das regiões na Área do Mestre: cabem na tela sem rolar */
 .md-typeset .fj-area-conteudo img.fj-arte-mapa { max-height: 72vh; width: auto; }
+/* Área do Mestre: índice montado depois de decifrar (assets/js/area-mestre.js) */
+.md-typeset .fj-area-conteudo h2[id], .md-typeset .fj-area-conteudo h3[id] { scroll-margin-top: 5.5rem; }
+.md-typeset .fj-indice-movel { border: 2px solid var(--fj-linha); padding: .3em .9em; margin: 0 0 1.2em; font-size: .85rem; }
+.md-typeset .fj-indice-movel summary { cursor: pointer; font-weight: 700; }
+.md-typeset .fj-indice-movel ul { list-style: none; margin: .4em 0 .2em; padding: 0; }
+.md-typeset .fj-indice-movel li { margin: .25em 0; }
+.md-typeset .fj-indice-movel li li { margin-left: 1em; font-size: .92em; }
+.md-typeset .fj-indice-movel nav { display: contents; }
+@media screen and (min-width: 60em) { .md-typeset .fj-indice-movel { display: none; } }
+.md-typeset details.fj-indice-movel { box-shadow: none; border-radius: 0; background: transparent; border: 2px solid var(--fj-linha); }
+.md-typeset details.fj-indice-movel > summary { background: transparent; padding: .5em 1.8em .5em 0; font-variant: small-caps; letter-spacing: .03em; }
+.md-typeset details.fj-indice-movel > summary::before { display: none; }
+.md-typeset details.fj-indice-movel > summary::after { background-color: var(--md-default-fg-color); }
+.md-typeset details.fj-indice-movel a { text-decoration: none; }

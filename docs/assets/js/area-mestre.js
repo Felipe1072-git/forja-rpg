@@ -358,6 +358,78 @@
     atualizar();
   }
 
+  /* Índice da página: o conteúdo só existe depois de decifrado, então o MkDocs não
+     consegue montar o índice da direita. Montamos aqui, com os ## e ### do conteúdo,
+     no mesmo lugar e com as mesmas classes do Material; em tela estreita, vira uma
+     caixa "Nesta página" no topo. */
+  function montarIndice(conteudo) {
+    const titulos = [...conteudo.querySelectorAll('h2, h3')].filter(h => !h.closest('.fj-relogio'));
+    if (titulos.length < 2) return;
+    const usados = new Set([...document.querySelectorAll('[id]')].map(e => e.id));
+    titulos.forEach(h => {
+      if (h.id) return;
+      const base = h.textContent.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'secao';
+      let id = base, k = 2;
+      while (usados.has(id)) id = `${base}-${k++}`;
+      usados.add(id);
+      h.id = id;
+    });
+    const lista = () => {
+      const ul = document.createElement('ul');
+      ul.className = 'md-nav__list';
+      let atual = null;
+      titulos.forEach(h => {
+        const li = document.createElement('li');
+        li.className = 'md-nav__item';
+        const a = li.appendChild(document.createElement('a'));
+        a.className = 'md-nav__link';
+        a.href = `#${h.id}`;
+        a.appendChild(document.createElement('span')).className = 'md-ellipsis';
+        a.firstChild.textContent = h.textContent;
+        if (h.tagName === 'H3' && atual) {
+          let sub = atual.querySelector(':scope > nav > ul');
+          if (!sub) {
+            const nav = atual.appendChild(document.createElement('nav'));
+            nav.className = 'md-nav';
+            sub = nav.appendChild(document.createElement('ul'));
+            sub.className = 'md-nav__list';
+          }
+          sub.appendChild(li);
+        } else {
+          ul.appendChild(li);
+          atual = li;
+        }
+      });
+      return ul;
+    };
+    const lateral = document.querySelector('.md-sidebar--secondary .md-nav--secondary');
+    const links = [];
+    if (lateral) {
+      lateral.innerHTML = '<label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"></span>Índice</label>';
+      lateral.appendChild(lista());
+      links.push(...lateral.querySelectorAll('a'));
+    }
+    const movel = document.createElement('details');
+    movel.className = 'fj-indice-movel';
+    movel.innerHTML = '<summary>Nesta página</summary>';
+    movel.appendChild(lista());
+    movel.addEventListener('click', ev => { if (ev.target.closest('a')) movel.open = false; });
+    conteudo.prepend(movel);
+    /* destaca no índice a seção que está na tela */
+    const marcar = () => {
+      let ativo = titulos[0];
+      titulos.forEach(h => { if (h.getBoundingClientRect().top < 170) ativo = h; });
+      links.forEach(a => a.classList.toggle('md-nav__link--active', a.getAttribute('href') === `#${ativo.id}`));
+    };
+    window.addEventListener('scroll', marcar, { passive: true });
+    marcar();
+    if (location.hash) {
+      const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (alvo) alvo.scrollIntoView();
+    }
+  }
+
   function iniciar() {
     const raiz = document.getElementById('fj-area-mestre');
     if (!raiz) return;
@@ -448,8 +520,11 @@
           }
         });
       });
+      montarIndice(raiz.querySelector('.fj-area-conteudo'));
       raiz.querySelector('.fj-trancar').addEventListener('click', () => {
         try { localStorage.removeItem(CHAVE); } catch (e) { /* nada */ }
+        const lateral = document.querySelector('.md-sidebar--secondary .md-nav--secondary');
+        if (lateral) lateral.innerHTML = '';
         mostrarForm('Trancada.');
       });
     }
