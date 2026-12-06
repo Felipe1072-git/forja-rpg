@@ -1,0 +1,5138 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Regras da mesa — fantasia simples, perigosa e criada pelos jogadores">
+      
+      
+        <meta name="author" content="Paulo Souza">
+      
+      
+        <link rel="canonical" href="https://felipe1072-git.github.io/forja-rpg/classes/">
+      
+      
+        <link rel="prev" href="../personagem/forjado/">
+      
+      
+        <link rel="next" href="guerreiro/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Classes - Forja RPG</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=EB+Garamond:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"EB Garamond";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/css/forja.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#classes" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Forja RPG" class="md-header__button md-logo" aria-label="Forja RPG" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5v5c4.03 2.47-.56 4.97-3 6v3h15v-3c-6.41-2.73-3.53-7 1-8V5zM2 6c.81 2.13 2.42 3.5 5 4V6z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Forja RPG
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Classes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="red"  aria-label="Papel (modo claro)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Papel (modo claro)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="red"  aria-label="Tinta (modo escuro)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Tinta (modo escuro)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Felipe1072-git/forja-rpg" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Felipe1072-git/forja-rpg
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../jogo/basico/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Regras
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../personagem/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Personagem
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Classes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../habilidades/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Habilidades
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../divindades/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Divindades
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../equipamento/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Equipamento
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../mestre/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Mestre
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../fichas/personagem/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Fichas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../gerador/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Gerador
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../campanhas/aethelgard/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Campanhas
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../area-mestre/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Área do Mestre
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Forja RPG" class="md-nav__button md-logo" aria-label="Forja RPG" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5v5c4.03 2.47-.56 4.97-3 6v3h15v-3c-6.41-2.73-3.53-7 1-8V5zM2 6c.81 2.13 2.42 3.5 5 4V6z"/></svg>
+
+    </a>
+    Forja RPG
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Felipe1072-git/forja-rpg" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Felipe1072-git/forja-rpg
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regras
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Regras
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jogo/basico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O Básico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jogo/testes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes e Rolagens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jogo/exploracao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jogo/combate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jogo/viagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jogo/tempo-livre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tempo Livre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../personagem/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Personagem
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Personagem
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../personagem/ancestralidades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ancestralidades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../personagem/detalhes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antecedente, Tendência e Títulos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../personagem/quem-e-voce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quem É Você?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../personagem/avanco/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avanço de Nível
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../personagem/forjado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Personagem Forjado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clássicas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Clássicas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guerreiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guerreiro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sacerdote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sacerdote
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ladino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ladino
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mago/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mago
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="barbaro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bárbaro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="patrulheiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Patrulheiro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bardo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bardo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="druida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Druida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="paladino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paladino
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="feiticeiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feiticeiro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="monge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="alquimista/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alquimista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="duelista/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Duelista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="necromante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Necromante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="malvidente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Malvidente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cacador-de-prata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caçador de Prata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="legionario-arcano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legionário Arcano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bastiao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bastião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ilusionista/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ilusionista
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="xama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xamã
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exóticas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exóticas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guerreiro-basilisco/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guerreiro Basilisco
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cavaleiro-verde/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cavaleiro Verde
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cavaleiro-profano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cavaleiro Profano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lamina-silenciosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lâmina Silenciosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lobo-do-mar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobo do Mar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ferreiro-de-guerra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ferreiro de Guerra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sangue-de-dragao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sangue de Dragão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dobrador-elemental/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dobrador Elemental
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quebra-feitico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quebra-Feitiço
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="carcereiro-do-abismo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Carcereiro do Abismo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sanguimante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sanguimante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="empireo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empíreo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="retornado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retornado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mente-mestra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mente Mestra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="arcanista-selvagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arcanista Selvagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metamorfo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metamorfo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cronomante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cronomante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="transmutador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transmutador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cavaleiro-astral/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cavaleiro Astral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aberracao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aberração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="criomante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criomante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../habilidades/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Habilidades
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Habilidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../habilidades/criando/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criando Habilidades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../divindades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divindades
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Equipamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../mestre/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mestre
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mestre
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mestre/encontros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encontros e Perigos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mestre/tesouros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tesouros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mestre/modos-e-monstros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modos de Jogo e Monstros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mestre/geradores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geradores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fichas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fichas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/personagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de Personagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/funil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de Funil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/criacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criação de Personagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/jogador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência do Jogador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/mestre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência do Mestre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/exploracao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de Exploração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/tesouros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tabelas de Tesouro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/mundo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de Mundo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/quem-e-voce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha Quem É Você?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/divindade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ficha de Divindade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/plano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O Plano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fichas/cemiterio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cemitério do Funil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gerador/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gerador
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Campanhas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Campanhas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_1" id="__nav_11_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aethelgard
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aethelgard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../campanhas/aethelgard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia da Campanha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../campanhas/aethelgard-fichas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fichas do Grupo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../campanhas/cidadela-escarlate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Cidadela Escarlate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../campanhas/cidade-perdida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Cidade Perdida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../area-mestre/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Área do Mestre
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Área do Mestre
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_2" id="__nav_12_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Campanha
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Campanha
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/notas-da-campanha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notas da Campanha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/sessao-1-o-sino-da-capela/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessão 1: O Sino da Capela
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/de-java-a-torre-vermelha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    De Java a Torre Vermelha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-mae-dos-morros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Mãe dos Morros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-mina-da-treva/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Mina da Treva
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/torre-vermelha-a-vila/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torre Vermelha: a Vila
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/quem-e-quem-em-torre-vermelha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quem É Quem em Torre Vermelha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/bestiario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bestiário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_12_3" id="__nav_12_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cidadela Escarlate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cidadela Escarlate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-cidadela-escarlate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Cidadela Escarlate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/miniaturas-da-cidadela/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miniaturas da Cidadela
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../area-mestre/quem/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mundo
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12_4" id="__nav_12_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_12_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mundo
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-teia-desenhada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Teia Desenhada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/o-relogio-do-fim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O Relógio do Fim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/torre-vermelha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Torre Vermelha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/o-reino-elfico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O Reino Élfico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-corte-das-fadas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Corte das Fadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-fortaleza-ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Fortaleza Anã
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-torre-da-ilha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Torre da Ilha
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-grande-fenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Grande Fenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-cidade-perdida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Cidade Perdida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-terra-morta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Terra Morta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/os-drows-da-treva/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Os Drows da Treva
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/as-colinas-da-horda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    As Colinas da Horda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-colina-mansa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Colina Mansa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../area-mestre/a-treva-o-mapa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Treva: o Mapa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#classes-exoticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLASSES EXÓTICAS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#habilidades-da-classe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HABILIDADES DA CLASSE
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegação" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Início
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Classes
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="classes">Classes<a class="headerlink" href="#classes" title="Permanent link">&para;</a></h1>
+<p>Sua classe é o seu ofício. Ela define seu dado de vida, suas proficiências, seu atributo principal, sua Mana e suas habilidades. Escolha uma.</p>
+<div class="fj-galeria" data-modo="previa"><div class="fj-galeria-barra"><div class="fj-abas" role="group" aria-label="Grupo"><button type="button" class="fj-aba" data-grupo="todas" aria-pressed="true">Todas</button><button type="button" class="fj-aba" data-grupo="classica" aria-pressed="false">Clássicas</button><button type="button" class="fj-aba" data-grupo="exotica" aria-pressed="false">Exóticas</button></div><div class="fj-chips" role="group" aria-label="Base"><button type="button" class="fj-chip" data-base="d4" aria-pressed="false">d4</button><button type="button" class="fj-chip" data-base="d6" aria-pressed="false">d6</button><button type="button" class="fj-chip" data-base="d8" aria-pressed="false">d8</button><button type="button" class="fj-chip" data-base="d10" aria-pressed="false">d10</button><button type="button" class="fj-chip" data-base="d12" aria-pressed="false">d12</button></div><input type="search" class="fj-busca" placeholder="Procurar classe ou atributo…" aria-label="Procurar classe"><button type="button" class="fj-rolar" title="Rola 1d20 entre as 20 clássicas (Personagem Aleatório)"><span class="fj-rolar-dado" aria-hidden="true">20</span> Rolar classe</button></div><div class="fj-classes"><a class="fj-classe" href="guerreiro/" data-slug="guerreiro" data-grupo="classica" data-base="d10" data-busca="guerreiro força ou destreza"><span class="fj-classe-face" title="Face 1 do d20">1</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/guerreiro.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Guerreiro</span><span class="fj-classe-info"><b>d10</b> · Força ou Destreza</span></a><a class="fj-classe" href="sacerdote/" data-slug="sacerdote" data-grupo="classica" data-base="d8" data-busca="sacerdote sabedoria"><span class="fj-classe-face" title="Face 2 do d20">2</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/sacerdote.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Sacerdote</span><span class="fj-classe-info"><b>d8</b> · Sabedoria</span></a><a class="fj-classe" href="ladino/" data-slug="ladino" data-grupo="classica" data-base="d6" data-busca="ladino destreza"><span class="fj-classe-face" title="Face 3 do d20">3</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/ladino.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Ladino</span><span class="fj-classe-info"><b>d6</b> · Destreza</span></a><a class="fj-classe" href="mago/" data-slug="mago" data-grupo="classica" data-base="d4" data-busca="mago inteligência"><span class="fj-classe-face" title="Face 4 do d20">4</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/mago.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Mago</span><span class="fj-classe-info"><b>d4</b> · Inteligência</span></a><a class="fj-classe" href="barbaro/" data-slug="barbaro" data-grupo="classica" data-base="d12" data-busca="bárbaro força"><span class="fj-classe-face" title="Face 5 do d20">5</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/barbaro.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Bárbaro</span><span class="fj-classe-info"><b>d12</b> · Força</span></a><a class="fj-classe" href="patrulheiro/" data-slug="patrulheiro" data-grupo="classica" data-base="d8" data-busca="patrulheiro destreza ou sabedoria"><span class="fj-classe-face" title="Face 6 do d20">6</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/patrulheiro.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Patrulheiro</span><span class="fj-classe-info"><b>d8</b> · Destreza ou Sabedoria</span></a><a class="fj-classe" href="bardo/" data-slug="bardo" data-grupo="classica" data-base="d6" data-busca="bardo carisma"><span class="fj-classe-face" title="Face 7 do d20">7</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/bardo.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Bardo</span><span class="fj-classe-info"><b>d6</b> · Carisma</span></a><a class="fj-classe" href="druida/" data-slug="druida" data-grupo="classica" data-base="d8" data-busca="druida sabedoria"><span class="fj-classe-face" title="Face 8 do d20">8</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/druida.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Druida</span><span class="fj-classe-info"><b>d8</b> · Sabedoria</span></a><a class="fj-classe" href="paladino/" data-slug="paladino" data-grupo="classica" data-base="d10" data-busca="paladino carisma"><span class="fj-classe-face" title="Face 9 do d20">9</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/paladino.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Paladino</span><span class="fj-classe-info"><b>d10</b> · Carisma</span></a><a class="fj-classe" href="feiticeiro/" data-slug="feiticeiro" data-grupo="classica" data-base="d6" data-busca="feiticeiro carisma ou constituição"><span class="fj-classe-face" title="Face 10 do d20">10</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/feiticeiro.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Feiticeiro</span><span class="fj-classe-info"><b>d6</b> · Carisma ou Constituição</span></a><a class="fj-classe" href="monge/" data-slug="monge" data-grupo="classica" data-base="d8" data-busca="monge destreza ou sabedoria"><span class="fj-classe-face" title="Face 11 do d20">11</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/monge.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Monge</span><span class="fj-classe-info"><b>d8</b> · Destreza ou Sabedoria</span></a><a class="fj-classe" href="alquimista/" data-slug="alquimista" data-grupo="classica" data-base="d8" data-busca="alquimista inteligência"><span class="fj-classe-face" title="Face 12 do d20">12</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/alquimista.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Alquimista</span><span class="fj-classe-info"><b>d8</b> · Inteligência</span></a><a class="fj-classe" href="duelista/" data-slug="duelista" data-grupo="classica" data-base="d8" data-busca="duelista destreza ou carisma"><span class="fj-classe-face" title="Face 13 do d20">13</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/duelista.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Duelista</span><span class="fj-classe-info"><b>d8</b> · Destreza ou Carisma</span></a><a class="fj-classe" href="necromante/" data-slug="necromante" data-grupo="classica" data-base="d6" data-busca="necromante inteligência"><span class="fj-classe-face" title="Face 14 do d20">14</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/necromante.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Necromante</span><span class="fj-classe-info"><b>d6</b> · Inteligência</span></a><a class="fj-classe" href="malvidente/" data-slug="malvidente" data-grupo="classica" data-base="d4" data-busca="malvidente sabedoria ou carisma"><span class="fj-classe-face" title="Face 15 do d20">15</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/malvidente.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Malvidente</span><span class="fj-classe-info"><b>d4</b> · Sabedoria ou Carisma</span></a><a class="fj-classe" href="cacador-de-prata/" data-slug="cacador-de-prata" data-grupo="classica" data-base="d8" data-busca="caçador de prata destreza ou inteligência"><span class="fj-classe-face" title="Face 16 do d20">16</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/cacador-de-prata.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Caçador de Prata</span><span class="fj-classe-info"><b>d8</b> · Destreza ou Inteligência</span></a><a class="fj-classe" href="legionario-arcano/" data-slug="legionario-arcano" data-grupo="classica" data-base="d8" data-busca="legionário arcano inteligência"><span class="fj-classe-face" title="Face 17 do d20">17</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/legionario-arcano.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Legionário Arcano</span><span class="fj-classe-info"><b>d8</b> · Inteligência</span></a><a class="fj-classe" href="bastiao/" data-slug="bastiao" data-grupo="classica" data-base="d12" data-busca="bastião força ou constituição"><span class="fj-classe-face" title="Face 18 do d20">18</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/bastiao.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Bastião</span><span class="fj-classe-info"><b>d12</b> · Força ou Constituição</span></a><a class="fj-classe" href="ilusionista/" data-slug="ilusionista" data-grupo="classica" data-base="d4" data-busca="ilusionista inteligência ou carisma"><span class="fj-classe-face" title="Face 19 do d20">19</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/ilusionista.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Ilusionista</span><span class="fj-classe-info"><b>d4</b> · Inteligência ou Carisma</span></a><a class="fj-classe" href="xama/" data-slug="xama" data-grupo="classica" data-base="d8" data-busca="xamã sabedoria, inteligência ou carisma"><span class="fj-classe-face" title="Face 20 do d20">20</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/xama.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Xamã</span><span class="fj-classe-info"><b>d8</b> · Sabedoria, Inteligência ou Carisma</span></a><a class="fj-classe" href="guerreiro-basilisco/" data-slug="guerreiro-basilisco" data-grupo="exotica" data-base="d8" data-busca="guerreiro basilisco constituição"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/guerreiro-basilisco.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Guerreiro Basilisco</span><span class="fj-classe-info"><b>d8</b> · Constituição</span></a><a class="fj-classe" href="cavaleiro-verde/" data-slug="cavaleiro-verde" data-grupo="exotica" data-base="d8" data-busca="cavaleiro verde força ou sabedoria"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/cavaleiro-verde.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Cavaleiro Verde</span><span class="fj-classe-info"><b>d8</b> · Força ou Sabedoria</span></a><a class="fj-classe" href="cavaleiro-profano/" data-slug="cavaleiro-profano" data-grupo="exotica" data-base="d10" data-busca="cavaleiro profano força ou carisma"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/cavaleiro-profano.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Cavaleiro Profano</span><span class="fj-classe-info"><b>d10</b> · Força ou Carisma</span></a><a class="fj-classe" href="lamina-silenciosa/" data-slug="lamina-silenciosa" data-grupo="exotica" data-base="d8" data-busca="lâmina silenciosa destreza"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/lamina-silenciosa.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Lâmina Silenciosa</span><span class="fj-classe-info"><b>d8</b> · Destreza</span></a><a class="fj-classe" href="lobo-do-mar/" data-slug="lobo-do-mar" data-grupo="exotica" data-base="d8" data-busca="lobo do mar força ou constituição"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/lobo-do-mar.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Lobo do Mar</span><span class="fj-classe-info"><b>d8</b> · Força ou Constituição</span></a><a class="fj-classe" href="ferreiro-de-guerra/" data-slug="ferreiro-de-guerra" data-grupo="exotica" data-base="d8" data-busca="ferreiro de guerra inteligência"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/ferreiro-de-guerra.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Ferreiro de Guerra</span><span class="fj-classe-info"><b>d8</b> · Inteligência</span></a><a class="fj-classe" href="sangue-de-dragao/" data-slug="sangue-de-dragao" data-grupo="exotica" data-base="d10" data-busca="sangue de dragão constituição ou carisma"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/sangue-de-dragao.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Sangue de Dragão</span><span class="fj-classe-info"><b>d10</b> · Constituição ou Carisma</span></a><a class="fj-classe" href="dobrador-elemental/" data-slug="dobrador-elemental" data-grupo="exotica" data-base="d8" data-busca="dobrador elemental destreza ou sabedoria"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/dobrador-elemental.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Dobrador Elemental</span><span class="fj-classe-info"><b>d8</b> · Destreza ou Sabedoria</span></a><a class="fj-classe" href="quebra-feitico/" data-slug="quebra-feitico" data-grupo="exotica" data-base="d10" data-busca="quebra-feitiço força ou constituição"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/quebra-feitico.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Quebra-Feitiço</span><span class="fj-classe-info"><b>d10</b> · Força ou Constituição</span></a><a class="fj-classe" href="carcereiro-do-abismo/" data-slug="carcereiro-do-abismo" data-grupo="exotica" data-base="d6" data-busca="carcereiro do abismo inteligência ou carisma"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/carcereiro-do-abismo.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Carcereiro do Abismo</span><span class="fj-classe-info"><b>d6</b> · Inteligência ou Carisma</span></a><a class="fj-classe" href="sanguimante/" data-slug="sanguimante" data-grupo="exotica" data-base="d8" data-busca="sanguimante constituição"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/sanguimante.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Sanguimante</span><span class="fj-classe-info"><b>d8</b> · Constituição</span></a><a class="fj-classe" href="empireo/" data-slug="empireo" data-grupo="exotica" data-base="d12" data-busca="empíreo o seu maior atributo"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/empireo.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Empíreo</span><span class="fj-classe-info"><b>d12</b> · O seu maior atributo</span></a><a class="fj-classe" href="retornado/" data-slug="retornado" data-grupo="exotica" data-base="d8" data-busca="retornado constituição ou carisma"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/retornado.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Retornado</span><span class="fj-classe-info"><b>d8</b> · Constituição ou Carisma</span></a><a class="fj-classe" href="mente-mestra/" data-slug="mente-mestra" data-grupo="exotica" data-base="d6" data-busca="mente mestra inteligência"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/mente-mestra.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Mente Mestra</span><span class="fj-classe-info"><b>d6</b> · Inteligência</span></a><a class="fj-classe" href="arcanista-selvagem/" data-slug="arcanista-selvagem" data-grupo="exotica" data-base="d6" data-busca="arcanista selvagem inteligência ou carisma"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/arcanista-selvagem.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Arcanista Selvagem</span><span class="fj-classe-info"><b>d6</b> · Inteligência ou Carisma</span></a><a class="fj-classe" href="metamorfo/" data-slug="metamorfo" data-grupo="exotica" data-base="d12" data-busca="metamorfo constituição ou força"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/metamorfo.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Metamorfo</span><span class="fj-classe-info"><b>d12</b> · Constituição ou Força</span></a><a class="fj-classe" href="cronomante/" data-slug="cronomante" data-grupo="exotica" data-base="d6" data-busca="cronomante inteligência ou sabedoria"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/cronomante.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Cronomante</span><span class="fj-classe-info"><b>d6</b> · Inteligência ou Sabedoria</span></a><a class="fj-classe" href="transmutador/" data-slug="transmutador" data-grupo="exotica" data-base="d8" data-busca="transmutador inteligência"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/transmutador.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Transmutador</span><span class="fj-classe-info"><b>d8</b> · Inteligência</span></a><a class="fj-classe" href="cavaleiro-astral/" data-slug="cavaleiro-astral" data-grupo="exotica" data-base="d10" data-busca="cavaleiro astral força ou sabedoria"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/cavaleiro-astral.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Cavaleiro Astral</span><span class="fj-classe-info"><b>d10</b> · Força ou Sabedoria</span></a><a class="fj-classe" href="aberracao/" data-slug="aberracao" data-grupo="exotica" data-base="d8" data-busca="aberração sabedoria"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/aberracao.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Aberração</span><span class="fj-classe-info"><b>d8</b> · Sabedoria</span></a><a class="fj-classe" href="criomante/" data-slug="criomante" data-grupo="exotica" data-base="d8" data-busca="criomante força ou inteligência"><span class="fj-classe-exotica">Exótica</span><span class="fj-classe-arte"><img src="../assets/images/classes/mini/criomante.webp" alt="" loading="lazy" decoding="async"></span><span class="fj-classe-nome">Criomante</span><span class="fj-classe-info"><b>d8</b> · Força ou Inteligência</span></a></div><p class="fj-galeria-vazia" hidden>Nenhuma classe com esse filtro.</p><script type="application/json" class="fj-classes-dados">[{"slug": "guerreiro", "nome": "Guerreiro", "epigrafe": "Soldados veteranos, duelistas, mercenários e arqueiros que confiam no aço e no treino.", "alt": "Guerreiro de elmo e cota de malha, com espada e escudo de madeira rachado", "base": "d10", "atributo": "Força ou Destreza", "armas": "Todas", "armaduras": "Todas e escudo", "vocacao": "Veterano", "vocacao_texto": "Ao ver alguém lutar por 1 rodada, você sabe se ele é mais fraco, igual ou mais forte que você. Você dorme de armadura sem perder o descanso.", "habilidades": ["Maestria com Arma", "Golpe Poderoso", "Investida", "Golpe Giratório", "Tiro Certeiro", "Desarmar", "Provocar", "Aparar", "Postura Defensiva", "Segundo Fôlego", "Grito de Guerra", "Vigilante", "Empurrão de Escudo", "Ataque Duplo", "Golpe Esmagador", "Guardião", "Duro de Matar", "Tiro Rápido", "Intimidar", "Defesa com Armadura"], "face": 1, "grupo": "Clássicas", "href": "guerreiro/", "arte": "../assets/images/classes/guerreiro.webp"}, {"slug": "sacerdote", "nome": "Sacerdote", "epigrafe": "Clérigos, profetas, cultistas e pactuários que recebem poder de uma divindade, seja ela um deus da luz ou um príncipe demoníaco.", "alt": "Sacerdote encapuzado erguendo um símbolo sagrado e uma maça", "base": "d8", "atributo": "Sabedoria", "armas": "Adaga, bordão, clava, maça, martelo de guerra, bestas", "armaduras": "Todas e escudo", "vocacao": "Mãos de Fé", "vocacao_texto": "Você estabiliza um aliado morrendo sem precisar de teste.", "habilidades": ["Palavra de Cura", "Drenar Vida", "Chama Sagrada (benigna) / Toque Profano (maligna)", "Arma Abençoada (benigna) / Arma Profana (maligna)", "Escudo da Fé", "Bênção (benigna) / Maldição (maligna)", "Expulsar Mortos-Vivos (benigna) / Comandar Mortos-Vivos (maligna)", "Santuário", "Orientação", "Luz Sagrada (benigna) / Véu de Trevas (maligna)", "Restauração", "Fé Inabalável", "Cura em Massa", "Proteção contra o Mal (benigna) / contra o Bem (maligna)", "Visão Verdadeira", "Revivificar", "Arma Espiritual", "Zona da Verdade", "Augúrio", "Aura Divina"], "face": 2, "grupo": "Clássicas", "href": "sacerdote/", "arte": "../assets/images/classes/sacerdote.webp"}, {"slug": "ladino", "nome": "Ladino", "epigrafe": "Ladrões, batedores, assassinos e trapaceiros que vencem pela astúcia, pela agilidade e por um bom golpe pelas costas.", "alt": "Ladino encapuzado e mascarado, agachado com uma adaga", "base": "d6", "atributo": "Destreza", "armas": "Adaga, arco curto, besta leve, clava, espada curta", "armaduras": "Leves", "vocacao": "Gíria de Ladrão", "vocacao_texto": "Você conhece a gíria e os sinais secretos dos ladrões, e acha as marcas que eles deixam em muros e portas.", "habilidades": ["Ladinagem", "Ataque Furtivo", "Esquiva", "Fuga", "Truque Sujo", "Leque de Lâminas", "Disfarce", "Manto de Sombras", "Veneno", "Sorte de Ladrão", "Ponto Fraco", "Acrobata", "Golpe Atordoante", "Mira Firme", "Rasteira", "Distração", "Bomba de Fumaça", "Mãos Rápidas", "Submundo", "Golpe de Misericórdia"], "face": 3, "grupo": "Clássicas", "href": "ladino/", "arte": "../assets/images/classes/ladino.webp"}, {"slug": "mago", "nome": "Mago", "epigrafe": "Estudiosos, feiticeiros e bruxos que dobram a realidade com fórmulas, palavras e gestos. Frágeis, mas capazes de mudar uma batalha com uma única magia.", "alt": "Mago velho de barba e cajado, lançando uma magia", "base": "d4", "atributo": "Inteligência", "armas": "Adaga, bordão", "armaduras": "Nenhuma", "vocacao": "Sentir Magia", "vocacao_texto": "Você sabe se algo adjacente é mágico e consegue ler escritos mágicos.", "habilidades": ["Erudição Arcana", "Míssil Arcano", "Raio de Fogo", "Raio Congelante", "Toque Chocante", "Bola de Fogo", "Escudo Arcano", "Escriba Arcano", "Sono", "Enfeitiçar Pessoa", "Invisibilidade", "Passo Nebuloso", "Contramágica", "Teia", "Flecha Ácida", "Nuvem Venenosa", "Lança Mental", "Levitar", "Mão Mágica", "Ilusão"], "face": 4, "grupo": "Clássicas", "href": "mago/", "arte": "../assets/images/classes/mago.webp"}, {"slug": "barbaro", "nome": "Bárbaro", "epigrafe": "Guerreiros das terras selvagens que trocam técnica por fúria. Aguentam o que mataria qualquer outro e respondem com o dobro.", "alt": "Bárbaro de peles gritando com um machado erguido", "base": "d12", "atributo": "Força", "armas": "Todas", "armaduras": "Leves, médias e escudo", "vocacao": "Couro Curtido", "vocacao_texto": "Vantagem em testes de Constituição contra frio, calor e o cansaço da marcha.", "habilidades": ["Fúria", "Pele Grossa", "Golpe Imprudente", "Grito Primal", "Salto Bestial", "Arremessar", "Faro", "Tremor", "Sede de Sangue", "Espírito Animal", "Estouro de Manada", "Machado Voador", "Aguentar o Tranco", "Agarrão", "Destruidor", "Uivo de Guerra", "Filho dos Ermos", "Golpe Devastador", "Sangue de Troll", "Vontade de Ferro"], "face": 5, "grupo": "Clássicas", "href": "barbaro/", "arte": "../assets/images/classes/barbaro.webp"}, {"slug": "patrulheiro", "nome": "Patrulheiro", "epigrafe": "Caçadores, batedores e guardiões das fronteiras que conhecem os ermos como a própria casa. Rastreiam qualquer presa e atiram antes de serem vistos.", "alt": "Patrulheiro encapuzado com arco longo e aljava", "base": "d8", "atributo": "Destreza ou Sabedoria", "armas": "Todas", "armaduras": "Leves, médias e escudo", "vocacao": "Olhos de Batedor", "vocacao_texto": "Vantagem em testes para perceber emboscadas e notar detalhes ao longe.", "habilidades": ["Marca do Caçador", "Companheiro Animal", "Tiro Duplo", "Rastrear", "Camuflagem", "Inimigo Jurado", "Saraivada", "Andarilho", "Golpe e Recuo", "Armadilha", "Bênção da Natureza", "Falar com Animais", "Vinhas", "Olho de Águia", "Tiro Incapacitante", "Sentinela da Floresta", "Ataque Coordenado", "Ervas Medicinais", "Disparo Perfurante", "Recuo Tático"], "face": 6, "grupo": "Clássicas", "href": "patrulheiro/", "arte": "../assets/images/classes/patrulheiro.webp"}, {"slug": "bardo", "nome": "Bardo", "epigrafe": "Menestréis, poetas, trapaceiros e cronistas que tecem magia com música e palavras. Inspiram os aliados, confundem os inimigos e sempre têm uma história para contar.", "alt": "Bardo de chapéu de pluma tocando alaúde", "base": "d6", "atributo": "Carisma", "armas": "Simples, espada curta, florete e espada longa", "armaduras": "Leves", "vocacao": "Artista de Estrada", "vocacao_texto": "Tocando por 1 hora numa taverna ou praça, você ganha comida, um quarto e um boato do lugar.", "habilidades": ["Inspiração Bárdica", "Zombaria Viciosa", "Melodia Curativa", "Palavra Cortante", "Sugestão", "Onda Trovejante", "Canção de Descanso", "Canção de Coragem", "Truque de Palco", "Contramelodia", "Lâmina Dançante", "Saber de Bardo", "Língua de Prata", "Dissonância", "Disfarce Mágico", "Riso Incontrolável", "Balada Sombria", "Fascinar", "Passo de Dança", "Canção dos Heróis"], "face": 7, "grupo": "Clássicas", "href": "bardo/", "arte": "../assets/images/classes/bardo.webp"}, {"slug": "druida", "nome": "Druida", "epigrafe": "Guardiões dos bosques, xamãs e eremitas que falam pela natureza. Chamam o raio, fazem a terra tremer e vestem a pele das feras.", "alt": "Druida com capuz de lobo e cajado retorcido, faíscas na mão", "base": "d8", "atributo": "Sabedoria", "armas": "Adaga, azagaia, bordão, cimitarra, clava, lança", "armaduras": "Leves, médias e escudo. Por tradição, druidas não usam metal", "vocacao": "Filho da Mata", "vocacao_texto": "Você sempre acha água e comida na natureza e sabe quais plantas curam, alimentam ou envenenam.", "habilidades": ["Forma Animal", "Cura da Terra", "Chamar Relâmpago", "Garras da Terra", "Pele de Casca", "Fala da Selva", "Frutos Curativos", "Névoa", "Granizo", "Toque Pestilento", "Enxame", "Convocar Animais", "Muralha de Espinhos", "Passo Arbóreo", "Sentir a Terra", "Terremoto", "Adaptação", "Raio Lunar", "Bastão Sagrado", "Coração Selvagem"], "face": 8, "grupo": "Clássicas", "href": "druida/", "arte": "../assets/images/classes/druida.webp"}, {"slug": "paladino", "nome": "Paladino", "epigrafe": "Cavaleiros sagrados, cruzados e vingadores juramentados que levam o poder de uma divindade na ponta da espada. Protegem os seus e castigam os inimigos da fé.", "alt": "Paladino de elmo fechado, com espada e escudo", "base": "d10", "atributo": "Carisma", "armas": "Todas", "armaduras": "Todas e escudo", "vocacao": "Palavra de Honra", "vocacao_texto": "Quando você jura que algo é verdade, e é, tem vantagem em testes de Carisma para convencer.", "habilidades": ["Golpe Sagrado", "Mãos que Curam", "Aura de Coragem", "Juramento", "Sentir o Mal", "Interpor", "Montaria Sagrada", "Lâmina Radiante", "Desafio Sagrado", "Restaurar a Fé", "Carga Sagrada", "Escudo de Luz", "Saúde Divina", "Banir", "Aura Sagrada", "Voto de Inimizade", "Postura Inabalável", "Último Suspiro", "Luz Purificadora", "Avatar do Juramento"], "face": 9, "grupo": "Clássicas", "href": "paladino/", "arte": "../assets/images/classes/paladino.webp"}, {"slug": "feiticeiro", "nome": "Feiticeiro", "epigrafe": "A magia não foi estudada: ela nasceu no sangue. Herdeiros de dragões, de fadas, de tempestades ou do próprio caos, que dobram os elementos pela força de quem são.", "alt": "Feiticeira de cabelo solto, com fogo e relâmpagos saindo das mãos", "base": "d6", "atributo": "Carisma ou Constituição", "armas": "Adaga, bordão, besta leve", "armaduras": "Nenhuma", "vocacao": "Faísca", "vocacao_texto": "Seu elemento inato aparece desde o nível 0: mãos quentes, cabelo arrepiado, hálito gelado. Vantagem em testes contra efeitos desse elemento.", "habilidades": ["Rajada Elemental", "Linhagem", "Magia Selvagem", "Magia Gêmea (metamagia)", "Magia Rápida (metamagia)", "Magia Potente (metamagia)", "Magia Ampliada (metamagia)", "Explosão de Poder", "Toque do Caos", "Escudo Elemental", "Sangue como Combustível", "Olhar Feérico", "Piscar", "Muralha Elemental", "Lança de Energia", "Aura Instável", "Absorver Magia", "Presença Sobrenatural", "Sobrecarga", "Coração Elemental"], "face": 10, "grupo": "Clássicas", "href": "feiticeiro/", "arte": "../assets/images/classes/feiticeiro.webp"}, {"slug": "monge", "nome": "Monge", "epigrafe": "Mestres das artes marciais que transformam o corpo em arma. Sem armadura e sem lâmina, movem-se como o vento e golpeiam como o trovão.", "alt": "Monge descalço em posição de luta", "base": "d8", "atributo": "Destreza ou Sabedoria", "armas": "Simples e espada curta", "armaduras": "Nenhuma", "vocacao": "Corpo Leve", "vocacao_texto": "Vantagem em testes para se equilibrar, saltar e escalar. O dano de queda cai pela metade.", "habilidades": ["Artes Marciais", "Defesa sem Armadura", "Rajada de Golpes", "Passo do Vento", "Defletir Projéteis", "Palma Atordoante", "Mente Serena", "Queda Lenta", "Chute Giratório", "Integridade do Corpo", "Golpe Elemental", "Evasão", "Passo das Sombras", "Pontos Vitais", "Postura da Montanha", "Língua do Sol e da Lua", "Palma Trêmula", "Andar nas Paredes", "Contra-ataque", "Corpo de Diamante"], "face": 11, "grupo": "Clássicas", "href": "monge/", "arte": "../assets/images/classes/monge.webp"}, {"slug": "alquimista", "nome": "Alquimista", "epigrafe": "Boticários, cirurgiões e médicos da peste de máscara de bico. Atravessam cidades doentes com uma bolsa de frascos: o que cura num, mata no outro.", "alt": "Médico da peste de máscara de bico erguendo um frasco fumegante", "base": "d8", "atributo": "Inteligência", "armas": "Simples", "armaduras": "Leves", "vocacao": "Nariz de Boticário", "vocacao_texto": "Você identifica venenos, doenças e poções pelo cheiro.", "habilidades": ["Bomba Alquímica", "Máscara de Bico", "Poção Improvisada", "Nuvem de Praga", "Mutagênico", "Corte Cirúrgico", "Tratar Ferimentos", "Ácido Corrosivo", "Sanguessugas", "Autópsia", "Fumaça Negra", "Fogo Grego", "Tônico", "Vacina", "Incenso Purificador", "Corpo Calejado", "Praga Engarrafada", "Laboratório Portátil", "Sedativo", "Elixir da Vida"], "face": 12, "grupo": "Clássicas", "href": "alquimista/", "arte": "../assets/images/classes/alquimista.webp"}, {"slug": "duelista", "nome": "Duelista", "epigrafe": "Espadachins de chapéu de pluma, mosqueteiros e fanfarrões de língua afiada. Lutam com estilo, riem dos ferimentos e transformam cada luta numa história que vão contar na taverna.", "alt": "Duelista de chapéu de pluma e capa, avançando com um florete", "base": "d8", "atributo": "Destreza ou Carisma", "armas": "Adaga e todas as espadas (espada curta, florete, cimitarra, espada longa, espadão)", "armaduras": "Leves", "vocacao": "Bravata", "vocacao_texto": "Vantagem em testes de Carisma para provocar, desafiar e impressionar.", "habilidades": ["Provocação", "Estocada", "Floreio", "Defesa Perfeita", "Desafio de Duelo", "Riposte", "Acrobacia de Salão", "Golpe no Punho", "Lâmina Relâmpago", "Finta", "Elegância Letal", "Marca do Duelista", "Lenda Viva", "Charme", "Golpe Decisivo", "Passo Lateral", "Adagas Voadoras", "Panache", "Fama", "Duelo até a Morte"], "face": 13, "grupo": "Clássicas", "href": "duelista/", "arte": "../assets/images/classes/duelista.webp"}, {"slug": "necromante", "nome": "Necromante", "epigrafe": "Estudiosos da morte que olharam para além do véu e voltaram. Vestem cota de malha e carregam a espada tão bem quanto o cajado, cercados por ossos que se levantam ao seu comando. Os mais ambiciosos guardam a alma num frasco e nunca mais morrem.", "alt": "Necromante encapuzado de cota de malha, com espada e cajado de crânio, cercado de esqueletos", "base": "d6", "atributo": "Inteligência", "armas": "Adaga, bordão, cimitarra, espada longa, bestas", "armaduras": "Leves e médias", "vocacao": "Sentir a Morte", "vocacao_texto": "Você sente mortos-vivos e criaturas morrendo até perto: sabe onde estão e o que são, mesmo através de paredes.", "habilidades": ["Animar Mortos", "Toque Gélido", "Toque Vampírico", "Armadura de Ossos", "Explodir Cadáver", "Lança de Ossos", "Raio de Fraqueza", "Falar com os Mortos", "Vida Falsa", "Murchar", "Prisão de Ossos", "Medo", "Lâmina Necrótica", "Criar Morto-Vivo", "Círculo da Morte", "Dedo da Morte", "Olhos dos Mortos", "Colheita de Almas", "Dança Macabra", "Caminho do Lich"], "face": 14, "grupo": "Clássicas", "href": "necromante/", "arte": "../assets/images/classes/necromante.webp"}, {"slug": "malvidente", "nome": "Malvidente", "epigrafe": "Videntes de olhos leitosos que leem a sina nos ossos e bruxas que rogam pragas sobre o caldeirão. Enxergam os fios do destino e sabem puxá-los, para o bem de poucos e o mal de muitos. Todo fio puxado cobra um preço.", "alt": "Bruxa de cabelo desgrenhado com cajado de crânio, ossos na mão e um caldeirão fervendo", "base": "d4", "atributo": "Sabedoria ou Carisma", "armas": "Adaga, bordão, lança", "armaduras": "Leves", "vocacao": "Familiar", "vocacao_texto": "Um animal pequeno (corvo, gato, rato, sapo) serve você e fala os seus idiomas. Ficha: CA 12, 2 PV por nível seu, movimento de 6 casas (ou voo, se tiver asas), sem ataque útil. Suas habilidades podem sair dele: conte o alcance a partir do familiar. Se ele morrer, traga-o de volta com 1 semana de ritual em tempo livre, ou na hora, perdendo 1 de PV máximo para sempre.", "habilidades": ["Ler os Ossos", "Mau-Olhado", "Premonição", "Visão Distante", "Tropeço do Destino", "Presságio de Morte", "Olhos Leitosos", "Maldição", "Caldeirão", "Vassoura", "Metamorfose", "Enfeitiçar", "Pesadelo", "Olhos do Familiar", "Troca com o Familiar", "Familiar Maior", "Roubar a Sorte", "Profecia", "Amuleto", "Mudar o Destino"], "face": 15, "grupo": "Clássicas", "href": "malvidente/", "arte": "../assets/images/classes/malvidente.webp"}, {"slug": "cacador-de-prata", "nome": "Caçador de Prata", "epigrafe": "Matadores de monstros com espada de prata, chicote e um cinto de frascos. Estudam a presa, acham a fraqueza e entram no castelo quando o sol se põe. Alguns nasceram numa linhagem de caçadores; outros tiveram o sangue alterado para isso.", "alt": "Caçador de chapéu de aba larga e armadura de couro, com espada e chicote, frascos e estacas no cinto", "base": "d8", "atributo": "Destreza ou Inteligência", "armas": "Adaga, bestas, chicote, espada curta, espada longa, machadinha", "armaduras": "Leves, médias e escudo", "vocacao": "Bestiário", "vocacao_texto": "Ao ver um monstro, faça um teste de Inteligência CD 12. Se passar, você sabe uma fraqueza ou uma resistência dele.", "habilidades": ["Marcar a Presa", "Golpe na Fraqueza", "Chicote Matador", "Estaca no Coração", "Armadilha de Prata", "Ler os Rastros", "Sangue Frio", "Mutação", "Água Benta", "Cruz-Bumerangue", "Machado em Arco", "Óleo de Lâmina", "Elixir de Caçador", "Bomba de Prata", "Sinal da Brasa", "Sinal do Vendaval", "Sinal da Égide", "Sinal do Círculo", "Sinal do Fascínio", "Caçada Final"], "face": 16, "grupo": "Clássicas", "href": "cacador-de-prata/", "arte": "../assets/images/classes/cacador-de-prata.webp"}, {"slug": "legionario-arcano", "nome": "Legionário Arcano", "epigrafe": "Soldados-magos formados nas academias de guerra. Na linha de frente, a magia corre pela lâmina; atrás das fileiras, ela cai do céu como artilharia. Um legionário sabe quando avançar e quando recuar, e não desperdiça um feitiço.", "alt": "Legionário de elmo e armadura com runas, espada envolta em raios numa mão e chamas arcanas na outra", "base": "d8", "atributo": "Inteligência", "armas": "Todas as corpo a corpo", "armaduras": "Leves, médias e escudo", "vocacao": "Arma Vinculada", "vocacao_texto": "Num ritual de 1 hora, vincule-se a uma arma corpo a corpo. Se ela estiver até perto, com uma ação livre ela voa para a sua mão. Você só tem uma arma vinculada por vez.", "habilidades": ["Lâmina Carregada", "Égide Arcana", "Salto Arcano", "Onda de Força", "Guarda do Legionário", "Disparo Arcano", "Bombardeio", "Barragem", "Ordem de Fogo", "Mina Arcana", "Olho de Artilheiro", "Arma Encantada", "Couraça Arcana", "Muralha de Força", "Interceptar", "Formação", "Troca de Lugar", "Mudança de Guarda", "Olho do Estrategista", "Avatar da Guerra"], "face": 17, "grupo": "Clássicas", "href": "legionario-arcano/", "arte": "../assets/images/classes/legionario-arcano.webp"}, {"slug": "bastiao", "nome": "Bastião", "epigrafe": "Cavaleiros de aço da cabeça aos pés, com um escudo do tamanho de uma porta. Não vencem pela força do golpe: entram na frente, chamam todos os inimigos para si e aguentam. Quando o inimigo cansa de bater, o Bastião devolve tudo de uma vez.", "alt": "Anão de armadura pesada e barba trançada, firme atrás de um escudo de torre cravado no chão e cheio de flechas, com um martelo de guerra na outra mão", "base": "d12", "atributo": "Força ou Constituição", "armas": "Todas as corpo a corpo", "armaduras": "Todas e escudo", "vocacao": "Escudo Humano", "vocacao_texto": "Uma vez por combate, quando um aliado adjacente for alvo de um ataque, você vira o alvo desse ataque. Não gasta reação nem Mana.", "habilidades": ["Desafio", "Grito de Desafio", "Ninguém Passa", "Interceptar", "Protegido", "Erguer o Escudo", "Muralha de Aço", "Couraça", "Carapaça", "Segurar a Linha", "Vínculo de Guarda", "Último de Pé", "Sentinela", "Revide", "Contra-Ataque", "Escudo Refletor", "Peso Esmagador", "Investida de Escudo", "Fôlego de Ferro", "Bastião Final"], "face": 18, "grupo": "Clássicas", "href": "bastiao/", "arte": "../assets/images/classes/bastiao.webp"}, {"slug": "ilusionista", "nome": "Ilusionista", "epigrafe": "Magos do engano que não lançam fogo: lançam dúvida. Uma parede que não existe, uma ponte de névoa, uma fera feita de medo. Para quem o ilusionista escolhe, tudo isso é real.", "alt": "Goblin encapuzado de manto remendado e sorriso de dentes, puxando fios dos dedos; ao redor, cópias dele, uma se partindo como vidro, e um lobo fantasma saltando", "base": "d4", "atributo": "Inteligência ou Carisma", "armas": "Adaga, besta leve, bordão, espada curta", "armaduras": "Leves", "vocacao": "Truque de Luz", "vocacao_texto": "Quando quiser, sem Mana, crie uma ilusão do tamanho de uma mão até perto: um som, um cheiro, uma luz, uma imagem pequena. Ela dura até o fim da cena e só engana os sentidos.", "habilidades": ["Fantasma", "Terreno Falso", "Muro Fantasma", "Ponte de Névoa", "Rosto Emprestado", "Voz Lançada", "Ilusão Duradoura", "Armadilha de Luz", "Fera Fantasma", "Pior Medo", "Desorientar", "Cegueira Fantasma", "Cores Hipnóticas", "Duplos", "Piscar de Vista", "Sumir", "Olho Treinado", "Mente Velada", "Pesadelo Vivo", "Realidade Partida"], "face": 19, "grupo": "Clássicas", "href": "ilusionista/", "arte": "../assets/images/classes/ilusionista.webp"}, {"slug": "xama", "nome": "Xamã", "epigrafe": "Gente que fala com o que os outros não veem: feras mortas, ancestrais, o rio, a montanha, a espada que matou cem homens. O xamã não manda nos espíritos por poder. Negocia, convence e honra, e eles lutam ao seu lado.", "alt": "Meio-orc de peles e colar de ossos batendo num tambor de guerra; atrás dele, espíritos translúcidos: um lobo enorme, um guerreiro ancestral com machado e um corvo", "base": "d8", "atributo": "Sabedoria, Inteligência ou Carisma", "armas": "Adaga, azagaia, bordão, clava, lança, machadinha", "armaduras": "Leves e médias", "vocacao": "Ver os Espíritos", "vocacao_texto": "Você vê e ouve espíritos, fantasmas e criaturas incorpóreas, mesmo invisíveis, e sente se um lugar é assombrado ou sagrado.", "habilidades": ["Laço Longo", "Ordem de Ataque", "Legião", "Os Anciões", "Prender a Alma", "Fusão", "Possessão", "Exorcizar", "Oferenda", "Totem", "Tambores", "Caminhar entre Mundos", "Corpo Vazio", "Espíritos do Lugar", "Conselho dos Ancestrais", "Assombrar", "Cura dos Ancestrais", "Escudo de Espíritos", "Grande Espírito", "Mais um Laço"], "face": 20, "grupo": "Clássicas", "href": "xama/", "arte": "../assets/images/classes/xama.webp"}, {"slug": "guerreiro-basilisco", "nome": "Guerreiro Basilisco", "epigrafe": "Guerreiros de olhos em brasa que cobrem a pele de lama e pedra. Lutam imitando o basilisco: imóveis como rocha, e de repente um bote que ninguém vê chegar. Um olhar deles transforma carne em pedra.", "alt": "Guerreiro coberto de lama e pedra, com lança e escudo", "base": "d8", "atributo": "Constituição", "armas": "Adaga, azagaia, bumerangue, clava, lança", "armaduras": "Nenhuma", "vocacao": "Língua das Escamas", "vocacao_texto": "Você entende lagartos, cobras e outros répteis comuns, e eles nunca atacam você primeiro.", "habilidades": ["Olhar Petrificante", "Pele de Pedra", "Sangue de Basilisco", "Filhote de Basilisco", "Bote do Basilisco", "Arremesso Certeiro", "Veneno de Basilisco", "Postura Régia", "Sibilo", "Lama e Pedra", "Pele que Racha", "Olhos em Brasa", "Petrificar Membro", "Salto de Rocha", "Imobilidade de Pedra", "Escamas Venenosas", "Punho de Pedra", "Coração de Pedra", "Olhar da Górgona", "Forma de Pedra"], "face": 0, "grupo": "Exóticas", "href": "guerreiro-basilisco/", "arte": "../assets/images/classes/guerreiro-basilisco.webp"}, {"slug": "cavaleiro-verde", "nome": "Cavaleiro Verde", "epigrafe": "Cavaleiros de armadura coberta de musgo e elmo de galhada, juramentados ao bosque antigo e às cortes das fadas. Belos como o verão, cruéis como o inverno. Oferecem um golpe por golpe, e quem aceita raramente volta para cobrar o seu.", "alt": "Cavaleiro de armadura coberta de folhas e elmo de chifres, com espadão e escudo", "base": "d8", "atributo": "Força ou Sabedoria", "armas": "Adaga, bestas, bordão, espada longa, espadão, lança, machadinha, machado grande", "armaduras": "Todas e escudo", "vocacao": "Juramentado", "vocacao_texto": "Você fala a língua das fadas, além dos seus outros idiomas, e as criaturas do bosque reconhecem você como um dos seus.", "habilidades": ["Enraizar", "Magia do Bosque", "O Jogo do Golpe", "Cabeça Que Volta", "Elmo de Galhada", "Armadura de Casca", "Regeneração Vegetal", "Golpe das Estações", "Passo Arbóreo", "Amigo das Fadas", "Desafio Verde", "Montaria do Bosque", "Raízes que Prendem", "Aura Feérica", "Pele de Musgo", "Arma de Azevinho", "Palavra Empenhada", "Caçada Selvagem", "Inverno Eterno", "Avatar do Bosque"], "face": 0, "grupo": "Exóticas", "href": "cavaleiro-verde/", "arte": "../assets/images/classes/cavaleiro-verde.webp"}, {"slug": "cavaleiro-profano", "nome": "Cavaleiro Profano", "epigrafe": "Cavaleiros que deixaram um demônio entrar e nunca mais o deixaram sair. Vestem aço negro, montam cavalos mortos e erguem os caídos para lutar de novo. Não servem a ninguém: o poder que carregam rói por dentro.", "alt": "Cavaleiro de armadura negra cheia de espinhos, com uma lança, entre ossos e mãos de mortos", "base": "d10", "atributo": "Força ou Carisma", "armas": "Todas as corpo a corpo e bestas", "armaduras": "Todas e escudo", "vocacao": "Marca do Demônio", "vocacao_texto": "Você fala a língua dos demônios, além dos seus outros idiomas, e tem vantagem em testes para intimidar. Animais ficam inquietos perto de você.", "habilidades": ["Possessão", "Golpe Profano", "Erguer os Mortos", "Invocar Demônio", "Aura de Pavor", "Drenar Vida", "Montaria Morta", "Fogo do Inferno", "Sangue por Poder", "Meio Morto", "Voz do Túmulo", "Escudo de Carne", "Grito do Abismo", "Correntes Infernais", "Asas do Abismo", "Consumir Alma", "Lâmina Amaldiçoada", "Maldição", "Exército dos Mortos", "Forma Demoníaca"], "face": 0, "grupo": "Exóticas", "href": "cavaleiro-profano/", "arte": "../assets/images/classes/cavaleiro-profano.webp"}, {"slug": "lamina-silenciosa", "nome": "Lâmina Silenciosa", "epigrafe": "Assassinos de máscara negra treinados num templo escondido, onde cresce a flor do lótus negro, guardada por um demônio. Quem come uma pétala e sobrevive ganha dons que nenhum mestre ensina. Chegam em silêncio, matam em silêncio e somem na fumaça.", "alt": "Assassina mascarada saltando com uma lâmina curva no meio da fumaça", "base": "d8", "atributo": "Destreza", "armas": "Adaga, boleadeira, cimitarra, corrente de lâminas, lança, shuriken, zarabatana", "armaduras": "Leves", "vocacao": "Furtivo", "vocacao_texto": "Vantagem em testes para se esconder e se mover em silêncio.", "habilidades": ["Passo de Fumaça", "Assassinar", "Chuva de Shuriken", "Dardo Envenenado", "Corrente de Lâminas", "Boleadeira", "Desaparecer", "Golpe Paralisante", "Lâmina Envenenada", "Mil Rostos", "Duas Lâminas", "Saque Relâmpago", "Marca da Morte", "Garganta Cortada", "Véu do Lótus", "Pétala do Sono", "Esquiva Acrobática", "Salto Felino", "Dança das Lâminas", "Florescer Negro"], "face": 0, "grupo": "Exóticas", "href": "lamina-silenciosa/", "arte": "../assets/images/classes/lamina-silenciosa.webp"}, {"slug": "lobo-do-mar", "nome": "Lobo do Mar", "epigrafe": "Saqueadores de barcos longos que chegam com a maré e partem com o saque. Lutam ombro a ombro atrás dos escudos, rezam para deuses antigos e não temem a morte: uma morte corajosa é o único fim que vale a pena.", "alt": "Saqueador de cabelo trançado, com machado e escudo redondo", "base": "d8", "atributo": "Força ou Constituição", "armas": "Adaga, arco longo, espada longa, lança, machadinha, machado de batalha, machado grande", "armaduras": "Leves, médias e escudo", "vocacao": "Marujo", "vocacao_texto": "Vantagem em testes para navegar, pilotar e manobrar barcos, e para nadar.", "habilidades": ["Parede de Escudos", "Machado Arremessado", "Golpe de Escudo", "Abordagem", "Golpe Partidor", "Grito de Guerra", "Navegador", "Nadador", "Corvo do Pai da Guerra", "Chamado da Valquíria", "Morte Gloriosa", "Vento nas Velas", "Pés de Convés", "Fio do Destino", "Truque do Enganador", "Saqueador", "Filho do Inverno", "Martelo do Trovão", "Investida dos Lobos", "Asas da Valquíria"], "face": 0, "grupo": "Exóticas", "href": "lobo-do-mar/", "arte": "../assets/images/classes/lobo-do-mar.webp"}, {"slug": "ferreiro-de-guerra", "nome": "Ferreiro de Guerra", "epigrafe": "Ferreiros de mãos queimadas que sabem que tudo pode ser consertado, melhorado ou explodido. Batem o martelo na bigorna até o aço cantar, dão vida a criaturas de ferro e carregam canhões que não deviam existir.", "alt": "Ferreiro de avental com um martelo erguido e um canhão de mão fumegando, ferramentas e engrenagens no cinto", "base": "d8", "atributo": "Inteligência", "armas": "Todas", "armaduras": "Leves, médias e escudo", "vocacao": "Oficina", "vocacao_texto": "Com ferramentas de ferreiro, você conserta qualquer item mundano danificado em 1 turno de exploração. No tempo livre, a atividade Fabricar vale para qualquer item mundano, não só os do seu antecedente. <strong>Ajuste:<\/strong> durante um descanso longo, com ferramentas, ajuste uma arma mundana. Ela ganha uma propriedade (acuidade, alcance, arremesso ou versátil) ou perde uma que atrapalha (recarga ou pesada). Em troca, o dado de dano cai um passo (d12 → d10 → d8 → d6 → d4). Cada arma aceita um ajuste por vez.", "habilidades": ["Martelada", "Conserto Rápido", "Afiar e Balancear", "Reforçar Armadura", "Olho de Ferreiro", "Runa de Poder", "Armadura de Batalha", "Ajudante Mecânico", "Construto de Guerra", "Golem de Ferro", "Bomba de Pólvora", "Canhão de Mão", "Torreta", "Morteiro", "Aquecer Metal", "Sangue de Forja", "Armadilha Mecânica", "Estilhaçar", "Engenhoca", "Forja de Lendas"], "face": 0, "grupo": "Exóticas", "href": "ferreiro-de-guerra/", "arte": "../assets/images/classes/ferreiro-de-guerra.webp"}, {"slug": "sangue-de-dragao", "nome": "Sangue de Dragão", "epigrafe": "Mortais que nasceram com a alma de um dragão. Gritam palavras na língua antiga e o mundo obedece: o fogo sai da garganta, o vento empurra exércitos, o céu se abre em tempestade. Quando um dragão morre perto deles, a alma vem morar no seu peito.", "alt": "Guerreiro de elmo com chifres gritando palavras de poder, com espada e escudo, pisando num crânio de dragão", "base": "d10", "atributo": "Constituição ou Carisma", "armas": "Todas", "armaduras": "Leves, médias e escudo", "vocacao": "Devorar Almas", "vocacao_texto": "Quando uma criatura poderosa morre até perto de você (um dragão, uma criatura lendária ou um chefe, a critério do Mestre), você absorve a alma dela.", "habilidades": ["Força da Voz : Fus Ro Dah", "Sopro de Fogo : Yol Toor Shul", "Sopro de Gelo : Fo Krah Diin", "Passo do Vento : Wuld Nah Kest", "Desarmar : Zun Haal Viik", "Corpo Etéreo : Feim Zii Gron", "Sussurro da Vida : Laas Yah Nir", "Voz do Pavor : Faas Ru Maar", "Derrubar Dragão : Joor Zah Frul", "Chamar Tempestade : Strun Bah Qo", "Tempo Lento : Tiid Klo Ul", "Lançar a Voz : Zul Mey Gut", "Paz da Fera : Raan Mir Tah", "Drenar Vigor : Gaan Lah Haas", "Chamar Dragão : Od Ah Viing", "Pele de Dragão", "Coração de Dragão", "Fome de Almas", "Língua de Dragão", "Aspecto do Dragão"], "face": 0, "grupo": "Exóticas", "href": "sangue-de-dragao/", "arte": "../assets/images/classes/sangue-de-dragao.webp"}, {"slug": "dobrador-elemental", "nome": "Dobrador Elemental", "epigrafe": "Monges que aprenderam a mover o fogo, a água, o vento e a pedra com o corpo. Cada golpe é um passo de dança, e cada passo arranca o elemento do mundo. Alguns dominam um só; os raros que dominam os quatro guardam o equilíbrio de tudo.", "alt": "Monge em posição de luta, com fogo no punho, uma onda de água, um redemoinho de vento e pedras voando ao redor", "base": "d8", "atributo": "Destreza ou Sabedoria", "armas": "Simples", "armaduras": "Nenhuma", "vocacao": "Toque Elemental", "vocacao_texto": "Com uma ação, faça um truque elemental sem efeito em combate: acenda uma vela, congele um copo d'água, levante poeira, solte uma faísca.", "habilidades": ["Rajada (ação)", "Punho Elemental (passiva)", "Passo (movimento)", "Guarda (reação)", "Golpe Devastador (ação)", "Onda (ação)", "Prender (ação)", "Muralha (ação)", "Respiração (passiva)", "Fôlego Interior (movimento)", "Manipular (ação)", "Investida (ação)", "Armadura Elemental (movimento)", "Fúria da Natureza (ação)", "Redirecionar (reação)", "Visão (passiva)", "Domínio (ação)", "Caminho Elemental (ação)", "Rajada de Golpes (ação)", "Estado Elemental (movimento)"], "face": 0, "grupo": "Exóticas", "href": "dobrador-elemental/", "arte": "../assets/images/classes/dobrador-elemental.webp"}, {"slug": "quebra-feitico", "nome": "Quebra-Feitiço", "epigrafe": "Gente que nasceu sem uma gota de magia num mundo cheio dela. A magia escorrega neles e se desfaz. Cresceram treinando o corpo, aprenderam a se virar sem truques e descobriram que podem fazer o que nenhum mago faz: cortar um feitiço ao meio.", "alt": "Guerreira de armadura leve golpeando com uma espada, estilhaçando uma magia em pedaços no ar", "base": "d10", "atributo": "Força ou Constituição", "armas": "Todas", "armaduras": "Leves e médias", "vocacao": "Nascido sem Magia", "vocacao_texto": "Você não usa pergaminhos nem itens mágicos que precisem ser ativados, e não pode pegar magias de outras listas. Em troca, a magia não o enxerga: adivinhação e detecção não o encontram, e alarmes e glifos mágicos não disparam com você.", "habilidades": ["Lâmina Nula", "Lâmina Devoradora", "Lâmina Rompedora", "Lâmina Refletora", "Corte Voador", "Corte Divisor", "Meteoro Negro", "Investida do Touro", "Furacão Negro", "Golpe Zero", "Sentir Essência", "Reflexo Nulo", "Músculos de Aço", "Nunca Desistir", "Grito de Desafio", "Zona Nula", "Grimório em Branco", "Atravessar Barreiras", "Esperteza Mundana", "Forma Nula"], "face": 0, "grupo": "Exóticas", "href": "quebra-feitico/", "arte": "../assets/images/classes/quebra-feitico.webp"}, {"slug": "carcereiro-do-abismo", "nome": "Carcereiro do Abismo", "epigrafe": "Conjuradores que leram os nomes proibidos e responderam ao chamado. Fazem pactos com demônios e os põem para trabalhar à força. Os demônios odeiam seu mestre e esperam a primeira chance de se soltar. Cada pacto cobra um preço: o sangue dos outros ou a própria mente.", "alt": "Conjuradora drow com um livro em chamas e um chicote de correntes, prendendo demônios acorrentados", "base": "d6", "atributo": "Inteligência ou Carisma", "armas": "Adaga, bordão, bestas", "armaduras": "Leves", "vocacao": "Língua do Abismo", "vocacao_texto": "Você fala a língua dos demônios e sente demônios até perto. Demônios menores não atacam você primeiro, a menos que sejam atacados ou mandados.", "habilidades": ["Invocar Flagelo", "Diabrete Espião", "Castigo", "Troca de Carne", "Escudo de Servo", "Devorar Servo", "Arma Vinculada", "Armadura do Abismo", "Fogo do Abismo", "Marca do Devedor", "Possessão", "Banir", "Círculo de Prisão", "Sussurros do Abismo", "Contrato Infernal", "Olhos do Abismo", "Coração Frio", "Livro de Pactos", "Legião", "Senhor do Abismo"], "face": 0, "grupo": "Exóticas", "href": "carcereiro-do-abismo/", "arte": "../assets/images/classes/carcereiro-do-abismo.webp"}, {"slug": "sanguimante", "nome": "Sanguimante", "epigrafe": "Magos que descobriram que o sangue guarda mais poder do que qualquer livro. Cortam a própria mão para lançar um feitiço e, quando o próprio sangue não basta, tomam o dos outros. Poucos os aceitam; quase todos os temem.", "alt": "Mago encapuzado com uma adaga ritual, cercado por fitas de sangue que giram ao redor do corpo", "base": "d8", "atributo": "Constituição", "armas": "Adaga, bordão, chicote", "armaduras": "Leves", "vocacao": "Sentir o Sangue", "vocacao_texto": "Você sabe se uma criatura viva até perto está ferida e quanto: pouco, muito ou quase morta. Você segue um rastro de sangue como se fosse uma pegada fresca.", "habilidades": ["Lança de Sangue", "Sanguessuga", "Hemorragia", "Marionete de Sangue", "Ferver o Sangue", "Armadura de Sangue", "Vínculo de Sangue", "Selo de Sangue", "Sentir a Presa", "Transfusão", "Coagular", "Chicote de Sangue", "Ritual de Sangue", "Estourar Veias", "Névoa Rubra", "Sede", "Sangue Abundante", "Dominar o Sangue", "Lâmina de Sangue", "Maré Vermelha"], "face": 0, "grupo": "Exóticas", "href": "sanguimante/", "arte": "../assets/images/classes/sanguimante.webp"}, {"slug": "empireo", "nome": "Empíreo", "epigrafe": "Algo lá do céu mais alto escolheu você e está descendo para dentro do seu corpo, uma asa de cada vez. Você não aprende truques nem estuda feitiços: você só cresce. E cada vez que fica mais forte, fica um pouco menos humano.", "alt": "Figura de armadura pesada com olhos brancos, auréola de fogo torta, um olho na palma da mão erguida, rachaduras de luz no corpo e seis asas meio formadas, umas com penas e outras só osso", "base": "d12", "atributo": "O seu maior atributo", "armas": "Todas", "armaduras": "Todas e escudo", "vocacao": "Sangue do Céu", "vocacao_texto": "Você sente quando um morto-vivo ou um demônio está até perto, mesmo escondido. Você não sabe onde ele está, só que está ali.", "habilidades": [], "face": 0, "grupo": "Exóticas", "href": "empireo/", "arte": "../assets/images/classes/empireo.webp"}, {"slug": "retornado", "nome": "Retornado", "epigrafe": "Você morreu, e a terra não quis você. Agora anda entre os vivos com uma ferida que não fecha e um assunto que não acabou. Cada vez que cai de novo, volta um pouco mais podre, até não sobrar nada além de um sussurro.", "alt": "Retornado de armadura e capa rasgada, com uma cicatriz costurada no peito; atrás dele, as formas seguintes: um carniçal, um esqueleto encapuzado e um fantasma", "base": "d8", "atributo": "Constituição ou Carisma", "armas": "Todas", "armaduras": "Leves, médias e escudo", "vocacao": "Faro da Cova", "vocacao_texto": "Você sente mortos-vivos e cadáveres até perto, mesmo através de paredes: sabe onde estão e se ainda se mexem.", "habilidades": ["Golpe Frio", "Olhar da Cova", "Levantar-se", "Sentir os Vivos", "Mãos da Terra", "Corpo Remendado", "Frio do Túmulo", "Conversa de Cova"], "face": 0, "grupo": "Exóticas", "href": "retornado/", "arte": "../assets/images/classes/retornado.webp"}, {"slug": "mente-mestra", "nome": "Mente Mestra", "epigrafe": "Gênios frios que leem uma pessoa num olhar e um lugar em um minuto. Não preveem o futuro: só pensaram nele antes de todo mundo. Quando a luta começa, o plano já está pronto, e os outros são peças no tabuleiro.", "alt": "Elfo velho de casaco comprido e bengala, segurando um cavalo de xadrez; fios saem dos dedos dele até peças de xadrez e bilhetes no chão", "base": "d6", "atributo": "Inteligência", "armas": "Adaga, besta leve, bordão, clava, espada curta", "armaduras": "Leves", "vocacao": "Memória Fotográfica", "vocacao_texto": "Você lembra de tudo o que viu. Uma vez por cena, pergunte ao Mestre um detalhe de um lugar, de um documento ou de uma pessoa que você já viu. Ele responde com a verdade.", "habilidades": ["Dedução", "Eu Previ Isso", "Roteiro de Luta", "Mente Analítica", "Ler o Oponente", "Cena do Crime", "Rede de Olhos", "Cinto de Utilidades", "Ponto de Pressão", "Comandar", "Sempre um Passo à Frente", "Rota de Fuga", "Interrogatório", "Isca", "Arquinimigo", "Disfarce Perfeito", "Plano Mestre", "Estudar a Presa", "Usar o Ambiente", "Tudo Conforme o Plano"], "face": 0, "grupo": "Exóticas", "href": "mente-mestra/", "arte": "../assets/images/classes/mente-mestra.webp"}, {"slug": "arcanista-selvagem", "nome": "Arcanista Selvagem", "epigrafe": "Magos que não estudaram a magia: agarraram-na pelo pescoço. Cada magia é uma aposta que pode sair fraca, sair lendária ou explodir na cara. E cada aposta perdida deixa uma marca: o cabelo cai, a pele azula, a sombra começa a andar sozinha.", "alt": "A mesma tiefling três vezes, da esquerda para a direita: inteira e sorrindo com uma faísca na mão, depois com escamas no braço e um sigilo na testa, depois quase desfeita, com terceiro olho, tentáculos e fogo saindo do braço, rindo entre sapos e faíscas", "base": "d6", "atributo": "Inteligência ou Carisma", "armas": "Adaga, bordão, besta leve", "armaduras": "Nenhuma", "vocacao": "Faro do Caos", "vocacao_texto": "Você sente magia ativa até perto e sabe se ela é estável ou instável. Itens e lugares mágicos estranhos parecem chamar por você.", "habilidades": ["Raio Arcano", "Leque de Chamas", "Bola de Fogo", "Corrente de Raios", "Escudo Selvagem", "Porta Instável", "Enfeitiçar", "Sono", "Invocar Criatura", "Mão Invisível", "Escuridão Viva", "Olho Arcano", "Voo", "Transmutar Carne", "Praga do Caos", "Abrir", "Prodígio", "Drenar Vida", "Mente Partida", "Rasgar o Véu"], "face": 0, "grupo": "Exóticas", "href": "arcanista-selvagem/", "arte": "../assets/images/classes/arcanista-selvagem.webp"}, {"slug": "metamorfo", "nome": "Metamorfo", "epigrafe": "Gente com outra coisa por baixo da pele: um lobo, uma besta, um enxame, algo sem nome. Quando a pele rasga, eles aguentam o que ninguém aguenta. O preço é que a coisa de baixo quer ficar, e cada rodada transformado é uma rodada a menos de controle.", "alt": "Homem de cabeça raspada e cheia de cicatrizes, preso em correntes com um cadeado no peito; atrás dele, saindo da sua sombra, as formas: lobisomem de garras abertas, um brutamontes de punho fechado, tentáculos com bocas, corvos e ratos, serpente e gárgula", "base": "d12", "atributo": "Constituição ou Força", "armas": "Todas as corpo a corpo", "armaduras": "Leves e médias", "vocacao": "Sangue Estranho", "vocacao_texto": "Você se cura rápido: cada descanso curto recupera 1d4 PV a mais.", "habilidades": ["Mudança Parcial", "Domar a Fera", "Rasgar a Pele", "Regenerar", "Mistura", "Sentidos da Fera"], "face": 0, "grupo": "Exóticas", "href": "metamorfo/", "arte": "../assets/images/classes/metamorfo.webp"}, {"slug": "cronomante", "nome": "Cronomante", "epigrafe": "Magos que aprenderam que o tempo e o espaço são só um tecido, e que todo tecido pode ser dobrado, rasgado e costurado de novo. Voltam um instante, pulam uma rodada, abrem portas para outro lugar. Mas o tempo cobra cada ponto que é puxado.", "alt": "Cronomante humano com metade do rosto jovem e metade velha, erguendo uma ampulheta e abrindo um rasgo no ar; atrás dele, ecos do próprio corpo, um relógio partido e uma flecha parada no ar", "base": "d6", "atributo": "Inteligência ou Sabedoria", "armas": "Adaga, besta leve, bordão", "armaduras": "Nenhuma", "vocacao": "Relógio Interno", "vocacao_texto": "Você sempre sabe a hora exata e quanto tempo passou, até dormindo. Você sente quando algo mexe com o tempo ou o espaço até perto.", "habilidades": ["Rebobinar", "Acelerar", "Eco", "Laço Temporal", "Desacelerar", "Parar o Tempo", "Presciência", "Ver o Passado", "Restaurar", "Envelhecer", "Passo Dimensional", "Portal", "Esticar o Espaço", "Comprimir", "Lâmina Espacial", "Barreira Dimensional", "Bolso Dimensional", "Salto Adiante", "Zona Anacrônica", "Apagar"], "face": 0, "grupo": "Exóticas", "href": "cronomante/", "arte": "../assets/images/classes/cronomante.webp"}, {"slug": "transmutador", "nome": "Transmutador", "epigrafe": "Alquimistas que leem a matéria como um texto e reescrevem o que está escrito nela. Batem a mão no chão e a pedra vira lança, a grade vira ponte, a espada vira martelo. Mas nada sai do nada: tudo que se ganha, se paga. E quem tenta reescrever a carne paga com a própria.", "alt": "Transmutador halfling de trança e braço direito de aço, agachado com a mão de metal batendo num círculo de transmutação; lanças e lâminas brotam do chão de pedra, e na outra mão a espada vira lança", "base": "d8", "atributo": "Inteligência", "armas": "Todas as corpo a corpo", "armaduras": "Leves e médias", "vocacao": "Olho de Alquimista", "vocacao_texto": "Ao tocar um objeto, você sabe do que ele é feito, se é oco, falso ou tem um mecanismo dentro. Com um turno de exploração, você conserta um objeto pequeno de metal, pedra ou madeira, não mágico: uma fivela, uma lâmina lascada, uma fechadura.", "habilidades": ["Transmutar Metal", "Couraça Instantânea", "Muralha de Ferro", "Lâmina do Chão", "Grilhões", "Chuva de Lâminas", "Bala de Canhão", "Pilar de Propulsão", "Remodelar", "Fosso", "Desmontar", "Prisão de Pedra", "Pedra de Transmutação", "Golem", "Grande Círculo", "Remendar Carne", "Pele de Ferro", "Prótese", "Panaceia", "Transmutação Proibida"], "face": 0, "grupo": "Exóticas", "href": "transmutador/", "arte": "../assets/images/classes/transmutador.webp"}, {"slug": "cavaleiro-astral", "nome": "Cavaleiro Astral", "epigrafe": "Guerreiros escolhidos por uma constelação. Cada um guarda uma armadura sagrada num relicário e luta de mãos nuas, queimando o cosmo, a pequena estrela que todo ser vivo tem por dentro. Caem, sangram, quebram os ossos, e se levantam de novo, cada vez mais fortes, quando já deviam estar mortos.", "alt": "Cavaleiro Astral de armadura sagrada marcada com estrelas e constelações, o relicário acorrentado nas costas, o punho fechado faiscando de estrelas e a outra mão envolta em fumaça cósmica", "base": "d10", "atributo": "Força ou Sabedoria", "armas": "Simples", "armaduras": "Só a sua armadura sagrada", "vocacao": "Sentir o Cosmo", "vocacao_texto": "Você sente a força das criaturas até perto, mesmo escondidas: sabe se cada uma é mais fraca, tão forte quanto ou mais forte que você.", "habilidades": ["Meteoros de Luz", "Investida do Cometa", "Braço Lâmina", "Golpe Ascendente", "Onda de Choque", "Ferrão Rubro", "Explosão Estelar", "Ilusão do Pesadelo", "Tirar os Sentidos", "Parede de Cristal", "Correntes Guardiãs", "Proteção da Armadura", "Partilhar o Cosmo", "Cosmos Unidos", "Chamar a Armadura", "Ouvir as Estrelas", "Salto Astral", "Levantar Sempre", "Armadura Desperta", "Sétimo Sentido"], "face": 0, "grupo": "Exóticas", "href": "cavaleiro-astral/", "arte": "../assets/images/classes/cavaleiro-astral.webp"}, {"slug": "aberracao", "nome": "Aberração", "epigrafe": "Gente que olhou para o outro lado e trouxe alguma coisa de volta. A coisa mora dentro deles, e quanto mais a mente racha, mais ela aparece: um olho a mais, uma boca na palma da mão, uma voz que fala junto. Ninguém volta a ser quem era, e todos sabem como isso termina.", "alt": "Aberração de casaco rasgado, com uma boca de dentes na palma da mão erguida, um tentáculo saindo da manga, um terceiro olho abrindo na testa e um braço longo demais de dedos de aranha; atrás dele, uma fenda no ar mostra o vazio e algo enorme olhando", "base": "d8", "atributo": "Sabedoria", "armas": "Simples", "armaduras": "Leves", "vocacao": "Já Viu o Outro Lado", "vocacao_texto": "Horror cósmico, visão de outro plano e ver um ser antigo causam metade do dano de Sanidade a você (arredonde para baixo, no mínimo 1). Você sente quando há uma criatura de fora do mundo até perto (aberração, demônio, morto-vivo), mas não onde.", "habilidades": ["Vozes de Fora", "Olhar do Outro Lado", "Tentáculos do Vazio", "Ácido Negro", "Carapaça", "Bocarra", "Geometria Errada", "Corpo Fluido", "Mente Colmeia", "Carregar o Peso", "Ver Demais", "Olhos por Toda Parte", "Enxerto", "Grito do Abismo", "Abraçar a Coisa", "Lembrar o Próprio Nome", "Membrana", "Não Morrer Assim", "Abrir a Porta", "Forma Verdadeira"], "face": 0, "grupo": "Exóticas", "href": "aberracao/", "arte": "../assets/images/classes/aberracao.webp"}, {"slug": "criomante", "nome": "Criomante", "epigrafe": "Gente que carrega o inverno por dentro. Uns cobrem a espada de gelo e avançam pela frente, outros cospem lanças de gelo de longe. Tudo que eles tocam fica mais lento, e o que fica lento demais racha.", "alt": "Criomante elfa de armadura e capa de pele, com tranças e cicatrizes no rosto, segurando com as duas mãos uma espada coberta de gelo; lanças de gelo flutuam em volta dela e o chão racha de frio", "base": "d8", "atributo": "Força ou Inteligência", "armas": "Todas as corpo a corpo", "armaduras": "Leves, médias e escudo", "vocacao": "Sangue Frio", "vocacao_texto": "O frio comum não faz mal a você, e você anda no gelo sem escorregar. Com um movimento, você congela uma poça, cobre uma superfície de gelo fino ou esfria o que tocar.", "habilidades": ["Golpe Glacial", "Estilhaçar", "Congelar", "Lança de Gelo", "Muralha de Gelo", "Armadura de Gelo", "Escudo de Gelo", "Deslizar", "Grilhões de Gelo", "Sopro do Norte", "Nevasca", "Arma de Gelo", "Ponte de Gelo", "Coração Gelado", "Inverno Lento", "Estátua", "Avalanche", "Fôlego do Inverno", "Zero Absoluto", "Coroa do Inverno"], "face": 0, "grupo": "Exóticas", "href": "criomante/", "arte": "../assets/images/classes/criomante.webp"}]</script></div>
+
+<details class="fj-tabela-classes"><summary>Ver como tabela</summary><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Base</th>
+<th>Atributo principal</th>
+<th>Armas</th>
+<th>Armaduras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guerreiro</td>
+<td>d10</td>
+<td>Força ou Destreza</td>
+<td>Todas</td>
+<td>Todas e escudo</td>
+</tr>
+<tr>
+<td>Sacerdote</td>
+<td>d8</td>
+<td>Sabedoria</td>
+<td>Adaga, bordão, clava, maça, martelo de guerra, bestas</td>
+<td>Todas e escudo</td>
+</tr>
+<tr>
+<td>Ladino</td>
+<td>d6</td>
+<td>Destreza</td>
+<td>Adaga, arco curto, besta leve, clava, espada curta</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Mago</td>
+<td>d4</td>
+<td>Inteligência</td>
+<td>Adaga, bordão</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Bárbaro</td>
+<td>d12</td>
+<td>Força</td>
+<td>Todas</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Patrulheiro</td>
+<td>d8</td>
+<td>Destreza ou Sabedoria</td>
+<td>Todas</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Bardo</td>
+<td>d6</td>
+<td>Carisma</td>
+<td>Simples, espada curta, florete, espada longa</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Druida</td>
+<td>d8</td>
+<td>Sabedoria</td>
+<td>Adaga, azagaia, bordão, cimitarra, clava, lança</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Paladino</td>
+<td>d10</td>
+<td>Carisma</td>
+<td>Todas</td>
+<td>Todas e escudo</td>
+</tr>
+<tr>
+<td>Feiticeiro</td>
+<td>d6</td>
+<td>Carisma ou Constituição</td>
+<td>Adaga, bordão, besta leve</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Monge</td>
+<td>d8</td>
+<td>Destreza ou Sabedoria</td>
+<td>Simples e espada curta</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Alquimista</td>
+<td>d8</td>
+<td>Inteligência</td>
+<td>Simples</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Duelista</td>
+<td>d8</td>
+<td>Destreza ou Carisma</td>
+<td>Adaga e todas as espadas</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Necromante</td>
+<td>d6</td>
+<td>Inteligência</td>
+<td>Adaga, bordão, cimitarra, espada longa, bestas</td>
+<td>Leves e médias</td>
+</tr>
+<tr>
+<td>Malvidente</td>
+<td>d4</td>
+<td>Sabedoria ou Carisma</td>
+<td>Adaga, bordão, lança</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Caçador de Prata</td>
+<td>d8</td>
+<td>Destreza ou Inteligência</td>
+<td>Adaga, bestas, chicote, espada curta, espada longa, machadinha</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Legionário Arcano</td>
+<td>d8</td>
+<td>Inteligência</td>
+<td>Todas as corpo a corpo</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Bastião</td>
+<td>d12</td>
+<td>Força ou Constituição</td>
+<td>Todas as corpo a corpo</td>
+<td>Todas e escudo</td>
+</tr>
+<tr>
+<td>Ilusionista</td>
+<td>d4</td>
+<td>Inteligência ou Carisma</td>
+<td>Adaga, besta leve, bordão, espada curta</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Xamã</td>
+<td>d8</td>
+<td>Sabedoria, Inteligência ou Carisma</td>
+<td>Adaga, azagaia, bordão, clava, lança, machadinha</td>
+<td>Leves e médias</td>
+</tr>
+</tbody>
+</table></details>
+<p><strong>Base.</strong> Toda classe usa uma base, que define o dado de vida, a Mana por nível (veja Mana), quantas habilidades você tem no nível 1 e quantos avanços você ganha por nível.</p>
+<table>
+<thead>
+<tr>
+<th>Base</th>
+<th>Habilidades iniciais (nível 1)</th>
+<th>Níveis com 2 avanços</th>
+<th>Total de avanços (níveis 2–10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d4</td>
+<td>4</td>
+<td>Todos</td>
+<td>18</td>
+</tr>
+<tr>
+<td>d6</td>
+<td>3</td>
+<td>3, 5, 7, 9 e 10</td>
+<td>14</td>
+</tr>
+<tr>
+<td>d8</td>
+<td>3</td>
+<td>3, 6 e 9</td>
+<td>12</td>
+</tr>
+<tr>
+<td>d10</td>
+<td>2</td>
+<td>5 e 10</td>
+<td>11</td>
+</tr>
+<tr>
+<td>d12</td>
+<td>2</td>
+<td>Nenhum</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="classes-exoticas">CLASSES EXÓTICAS<a class="headerlink" href="#classes-exoticas" title="Permanent link">&para;</a></h2>
+<p>Classes estranhas, raras ou poderosas demais para todo mundo. Ficam fora do Personagem Aleatório: combine com o Mestre antes de escolher uma.</p>
+<details class="fj-tabela-classes"><summary>Ver como tabela</summary><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Base</th>
+<th>Atributo principal</th>
+<th>Armas</th>
+<th>Armaduras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Guerreiro Basilisco</td>
+<td>d8</td>
+<td>Constituição</td>
+<td>Adaga, azagaia, bumerangue, clava, lança</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Cavaleiro Verde</td>
+<td>d8</td>
+<td>Força ou Sabedoria</td>
+<td>Adaga, bestas, bordão, espada longa, espadão, lança, machadinha, machado grande</td>
+<td>Todas e escudo</td>
+</tr>
+<tr>
+<td>Cavaleiro Profano</td>
+<td>d10</td>
+<td>Força ou Carisma</td>
+<td>Todas as corpo a corpo e bestas</td>
+<td>Todas e escudo</td>
+</tr>
+<tr>
+<td>Lâmina Silenciosa</td>
+<td>d8</td>
+<td>Destreza</td>
+<td>Adaga, boleadeira, cimitarra, corrente de lâminas, lança, shuriken, zarabatana</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Lobo do Mar</td>
+<td>d8</td>
+<td>Força ou Constituição</td>
+<td>Adaga, arco longo, espada longa, lança, machadinha, machado de batalha, machado grande</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Ferreiro de Guerra</td>
+<td>d8</td>
+<td>Inteligência</td>
+<td>Todas</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Sangue de Dragão</td>
+<td>d10</td>
+<td>Constituição ou Carisma</td>
+<td>Todas</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Dobrador Elemental</td>
+<td>d8</td>
+<td>Destreza ou Sabedoria</td>
+<td>Simples</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Quebra-Feitiço</td>
+<td>d10</td>
+<td>Força ou Constituição</td>
+<td>Todas</td>
+<td>Leves e médias</td>
+</tr>
+<tr>
+<td>Carcereiro do Abismo</td>
+<td>d6</td>
+<td>Inteligência ou Carisma</td>
+<td>Adaga, bordão, bestas</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Sanguimante</td>
+<td>d8</td>
+<td>Constituição</td>
+<td>Adaga, bordão, chicote</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Empíreo</td>
+<td>d12</td>
+<td>O maior atributo</td>
+<td>Todas</td>
+<td>Todas e escudo</td>
+</tr>
+<tr>
+<td>Retornado</td>
+<td>d8</td>
+<td>Constituição ou Carisma</td>
+<td>Todas</td>
+<td>Leves, médias e escudo</td>
+</tr>
+<tr>
+<td>Mente Mestra</td>
+<td>d6</td>
+<td>Inteligência</td>
+<td>Adaga, besta leve, bordão, clava, espada curta</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Arcanista Selvagem</td>
+<td>d6</td>
+<td>Inteligência ou Carisma</td>
+<td>Adaga, bordão, besta leve</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Metamorfo</td>
+<td>d12</td>
+<td>Constituição ou Força</td>
+<td>Todas as corpo a corpo</td>
+<td>Leves e médias</td>
+</tr>
+<tr>
+<td>Cronomante</td>
+<td>d6</td>
+<td>Inteligência ou Sabedoria</td>
+<td>Adaga, besta leve, bordão</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Transmutador</td>
+<td>d8</td>
+<td>Inteligência</td>
+<td>Todas as corpo a corpo</td>
+<td>Leves e médias</td>
+</tr>
+<tr>
+<td>Cavaleiro Astral</td>
+<td>d10</td>
+<td>Força ou Sabedoria</td>
+<td>Simples</td>
+<td>Só a armadura sagrada</td>
+</tr>
+<tr>
+<td>Aberração</td>
+<td>d8</td>
+<td>Sabedoria</td>
+<td>Simples</td>
+<td>Leves</td>
+</tr>
+<tr>
+<td>Criomante</td>
+<td>d8</td>
+<td>Força ou Inteligência</td>
+<td>Todas as corpo a corpo</td>
+<td>Leves, médias e escudo</td>
+</tr>
+</tbody>
+</table></details>
+<div class="fj-lista"><div class="fj-item"><div class="fj-termo">Vocação</div><div class="fj-texto">Toda classe tem uma vocação: um talento simples, sem Mana, que mostra para o que o personagem nasceu. Ela vale desde o nível 0 e nunca se perde.</div></div><div class="fj-item"><div class="fj-termo">Classe fixa</div><div class="fj-texto">Você escolhe sua classe na criação do personagem, no nível 0 ou 1. Ela nunca muda. Com a regra opcional de Multiclasse, você pode aprender habilidades de outra classe (veja Avanço de Nível).</div></div></div>
+<h2 id="habilidades-da-classe">HABILIDADES DA CLASSE<a class="headerlink" href="#habilidades-da-classe" title="Permanent link">&para;</a></h2>
+<div class="fj-lista"><div class="fj-item"><div class="fj-termo">Habilidades iniciais</div><div class="fj-texto">No nível 1, escolha na lista da sua classe o número de habilidades indicado pela base. Ou role na lista.</div></div><div class="fj-item"><div class="fj-termo">Avanços</div><div class="fj-texto">A partir do nível 2, cada nível dá um ou dois avanços. Use-os para pegar novas habilidades da lista, melhorar as que você tem ou fortalecer o personagem (veja Avanço de Nível).</div></div><div class="fj-item"><div class="fj-termo">Melhorias</div><div class="fj-texto">Cada habilidade da lista tem três melhorias. Cada avanço de "Melhoria" dá uma delas, à sua escolha e em qualquer ordem. Cada melhoria aumenta o custo da habilidade em 1. Melhorias de passivas não têm custo.</div></div><div class="fj-item"><div class="fj-termo">Melhorias com dados</div><div class="fj-texto">Se uma melhoria adiciona dados de dano ou cura, esses dados também escalonam: +1 dado do mesmo tipo por +1 de Mana.</div></div><div class="fj-item"><div class="fj-termo">Tamanho dos dados</div><div class="fj-texto">As habilidades usam d4, d6, d8 ou d10. Dados maiores deixam a habilidade mais cara (veja Tamanho do dado em Criando Habilidades).</div></div><div class="fj-item"><div class="fj-termo">Melhorias com alvos</div><div class="fj-texto">Se uma melhoria adiciona um alvo, ela também escalona: +1 alvo por +1 de Mana.</div></div><div class="fj-item"><div class="fj-termo">Exemplo</div><div class="fj-texto">Um Golpe Poderoso (custo 2) com a melhoria Derrubar passa a custar 3. Com mais um avanço de +1 dado, ele causa +2d8 e continua custando 3.</div></div><div class="fj-item"><div class="fj-termo">Habilidade própria</div><div class="fj-texto">Com o Mestre, você pode criar uma habilidade no lugar de uma da lista (veja Criando Habilidades).</div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../personagem/forjado/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Personagem Forjado">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Personagem Forjado
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="guerreiro/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Guerreiro">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Guerreiro
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.tables", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/js/gerador.js"></script>
+      
+        <script src="../assets/js/classes.js"></script>
+      
+        <script src="../assets/js/habilidades.js"></script>
+      
+        <script src="../assets/js/area-mestre.js"></script>
+      
+    
+  </body>
+</html>
