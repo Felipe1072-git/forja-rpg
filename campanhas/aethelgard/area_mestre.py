@@ -328,14 +328,19 @@ def ler_personagens():
             fios.append(cel)
         elif len(cel) == 2:
             apelidos[cel[0]] = [a.strip() for a in cel[1].split(',') if a.strip()]
-    pessoas = []
+    pessoas, resumos = [], ler_resumos()
     for p in pontos:
         if p['lado'] == 'Grupo':
             continue
         nomes = [p['nome']] + apelidos.pop(p['nome'], [])
         if p['nome'].startswith(ARTIGOS):
             nomes.append(p['nome'].split(' ', 1)[1])
-        p.update(slug=slug(p['nome']), nomes=nomes, caminho=f'quem/{slug(p["nome"])}/')
+        # nome próprio (linha nome: em personagens-mestre.md): vira o título do cartão e da página
+        proprio = resumos.get(p['nome'], {}).get('nome')
+        if proprio and proprio not in nomes:
+            nomes.append(proprio)
+        p.update(slug=slug(p['nome']), nomes=nomes, caminho=f'quem/{slug(p["nome"])}/',
+                 exibir=proprio or p['nome'])
         pessoas.append(p)
     for nome in apelidos:
         print(f'Outros nomes: "{nome}" não está em Personagens')
@@ -343,18 +348,20 @@ def ler_personagens():
 
 
 def ler_resumos():
-    """Resumo e retrato de cada personagem (### Nome, retrato: arquivo, parágrafos)."""
+    """Resumo e retrato de cada personagem (### Nome, retrato: arquivo, nome: nome próprio, parágrafos)."""
     if not RESUMOS.exists():
         return {}
     resumos = {}
     for m in re.finditer(r'^### (.+)\n((?:(?!^#{1,3} ).*\n?)*)', RESUMOS.read_text(encoding='utf-8'), re.M):
         nome, corpo = m.group(1).strip(), m.group(2)
         ret = re.search(r'^retrato:\s*(\S+)', corpo, re.M)
+        proprio = re.search(r'^nome:\s*(.+?)\s*$', corpo, re.M)
         arquivo = next(iter(sorted((AQUI / 'retratos').glob(ret.group(1) + '.*'))), None) if ret else None
         if ret and not arquivo:
             print(f'Personagens: não achei o retrato "{ret.group(1)}" de {nome}')
         resumos[nome] = {'retrato': arquivo.name if arquivo else None,
-                         'texto': re.sub(r'^retrato:.*$\n?', '', corpo, flags=re.M).strip()}
+                         'nome': proprio.group(1) if proprio else None,
+                         'texto': re.sub(r'^(retrato|nome):.*$\n?', '', corpo, flags=re.M).strip()}
     return resumos
 
 
@@ -476,7 +483,8 @@ def ordem_galeria(pessoas):
     lados = LADOS_ORDEM + sorted({p['lado'] for p in pessoas} - set(LADOS_ORDEM))
 
     def sem_artigo(p):
-        return slug(p['nome'].split(' ', 1)[1] if p['nome'].startswith(ARTIGOS) else p['nome'])
+        n = p.get('exibir', p['nome'])
+        return slug(n.split(' ', 1)[1] if n.startswith(ARTIGOS) else n)
     return sorted(pessoas, key=lambda p: (lados.index(p['lado']), sem_artigo(p)))
 
 
@@ -495,13 +503,13 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
         h = ''
         if r.get('retrato'):
             h += (f'<img class="fj-retrato-mestre fj-npc-retrato" src="retratos/{r["retrato"]}" '
-                  f'alt="Retrato de {escape(p["nome"])}">\n')
+                  f'alt="Retrato de {escape(p["exibir"])}">\n')
         else:
-            h += f'<div class="fj-npc-retrato fj-npc-retrato-vazio">{silhueta(p["nome"], p["lado"])}</div>\n'
-        fig = (f'<img src="{miniatura(r["retrato"])}" alt="Retrato de {escape(p["nome"])}" decoding="async">'
-               if r.get('retrato') else silhueta(p['nome'], p['lado']))
+            h += f'<div class="fj-npc-retrato fj-npc-retrato-vazio">{silhueta(p["exibir"], p["lado"])}</div>\n'
+        fig = (f'<img src="{miniatura(r["retrato"])}" alt="Retrato de {escape(p["exibir"])}" decoding="async">'
+               if r.get('retrato') else silhueta(p['exibir'], p['lado']))
         resumo = ligar_nomes(markdown.markdown(r['texto']), 'quem/', pessoas, proprio=p['slug']) if r.get('texto') else ''
-        galeria[p['slug']] = {'slug': p['slug'], 'nome': p['nome'], 'lado': p['lado'], 'ls': slug(p['lado']),
+        galeria[p['slug']] = {'slug': p['slug'], 'nome': p['exibir'], 'chave': p['nome'], 'lado': p['lado'], 'ls': slug(p['lado']),
                               'nota': p['nota'], 'fig': fig, 'foto': bool(r.get('retrato')), 'resumo': resumo,
                               'trechos': len(achados[p['slug']]),
                               'lacos': sum(1 for f in fios if p['nome'] in f[:2])}
@@ -530,7 +538,7 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
                 onde = escape(secao) if secao else escape(titulo)
                 h += (f'<div class="fj-npc-trecho"><p>{rebasear(texto, caminho, eu)}</p>'
                       f'<p class="fj-npc-onde"><a href="{destino}">{onde} →</a></p></div>\n')
-        partes.append({'parte': f'quem-{p["slug"]}', 'titulo': p['nome'], 'html': h, 'pagina': f'quem/{p["slug"]}',
+        partes.append({'parte': f'quem-{p["slug"]}', 'titulo': p['exibir'], 'html': h, 'pagina': f'quem/{p["slug"]}',
                        'base': AQUI})
     for nome in resumos:
         print(f'Personagens: "{nome}" (personagens-mestre.md) não está na Teia')
@@ -551,7 +559,7 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
         h += f'<p><strong>{escape(lado)}</strong></p>\n<ul class="fj-npc-lista">\n'
         for p in do_lado:
             n = len(achados[p['slug']])
-            h += (f'<li><a href="{relativo("quem/", p["caminho"])}">{escape(p["nome"])}</a>: {escape(p["nota"])} '
+            h += (f'<li><a href="{relativo("quem/", p["caminho"])}">{escape(p["exibir"])}</a>: {escape(p["nota"])} '
                   f'<span class="fj-npc-conta">({n} {"trecho" if n == 1 else "trechos"})</span></li>\n')
         h += '</ul>\n'
     h += '</details>\n'

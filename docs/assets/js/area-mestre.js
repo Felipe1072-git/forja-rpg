@@ -466,10 +466,10 @@
         ${sem ? `<button type="button" class="fj-chip fj-npc-semfoto" aria-pressed="false" title="Quem ainda precisa de retrato">Sem retrato (${sem})</button>` : ''}
         <input type="search" class="fj-busca" placeholder="Procurar nome ou papel…" aria-label="Procurar personagem">
       </div>
-      <div class="fj-classes fj-npcs">${dados.map(d => `
+      <div class="fj-classes fj-npc-grade">${dados.map(d => `
         <a class="fj-classe fj-npc-cartao fj-teia-lado-${d.ls}${d.slug === atual ? ' fj-classe-atual' : ''}" href="${prefixo}${d.slug}/"
            data-slug="${d.slug}" data-lado="${d.ls}" data-foto="${d.foto ? 1 : 0}"
-           data-busca="${escHtml(semAcento(d.nome + ' ' + d.lado + ' ' + d.nota))}"${d.slug === atual ? ' aria-current="page"' : ''}>
+           data-busca="${escHtml(semAcento(d.nome + ' ' + (d.chave || '') + ' ' + d.lado + ' ' + d.nota))}"${d.slug === atual ? ' aria-current="page"' : ''}>
           <span class="fj-npc-cartao-lado">${escHtml(d.lado)}</span>
           <span class="fj-classe-arte" aria-hidden="true">${d.fig}</span>
           <span class="fj-classe-nome">${escHtml(d.nome)}</span>

@@ -2101,7 +2101,7 @@ body:has(.fj-vizinhas) .md-footer__inner {
   background: var(--fj-teia-cor); vertical-align: .02em;
 }
 .md-typeset .fj-npc-semfoto { font-style: italic; }
-.md-typeset .fj-npcs { grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); }
+.md-typeset .fj-npc-grade { grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); }
 .md-typeset a.fj-npc-cartao { border-top: 5px solid var(--fj-teia-cor); }
 .md-typeset a.fj-npc-cartao .fj-classe-arte { aspect-ratio: 1 / 1; }
 .md-typeset a.fj-npc-cartao .fj-classe-arte img { object-position: 50% 20%; }
@@ -2124,6 +2124,6 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset a.fj-vizinha .fj-npc-mini { flex: none; display: block; width: 3.6rem; height: 3.6rem; overflow: hidden; }
 .md-typeset a.fj-vizinha .fj-npc-mini img { width: 100%; height: 100%; object-position: 50% 20%; }
 @media screen and (max-width: 44em) {
-  .md-typeset .fj-npcs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .7rem; }
+  .md-typeset .fj-npc-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .7rem; }
   .fj-npc-painel-arte { max-width: 11rem; }
 }
