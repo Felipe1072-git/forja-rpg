@@ -440,14 +440,55 @@ def rebasear(html, de, para):
     return re.sub(r'href="([^"]*)"', troca, html)
 
 
+def iniciais(nome):
+    """Até duas letras para o placeholder: primeira e última palavra com maiúscula, sem o artigo."""
+    for a in ARTIGOS:
+        if nome.startswith(a):
+            nome = nome[len(a):]
+            break
+    caps = [w for w in re.findall(r"[^\W\d_][\w'’]*", nome) if w[0].isupper()]
+    if not caps:
+        return nome[:1].upper()
+    return (caps[0][0] + caps[-1][0]) if len(caps) > 1 else caps[0][0]
+
+
+def silhueta(nome, lado):
+    """Placeholder de quem ainda não tem retrato: silhueta na cor do lado, com as iniciais."""
+    return (f'<svg class="fj-npc-vazio fj-teia-lado-{slug(lado)}" viewBox="0 0 120 120" role="img" '
+            f'aria-label="{escape(nome)}, ainda sem retrato">'
+            '<rect class="fj-npc-vazio-fundo" width="120" height="120"/>'
+            '<circle class="fj-npc-vazio-sombra" cx="60" cy="46" r="22"/>'
+            '<path class="fj-npc-vazio-sombra" d="M16 120c2-34 19-50 44-50s42 16 44 50Z"/>'
+            f'<text x="60" y="108" text-anchor="middle">{escape(iniciais(nome))}</text></svg>')
+
+
+def miniatura(arquivo, px=360):
+    """Retrato encolhido, como data URI WebP (para a galeria de personagens)."""
+    im = Image.open(AQUI / 'retratos' / arquivo).convert('RGB')
+    im.thumbnail((px, px))
+    buf = io.BytesIO()
+    im.save(buf, 'WEBP', quality=78, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+
+
+def ordem_galeria(pessoas):
+    """Por lado (na ordem da Teia) e, dentro do lado, pelo nome sem o artigo."""
+    lados = LADOS_ORDEM + sorted({p['lado'] for p in pessoas} - set(LADOS_ORDEM))
+
+    def sem_artigo(p):
+        return slug(p['nome'].split(' ', 1)[1] if p['nome'].startswith(ARTIGOS) else p['nome'])
+    return sorted(pessoas, key=lambda p: (lados.index(p['lado']), sem_artigo(p)))
+
+
 def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
-    """Uma página por personagem (nota, laços e todos os trechos que citam o nome) e o índice."""
+    """Uma página por personagem (nota, laços e todos os trechos que citam o nome) e o índice
+    com a galeria (os dados vão junto, e as páginas de cada um os leem para trocar e passar)."""
     achados = {p['slug']: [] for p in pessoas}
     for parte, titulo, caminho, html in paginas_html:
         for texto, (secao, ancora) in trechos(html):
             for s in set(re.findall(r'data-npc="([^"]+)"', texto)):
                 achados[s].append((parte, titulo, caminho, texto, secao, ancora))
-    partes = []
+    partes, galeria = [], {}
     for p in pessoas:
         eu = p['caminho']
         r = resumos.pop(p['nome'], {})
@@ -455,6 +496,15 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
         if r.get('retrato'):
             h += (f'<img class="fj-retrato-mestre fj-npc-retrato" src="retratos/{r["retrato"]}" '
                   f'alt="Retrato de {escape(p["nome"])}">\n')
+        else:
+            h += f'<div class="fj-npc-retrato fj-npc-retrato-vazio">{silhueta(p["nome"], p["lado"])}</div>\n'
+        fig = (f'<img src="{miniatura(r["retrato"])}" alt="Retrato de {escape(p["nome"])}" decoding="async">'
+               if r.get('retrato') else silhueta(p['nome'], p['lado']))
+        resumo = ligar_nomes(markdown.markdown(r['texto']), 'quem/', pessoas, proprio=p['slug']) if r.get('texto') else ''
+        galeria[p['slug']] = {'slug': p['slug'], 'nome': p['nome'], 'lado': p['lado'], 'ls': slug(p['lado']),
+                              'nota': p['nota'], 'fig': fig, 'foto': bool(r.get('retrato')), 'resumo': resumo,
+                              'trechos': len(achados[p['slug']]),
+                              'lacos': sum(1 for f in fios if p['nome'] in f[:2])}
         h += f'<p class="fj-npc-lado"><span class="fj-npc-chip fj-teia-lado-{slug(p["lado"])}">{escape(p["lado"])}</span></p>\n'
         h += f'<p class="fj-npc-nota"><em>{escape(p["nota"])}</em></p>\n'
         if r.get('texto'):
@@ -484,19 +534,27 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
                        'base': AQUI})
     for nome in resumos:
         print(f'Personagens: "{nome}" (personagens-mestre.md) não está na Teia')
-    # o índice: todos, por lado
-    h = '<p>Todo personagem da Teia tem uma página com o que o mundo e as notas dizem dele. ' \
-        'Em qualquer página da Área do Mestre, o nome dele vira link para ela.</p>\n'
+    # o índice: a galeria (montada no navegador a partir dos dados) e a lista, dobrada
+    dados = [galeria[p['slug']] for p in ordem_galeria(pessoas)]
+    sem = sum(1 for d in dados if not d['foto'])
+    h = ('<p>Todo personagem da Teia tem uma página com o que o mundo e as notas dizem dele. '
+         'Em qualquer página da Área do Mestre, o nome dele vira link para ela. '
+         f'Toque num cartão para ver o resumo. {sem} ainda estão sem retrato.</p>\n'
+         '<div class="fj-npc-galeria"></div>\n'
+         '<script type="application/json" class="fj-npc-dados">'
+         + json.dumps(dados, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+         '<details class="fj-tabela-classes"><summary>Ver como lista</summary>\n')
     for lado in LADOS_ORDEM + sorted({p['lado'] for p in pessoas} - set(LADOS_ORDEM)):
-        do_lado = [p for p in pessoas if p['lado'] == lado]
+        do_lado = [p for p in ordem_galeria(pessoas) if p['lado'] == lado]
         if not do_lado:
             continue
-        h += f'<h2>{escape(lado)}</h2>\n<ul class="fj-npc-lista">\n'
-        for p in sorted(do_lado, key=lambda p: slug(p['nome'].split(' ', 1)[1] if p['nome'].startswith(ARTIGOS) else p['nome'])):
+        h += f'<p><strong>{escape(lado)}</strong></p>\n<ul class="fj-npc-lista">\n'
+        for p in do_lado:
             n = len(achados[p['slug']])
             h += (f'<li><a href="{relativo("quem/", p["caminho"])}">{escape(p["nome"])}</a>: {escape(p["nota"])} '
                   f'<span class="fj-npc-conta">({n} {"trecho" if n == 1 else "trechos"})</span></li>\n')
         h += '</ul>\n'
+    h += '</details>\n'
     partes.append({'parte': 'personagens', 'titulo': 'Personagens', 'html': h, 'pagina': 'quem/index'})
     return partes
 

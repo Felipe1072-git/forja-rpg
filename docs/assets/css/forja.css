@@ -1925,12 +1925,13 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-zoom.fj-zoom-ativo img { width: 250%; cursor: zoom-out; }
 
 /* Área do Mestre: A Teia Desenhada (assets/js/area-mestre.js) */
-.fj-teia, .fj-npc-lado {
+.fj-teia, .fj-npc-lado, .fj-area-conteudo, .fj-npc-dialogo {
   --fj-teia-aliado: #2f7d63; --fj-teia-inimigo: #a8321f; --fj-teia-familia: #6a4fa3;
   --fj-teia-fadas: #a83f6e; --fj-teia-drows: #6a4fa3; --fj-teia-vivos: #2f7d63; --fj-teia-grupo: #9a6a0c;
   --fj-teia-fenda: #a8321f; --fj-teia-mortos: #4f6475; --fj-teia-horda: #6b7a1f; --fj-teia-mente: #1f7487; --fj-teia-outros: #6b6257;
 }
-[data-md-color-scheme="slate"] .fj-teia, [data-md-color-scheme="slate"] .fj-npc-lado {
+[data-md-color-scheme="slate"] .fj-teia, [data-md-color-scheme="slate"] .fj-npc-lado,
+[data-md-color-scheme="slate"] .fj-area-conteudo, [data-md-color-scheme="slate"] .fj-npc-dialogo {
   --fj-teia-aliado: #5fbf98; --fj-teia-inimigo: #e0776d; --fj-teia-familia: #a493de;
   --fj-teia-fadas: #e08ab0; --fj-teia-drows: #a493de; --fj-teia-vivos: #5fbf98; --fj-teia-grupo: #e0b04a;
   --fj-teia-fenda: #e0776d; --fj-teia-mortos: #93a9ba; --fj-teia-horda: #b5c46a; --fj-teia-mente: #6cc3d4; --fj-teia-outros: #b3a894;
@@ -2075,9 +2076,6 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-area-conteudo img.fj-npc-retrato { width: 40%; max-width: 230px; margin: .2em 0 1em 1.2em; }
 .md-typeset .fj-npc-nota { font-size: 1.05em; }
 .md-typeset .fj-area-conteudo h2 { clear: both; }
-.md-typeset .fj-area-conteudo img.fj-npc-retrato { width: 40%; max-width: 230px; margin: .2em 0 1em 1.2em; }
-.md-typeset .fj-npc-nota { font-size: 1.05em; }
-.md-typeset .fj-area-conteudo h2 { clear: both; }
 .md-typeset .fj-npc-chip { display: inline-block; padding: .05em .7em; border: 1.5px solid var(--fj-teia-cor, var(--fj-linha));
   border-radius: 1em; font-size: .8em; font-weight: 700; color: var(--fj-teia-cor, inherit); }
 .md-typeset .fj-npc-trecho { border-left: 3px solid var(--fj-linha); padding: .1em 0 .1em .9em; margin: 0 0 1em; }
@@ -2087,3 +2085,45 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-npc-lista li { margin-bottom: .35em; }
 .md-typeset .fj-teia-ir { font-weight: 700; }
 
+
+/* Área do Mestre: galeria de personagens (índice), Trocar personagem e anterior/próximo.
+   Reaproveita a galeria de classes; montada por area-mestre.js com os dados do índice cifrado. */
+.fj-npc-vazio { display: block; width: 100%; height: 100%; }
+.fj-npc-vazio-fundo { fill: color-mix(in srgb, var(--fj-teia-cor, #6b6257) 10%, var(--md-default-bg-color)); }
+.fj-npc-vazio-sombra { fill: color-mix(in srgb, var(--fj-teia-cor, #6b6257) 42%, var(--md-default-bg-color)); }
+.fj-npc-vazio text { font-family: var(--fj-titulo); font-size: 24px; letter-spacing: 1px; fill: var(--md-default-bg-color); }
+.md-typeset .fj-area-conteudo .fj-npc-retrato-vazio {
+  float: right; width: 34%; max-width: 190px; margin: .2em 0 1em 1.2em; border: 2px solid var(--fj-linha);
+}
+.md-typeset .fj-npc-galeria-pronta .fj-chips { flex-wrap: wrap; }
+.md-typeset .fj-npc-lados .fj-chip i {
+  display: inline-block; width: .6em; height: .6em; margin-right: .4em; border-radius: 50%;
+  background: var(--fj-teia-cor); vertical-align: .02em;
+}
+.md-typeset .fj-npc-semfoto { font-style: italic; }
+.md-typeset .fj-npcs { grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); }
+.md-typeset a.fj-npc-cartao { border-top: 5px solid var(--fj-teia-cor); }
+.md-typeset a.fj-npc-cartao .fj-classe-arte { aspect-ratio: 1 / 1; }
+.md-typeset a.fj-npc-cartao .fj-classe-arte img { object-position: 50% 20%; }
+.md-typeset a.fj-npc-cartao .fj-npc-vazio { transition: transform .35s ease; }
+.md-typeset a.fj-npc-cartao:hover .fj-npc-vazio { transform: scale(1.05); }
+.md-typeset a.fj-npc-cartao .fj-classe-info {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  padding-bottom: 0; margin-bottom: .55em;
+}
+.fj-npc-cartao-lado {
+  position: absolute; top: .35rem; left: .35rem; z-index: 1; padding: .05em .45em;
+  font-family: var(--fj-titulo); font-size: .6rem; letter-spacing: .06em;
+  color: var(--md-default-bg-color); background: var(--fj-teia-cor);
+}
+.fj-npc-painel-arte { border: 2px solid var(--fj-linha); }
+.fj-npc-painel-arte svg { aspect-ratio: 1 / 1; height: auto; }
+.fj-npc-dialogo .md-typeset .fj-painel-texto .fj-npc-chip { margin-top: .4em; }
+.fj-npc-dialogo .md-typeset a.fj-npc { color: inherit; text-decoration: underline dotted var(--md-typeset-a-color); text-underline-offset: .18em; }
+.fj-npc-dialogo .md-typeset .fj-npc-conta { margin: 1em 0; }
+.md-typeset a.fj-vizinha .fj-npc-mini { flex: none; display: block; width: 3.6rem; height: 3.6rem; overflow: hidden; }
+.md-typeset a.fj-vizinha .fj-npc-mini img { width: 100%; height: 100%; object-position: 50% 20%; }
+@media screen and (max-width: 44em) {
+  .md-typeset .fj-npcs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .7rem; }
+  .fj-npc-painel-arte { max-width: 11rem; }
+}

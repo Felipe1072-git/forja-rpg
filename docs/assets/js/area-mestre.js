@@ -436,6 +436,217 @@
     }
   }
 
+  /* Personagens: a galeria do índice (cartões, filtros e painel com o resumo) e, na página
+     de cada um, o botão "Trocar personagem" e o anterior/próximo. Os dados (com as miniaturas)
+     vêm no índice cifrado; as páginas de cada um decifram o índice para lê-los.
+     Visual emprestado da galeria de classes (forja.css). */
+  const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  function abrirJanela(d) {
+    if (!d.open) { d.showModal(); document.documentElement.classList.add('fj-sem-rolagem'); }
+  }
+  function prepararJanela(d) {
+    d.addEventListener('close', () => {
+      if (!document.querySelector('dialog[open]')) document.documentElement.classList.remove('fj-sem-rolagem');
+    });
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+  }
+
+  function galeriaNpcs(dados, prefixo, atual, aoEscolher) {
+    const lados = [...new Map(dados.map(d => [d.ls, d.lado])).entries()];
+    const sem = dados.filter(d => !d.foto).length;
+    const g = document.createElement('div');
+    g.className = 'fj-galeria fj-npc-galeria-pronta';
+    g.innerHTML = `
+      <div class="fj-galeria-barra">
+        <div class="fj-chips fj-npc-lados" role="group" aria-label="Lado">${lados.map(([ls, lado]) =>
+          `<button type="button" class="fj-chip fj-teia-lado-${ls}" data-lado="${ls}" aria-pressed="false"><i aria-hidden="true"></i>${escHtml(lado)}</button>`).join('')}
+        </div>
+        ${sem ? `<button type="button" class="fj-chip fj-npc-semfoto" aria-pressed="false" title="Quem ainda precisa de retrato">Sem retrato (${sem})</button>` : ''}
+        <input type="search" class="fj-busca" placeholder="Procurar nome ou papel…" aria-label="Procurar personagem">
+      </div>
+      <div class="fj-classes fj-npcs">${dados.map(d => `
+        <a class="fj-classe fj-npc-cartao fj-teia-lado-${d.ls}${d.slug === atual ? ' fj-classe-atual' : ''}" href="${prefixo}${d.slug}/"
+           data-slug="${d.slug}" data-lado="${d.ls}" data-foto="${d.foto ? 1 : 0}"
+           data-busca="${escHtml(semAcento(d.nome + ' ' + d.lado + ' ' + d.nota))}"${d.slug === atual ? ' aria-current="page"' : ''}>
+          <span class="fj-npc-cartao-lado">${escHtml(d.lado)}</span>
+          <span class="fj-classe-arte" aria-hidden="true">${d.fig}</span>
+          <span class="fj-classe-nome">${escHtml(d.nome)}</span>
+          <span class="fj-classe-info">${escHtml(d.nota)}</span>
+        </a>`).join('')}
+      </div>
+      <p class="fj-galeria-vazia" hidden>Ninguém com esse filtro.</p>`;
+    const cartoes = [...g.querySelectorAll('.fj-npc-cartao')];
+    const busca = g.querySelector('.fj-busca');
+    const semFoto = g.querySelector('.fj-npc-semfoto');
+    const filtro = { lados: [], semFoto: false, texto: '' };
+    function filtrar() {
+      let n = 0;
+      cartoes.forEach(el => {
+        const ok = (!filtro.lados.length || filtro.lados.includes(el.dataset.lado)) &&
+          (!filtro.semFoto || el.dataset.foto === '0') &&
+          (!filtro.texto || el.dataset.busca.includes(filtro.texto));
+        el.hidden = !ok;
+        if (ok) n++;
+      });
+      g.querySelector('.fj-galeria-vazia').hidden = n > 0;
+    }
+    g.querySelectorAll('.fj-npc-lados .fj-chip').forEach(b => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      filtro.lados = [...g.querySelectorAll('.fj-npc-lados .fj-chip[aria-pressed="true"]')].map(x => x.dataset.lado);
+      filtrar();
+    }));
+    if (semFoto) semFoto.addEventListener('click', () => {
+      filtro.semFoto = semFoto.getAttribute('aria-pressed') !== 'true';
+      semFoto.setAttribute('aria-pressed', filtro.semFoto ? 'true' : 'false');
+      filtrar();
+    });
+    busca.addEventListener('input', () => { filtro.texto = semAcento(busca.value.trim()); filtrar(); });
+    if (aoEscolher) cartoes.forEach(el => el.addEventListener('click', ev => {
+      // Ctrl/Cmd/Shift-clique ou botão do meio: abre a página, como um link
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button !== 0) return;
+      ev.preventDefault();
+      aoEscolher(el.dataset.slug);
+    }));
+    return { el: g, visiveis: () => cartoes.filter(el => !el.hidden), cartao: s => cartoes.find(el => el.dataset.slug === s) };
+  }
+
+  function painelNpcs(dados, galeria) {
+    const porSlug = Object.fromEntries(dados.map(d => [d.slug, d]));
+    const painel = document.createElement('dialog');
+    painel.className = 'fj-painel fj-npc-dialogo';
+    painel.setAttribute('aria-labelledby', 'fj-painel-nome');
+    document.body.appendChild(painel);
+    prepararJanela(painel);
+    let atual = null;
+    const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+
+    function abrir(s) {
+      const d = porSlug[s];
+      if (!d) return;
+      atual = s;
+      painel.innerHTML = `
+        <div class="fj-painel-folha md-typeset">
+          <div class="fj-painel-topo">
+            <button type="button" class="fj-painel-btn" data-ir="-1" aria-label="Personagem anterior">&#8249;</button>
+            <button type="button" class="fj-painel-btn" data-ir="1" aria-label="Próximo personagem">&#8250;</button>
+            <button type="button" class="fj-painel-btn fj-painel-fechar" aria-label="Fechar">&#215;</button>
+          </div>
+          <div class="fj-painel-corpo">
+            <div class="fj-painel-arte fj-npc-painel-arte">${d.fig}</div>
+            <div class="fj-painel-texto">
+              <span class="fj-npc-chip fj-teia-lado-${d.ls}">${escHtml(d.lado)}</span>
+              <h2 id="fj-painel-nome">${escHtml(d.nome)}</h2>
+              <p class="epigrafe">${escHtml(d.nota)}</p>
+              ${d.resumo || '<p><em>Ainda sem resumo.</em></p>'}
+              <p class="fj-npc-conta">${plural(d.lacos, 'laço', 'laços')} · ${plural(d.trechos, 'trecho', 'trechos')} no mundo e nas notas</p>
+              <a class="md-button md-button--primary fj-painel-abrir" href="${d.slug}/">Abrir a página &#8594;</a>
+            </div>
+          </div>
+        </div>`;
+      abrirJanela(painel);
+      painel.querySelector('.fj-painel-folha').scrollTop = 0;
+      painel.querySelector('.fj-painel-fechar').focus({ preventScroll: true });
+    }
+
+    function ir(passo) {
+      const vis = galeria.visiveis();
+      if (!vis.length) return;
+      const i = vis.findIndex(el => el.dataset.slug === atual);
+      abrir(vis[(i + passo + vis.length) % vis.length].dataset.slug);
+    }
+
+    painel.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-ir]');
+      if (b) return ir(parseInt(b.dataset.ir, 10));
+      if (ev.target.closest('.fj-painel-fechar')) return painel.close();
+      // nome de outro personagem no resumo: abre o resumo dele aqui mesmo
+      const nome = ev.target.closest('a.fj-npc');
+      if (nome && porSlug[nome.dataset.npc] && !ev.ctrlKey && !ev.metaKey) {
+        ev.preventDefault();
+        abrir(nome.dataset.npc);
+      }
+    });
+    painel.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); ir(-1); }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); ir(1); }
+    });
+    // no celular: arrastar para o lado passa de personagem
+    let toque = null;
+    painel.addEventListener('touchstart', ev => { toque = ev.touches[0]; }, { passive: true });
+    painel.addEventListener('touchend', ev => {
+      if (!toque) return;
+      const t = ev.changedTouches[0], dx = t.clientX - toque.clientX, dy = t.clientY - toque.clientY;
+      toque = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) ir(dx < 0 ? 1 : -1);
+    });
+    painel.addEventListener('close', () => {
+      const el = galeria.cartao(atual);
+      if (el) el.focus({ preventScroll: true });
+    });
+    return abrir;
+  }
+
+  function limparNavegacaoNpcs() {
+    document.querySelectorAll('.fj-npc-trocar, dialog.fj-npc-dialogo').forEach(el => el.remove());
+  }
+
+  function montarIndiceNpcs(conteudo) {
+    const caixa = conteudo.querySelector('.fj-npc-galeria');
+    const json = conteudo.querySelector('.fj-npc-dados');
+    if (!caixa || !json) return;
+    const dados = JSON.parse(json.textContent);
+    let abrir = null;
+    const g = galeriaNpcs(dados, '', null, s => abrir(s));
+    abrir = painelNpcs(dados, g);
+    caixa.appendChild(g.el);
+  }
+
+  async function montarNavegacaoNpc(conteudo, senha, atual) {
+    let dados;
+    try {
+      const t = document.createElement('template');
+      t.innerHTML = await decifrar(senha, 'personagens');
+      dados = JSON.parse(t.content.querySelector('.fj-npc-dados').textContent);
+    } catch (e) { return; }
+    const i = dados.findIndex(d => d.slug === atual);
+    const h1 = document.querySelector('.md-content__inner h1');
+    if (i < 0 || !h1 || !conteudo.isConnected) return;
+
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'fj-trocar fj-npc-trocar';
+    botao.setAttribute('aria-haspopup', 'dialog');
+    botao.innerHTML = '<span class="fj-trocar-icone" aria-hidden="true"></span> Trocar personagem';
+    const seletor = document.createElement('dialog');
+    seletor.className = 'fj-seletor fj-npc-dialogo';
+    seletor.setAttribute('aria-label', 'Escolha um personagem');
+    seletor.innerHTML = `<div class="fj-seletor-folha md-typeset"><div class="fj-seletor-topo">
+      <span class="fj-seletor-titulo">Personagens</span>
+      <button type="button" class="fj-painel-btn fj-seletor-fechar" aria-label="Fechar">&#215;</button></div></div>`;
+    seletor.firstElementChild.appendChild(galeriaNpcs(dados, '../', atual, null).el);
+    document.body.appendChild(seletor);
+    prepararJanela(seletor);
+    h1.parentNode.insertBefore(botao, h1);
+    botao.addEventListener('click', () => {
+      abrirJanela(seletor);
+      const eu = seletor.querySelector('.fj-classe-atual');
+      if (eu) { eu.scrollIntoView({ block: 'center' }); eu.focus({ preventScroll: true }); }
+    });
+    seletor.querySelector('.fj-seletor-fechar').addEventListener('click', () => seletor.close());
+
+    const n = dados.length;
+    const vizinho = (d, rotulo, lado) => `<a class="fj-vizinha fj-vizinha-${lado}" href="../${d.slug}/">
+      <span class="fj-npc-mini fj-teia-lado-${d.ls}" aria-hidden="true">${d.fig}</span>
+      <span><small>${rotulo}</small>${escHtml(d.nome)}</span></a>`;
+    const nav = document.createElement('nav');
+    nav.className = 'fj-vizinhas';
+    nav.setAttribute('aria-label', 'Outros personagens');
+    nav.innerHTML = vizinho(dados[(i - 1 + n) % n], '&#8592; Anterior', 'ant') + vizinho(dados[(i + 1) % n], 'Próximo &#8594;', 'prox');
+    conteudo.appendChild(nav);
+  }
+
   function iniciar() {
     const raiz = document.getElementById('fj-area-mestre');
     if (!raiz) return;
@@ -527,7 +738,11 @@
         });
       });
       montarIndice(raiz.querySelector('.fj-area-conteudo'));
+      limparNavegacaoNpcs();
+      if (parte === 'personagens') montarIndiceNpcs(raiz.querySelector('.fj-area-conteudo'));
+      if (parte.startsWith('quem-')) montarNavegacaoNpc(raiz.querySelector('.fj-area-conteudo'), senhaAberta, parte.slice(5));
       raiz.querySelector('.fj-trancar').addEventListener('click', () => {
+        limparNavegacaoNpcs();
         try { localStorage.removeItem(CHAVE); } catch (e) { /* nada */ }
         const lateral = document.querySelector('.md-sidebar--secondary .md-nav--secondary');
         if (lateral) lateral.innerHTML = '';
