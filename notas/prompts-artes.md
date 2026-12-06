@@ -509,6 +509,126 @@ python campanhas/aethelgard/recortar_retratos.py grade-torre-2.png ichbon dugan 
 | 4 | Kazimierz | Torre Vermelha, comitê de mercadores (sugestão) |
 | 5 | Hubert | Torre Vermelha, aprendiz de Witek |
 
+### Aethelgard: personagens da Teia
+
+Retratos da galeria Personagens da Área do Mestre. São 27, em três grades de 9 (3 × 3, quadrado 1:1). Cada linha numerada também serve sozinha: se uma cela sair ruim, gere só ela com o prompt de retrato único e a linha no lugar de `[NPC]`.
+
+Depois de recortar, os arquivos ficam em `campanhas/aethelgard/retratos/`. Para cada um, entra a linha `retrato: <arquivo>.png` no `### Nome` de `campanhas/aethelgard/personagens-mestre.md`, e depois roda `area_mestre.py`.
+
+**Grade 3: os de cima e os de baixo** (deuses, senhores demônio e coisas antigas).
+
+```text
+Black and white pen-and-ink portraits for an old-school fantasy RPG rulebook, in the gritty OSR style of books like Shadowdark: bold black ink lines, solid blacks, crosshatching for shadows, rough hand-drawn texture, high contrast, no gray tones, no color.
+
+Composition: a sheet of 9 separate head-and-shoulders portraits in a strict grid of 3 columns and 3 rows, square 1:1 format. Every cell is the same size, with wide white gutters between cells; portraits, horns, tentacles and wings must stay inside their own cell and never touch another. Fill the cells in reading order (left to right, top to bottom). Each portrait is centered in its cell, with a clear, memorable face and simple, strong shapes that still read when printed small. Each figure must look clearly different from the others. These are gods, demon lords and ancient monsters: strange, menacing and grotesque where it fits, never cute, never cartoonish.
+
+Background: pure flat white (#FFFFFF) everywhere. No paper texture, no frames, no borders, no lines between cells, no circles or panels behind the heads.
+
+No text, no letters, no numbers, no labels, no signature, no watermark.
+
+1. A god of light shown as a towering knight: a stern, weathered face of a man in his fifties with burning white eyes and no pupils, short gray beard, heavy plate armor, a halo of straight sun rays drawn in black ink lines behind his head, and on his breastplate a holy symbol: a sword pointing down into a horizon line with a half sun rising behind the crossguard.
+2. A fey queen whose face is never the same: tall and thin, her face drawn as two or three overlapping faces of different women at once, like a double exposure, calm and unreadable; a crown of thorns, antlers and moths, a high collar of black feathers.
+3. The spider queen of the drow: a beautiful, cruel drow woman, skin rendered in solid black ink with hatching, long white hair, pointed ears, eight long spider legs rising from behind her shoulders like a terrible crown, small spiders crawling on her neck, a patient, cold smile.
+4. A demon prince who looks like an impossibly handsome man: dark skin rendered in dense crosshatching, long black hair, two small elegant horns, fine dark clothes, one hand raised near his chin showing six long fingers, a charming, dangerous smile.
+5. A two-headed demon prince: a huge scaly body with two mandrill-like baboon heads on long serpent necks, the two heads snarling at each other, tentacles instead of arms, mad eyes.
+6. A gnoll demon lord: a gaunt, towering hyena-headed brute with matted mane, bared jaws full of teeth, a necklace of skulls, and tattered banners with hyena-head emblems behind his shoulders.
+7. A one-horned slimy demon worshipped as a god: a bulbous body covered in mouths and slime, a single huge horn on its forehead, one great eye, thick tentacles all around; two small human worshippers in blank masks bow at its side.
+8. An aboleth, an ancient thing under a lake: a huge fish-like monster rising from black water, three eyes stacked vertically, long trailing tentacles, slime dripping, the stare of something older than the gods.
+9. A mad beholder: a floating round body with one huge central eye, the pupil dilated and unfocused as if dreaming, a wide crooked mouth full of teeth, ten eyestalks twisted and drooping in different directions.
+```
+
+```bash
+python campanhas/aethelgard/recortar_retratos.py campanhas/aethelgard/retratos/grade-teia-3.png woltander rainha-do-ar lolth grazzt demogorgon yeenoghu zargon aboleth olho-que-sonha
+```
+
+| Nº | Personagem | Arquivo |
+|---|---|---|
+| 1 | Woltander | woltander |
+| 2 | Rainha do Ar e das Trevas | rainha-do-ar |
+| 3 | Lolth | lolth |
+| 4 | Graz'zt | grazzt |
+| 5 | Demogorgon | demogorgon |
+| 6 | Yeenoghu | yeenoghu |
+| 7 | Zargon | zargon |
+| 8 | O aboleth | aboleth |
+| 9 | O Olho Que Sonha | olho-que-sonha |
+
+**Grade 4: Cidadela, fadas e elfos.**
+
+```text
+Black and white pen-and-ink portraits for an old-school fantasy RPG rulebook, in the gritty OSR style of books like Shadowdark: bold black ink lines, solid blacks, crosshatching for shadows, rough hand-drawn texture, high contrast, no gray tones, no color.
+
+Composition: a sheet of 9 separate head-and-shoulders portraits in a strict grid of 3 columns and 3 rows, square 1:1 format. Every cell is the same size, with wide white gutters between cells; portraits must not touch each other. Fill the cells in reading order (left to right, top to bottom). Each portrait is in three-quarter view, centered in its cell, with a clear, memorable face and simple, strong shapes. Each person must look clearly different from the others: vary age, skin tone, build, hair and clothes. Cells with several people show them side by side at the same scale. Humans have round human ears; elves, drow and fey have pointed ears. Strange and unsettling faces, never cute.
+
+Background: pure flat white (#FFFFFF) everywhere. No paper texture, no frames, no borders, no lines between cells, no circles behind the heads.
+
+No text, no letters, no numbers, no labels, no signature, no watermark.
+
+1. A very old, sick human wizard with a trace of fey blood: bald, pale soft skin with sores, deep sunken eyes full of contempt, a high-collared moth-eaten robe, and behind his shoulder a perfect solid black sphere floating in the air.
+2. A young woman who is too beautiful to be human: flawless face, faintly pointed ears, long pale hair with tiny blue mushrooms growing in it, a plain traveler's cloak, a sweet smile that does not reach her cold eyes.
+3. Her twin brother: the same sharp cheekbones and pale hair cut short, faintly pointed ears, a cloak of grey spider silk, a spider-shaped brooch, a bitter, scheming sneer.
+4. A lich who was a high priestess of a death god: a skeletal woman's face with dried skin stretched over the skull, a coin in each eye socket glowing faintly, a tall ceremonial headdress and rotted priestly robes, holding a small lantern.
+5. An ancient elf king, old even for an elf: hollow cheeks, very long thin white hair, deep wrinkles, a crown of dry dead leaves, his eyes turned to an empty space beside him as if listening to someone who is not there.
+6. A battle-hardened elf general: lean, hawk-like face, short-cropped hair, a long scar from brow to jaw, armor of pale lacquered wood and leather, a cloak clasp shaped like a leaf, eager, hungry eyes.
+7. A drow matron: skin rendered in solid black ink with hatching, white hair pulled up into a tall spiked headdress like a spider, heavy jewelry, her eyes turned away from the viewer, three spiders sitting on her shoulder near her ear.
+8. Four fey druids who are half woman and half deer: wild hair braided with leaves, deer ears, antlers of different shapes, solemn dark eyes; one old, one young, one with spotted fawn markings on her cheeks, one with a broken antler.
+9. An old, polite human wizard who has not slept in eleven years: thin face, neat gray beard, red bloodshot eyes with heavy dark bags, a cup of steaming bitter tea in one hand and a quill in the other, writing in a notebook while looking up.
+```
+
+```bash
+python campanhas/aethelgard/recortar_retratos.py campanhas/aethelgard/retratos/grade-teia-4.png gellert vespertina garent llagfel caelorin aelthorn xalvyra corcas corvin
+```
+
+| Nº | Personagem | Arquivo |
+|---|---|---|
+| 1 | Gellert | gellert |
+| 2 | Vespertina | vespertina |
+| 3 | Garent | garent |
+| 4 | Llagfel | llagfel |
+| 5 | Rei Caelorin | caelorin |
+| 6 | O general élfico (Aelthorn) | aelthorn |
+| 7 | Matrona Xalvyra | xalvyra |
+| 8 | As Corças | corcas |
+| 9 | Corvin | corvin |
+
+**Grade 5: o lago, as colinas e a Colina Mansa.**
+
+```text
+Black and white pen-and-ink portraits for an old-school fantasy RPG rulebook, in the gritty OSR style of books like Shadowdark: bold black ink lines, solid blacks, crosshatching for shadows, rough hand-drawn texture, high contrast, no gray tones, no color.
+
+Composition: a sheet of 9 separate head-and-shoulders portraits in a strict grid of 3 columns and 3 rows, square 1:1 format. Every cell is the same size, with wide white gutters between cells; portraits and tentacles must not touch each other. Fill the cells in reading order (left to right, top to bottom). Each portrait is in three-quarter view, centered in its cell, with a clear, memorable face and simple, strong shapes. Each person must look clearly different from the others: vary age, skin tone, build, hair and clothes. Humans and dwarves have round ears; orcs, goblins and hobgoblins have pointed ears. Rough, strange faces, never cute.
+
+Background: pure flat white (#FFFFFF) everywhere. No paper texture, no frames, no borders, no lines between cells, no circles behind the heads.
+
+No text, no letters, no numbers, no labels, no signature, no watermark.
+
+1. A very old dwarf woman smith, clearly a woman and with no beard: long ash-gray hair in thick braids, deep wrinkles, burn scars on her strong forearms, a heavy leather apron, a forge hammer over her shoulder, a hard, testing stare.
+2. Her brother, a grey dwarf from deep underground: ash-pale skin, bald head, singed beard, old burn scars on one side of his face, colorless eyes, dark iron armor, a cold, bitter look.
+3. A lich king: a skeletal face with a heavy iron crown, rich rotted robes, bony fingers counting a stack of coins, a thick open ledger book in front of him, a miser's greedy stare.
+4. A thin human accountant: receding hair, small round spectacles, ink-stained fingers, a ledger held tight against his chest, a nervous, polite smile, and a small ring with a six-fingered hand on it.
+5. An old hobgoblin marshal: grey hair in a tight warrior's knot, a scarred, disciplined face, armor patched together from pieces of different knights' armors with mismatched crests, a soldier's cold calm.
+6. A female orc chief: muscular, a broken tusk, braids with bone beads, fur and leather, war paint across the eyes, proud but hiding something, a wary sideways look.
+7. A goblin trader: huge ears, a crooked grin, a stolen coffee sack on his back, pouches, keys and trinkets hanging all over him, sly darting eyes.
+8. A very old halfling grandmother: small but adult proportions, deep wrinkles, gray hair in a bun, a flowered apron, holding out a slice of cake, a sweet smile, and eyes that look slightly glassy and empty.
+9. An elder mind flayer: an octopus-like head with long trailing tentacles around the mouth, pale, wrinkled, ancient skin, blank white eyes, a tall stiff collar and dark robes.
+```
+
+```bash
+python campanhas/aethelgard/recortar_retratos.py campanhas/aethelgard/retratos/grade-teia-5.png hedda chansar vorthal osric ulgrath brakka nixo petunia mestre-de-baixo
+```
+
+| Nº | Personagem | Arquivo |
+|---|---|---|
+| 1 | Hedda | hedda |
+| 2 | Chansar | chansar |
+| 3 | Vorthal | vorthal |
+| 4 | O contador (Osric Pell) | osric |
+| 5 | Ulgrath | ulgrath |
+| 6 | Brakka | brakka |
+| 7 | Nixo | nixo |
+| 8 | Vó Petúnia | petunia |
+| 9 | O Mestre de Baixo | mestre-de-baixo |
+
 ## Cenas de Sessão
 
 Uma arte por sessão para o Diário de cada campanha, feita a partir das miniaturas da mesa. Proporção **3:2** horizontal no Gemini. Mande primeiro o prompt completo; se ele embolar os personagens, peça ajustes um por vez ("Make the dwarf bald with a grey beard", "Remove the extra drow"). Salve como `docs/assets/images/<campanha>/sessao-<n>.webp`. No Diário, logo depois do título da sessão:
