@@ -2072,6 +2072,12 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-area-conteudo a.fj-npc { color: inherit; text-decoration: underline dotted var(--md-typeset-a-color); text-underline-offset: .18em; }
 .md-typeset .fj-area-conteudo a.fj-npc:hover { color: var(--md-typeset-a-color); }
 .md-typeset .fj-npc-lado { margin: 0 0 .4em; }
+.md-typeset .fj-area-conteudo img.fj-npc-retrato { width: 40%; max-width: 230px; margin: .2em 0 1em 1.2em; }
+.md-typeset .fj-npc-nota { font-size: 1.05em; }
+.md-typeset .fj-area-conteudo h2 { clear: both; }
+.md-typeset .fj-area-conteudo img.fj-npc-retrato { width: 40%; max-width: 230px; margin: .2em 0 1em 1.2em; }
+.md-typeset .fj-npc-nota { font-size: 1.05em; }
+.md-typeset .fj-area-conteudo h2 { clear: both; }
 .md-typeset .fj-npc-chip { display: inline-block; padding: .05em .7em; border: 1.5px solid var(--fj-teia-cor, var(--fj-linha));
   border-radius: 1em; font-size: .8em; font-weight: 700; color: var(--fj-teia-cor, inherit); }
 .md-typeset .fj-npc-trecho { border-left: 3px solid var(--fj-linha); padding: .1em 0 .1em .9em; margin: 0 0 1em; }

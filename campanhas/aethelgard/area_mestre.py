@@ -50,6 +50,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 MUNDO = AQUI / 'mundo-mestre.md'
+RESUMOS = AQUI / 'personagens-mestre.md'   # resumo e retrato de cada personagem da Teia
 PAGINAS = RAIZ / 'docs' / 'area-mestre'
 DADOS = RAIZ / 'docs' / 'assets' / 'data' / 'mestre'
 MKDOCS = RAIZ / 'mkdocs.yml'
@@ -341,6 +342,22 @@ def ler_personagens():
     return pessoas, fios
 
 
+def ler_resumos():
+    """Resumo e retrato de cada personagem (### Nome, retrato: arquivo, parágrafos)."""
+    if not RESUMOS.exists():
+        return {}
+    resumos = {}
+    for m in re.finditer(r'^### (.+)\n((?:(?!^#{1,3} ).*\n?)*)', RESUMOS.read_text(encoding='utf-8'), re.M):
+        nome, corpo = m.group(1).strip(), m.group(2)
+        ret = re.search(r'^retrato:\s*(\S+)', corpo, re.M)
+        arquivo = next(iter(sorted((AQUI / 'retratos').glob(ret.group(1) + '.*'))), None) if ret else None
+        if ret and not arquivo:
+            print(f'Personagens: não achei o retrato "{ret.group(1)}" de {nome}')
+        resumos[nome] = {'retrato': arquivo.name if arquivo else None,
+                         'texto': re.sub(r'^retrato:.*$\n?', '', corpo, flags=re.M).strip()}
+    return resumos
+
+
 def relativo(de, para):
     """Link da página `de` para a página `para`; os caminhos contam a partir de area-mestre/."""
     alvo, _, ancora = para.partition('#')
@@ -423,7 +440,7 @@ def rebasear(html, de, para):
     return re.sub(r'href="([^"]*)"', troca, html)
 
 
-def paginas_de_personagens(paginas_html, pessoas, fios):
+def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
     """Uma página por personagem (nota, laços e todos os trechos que citam o nome) e o índice."""
     achados = {p['slug']: [] for p in pessoas}
     for parte, titulo, caminho, html in paginas_html:
@@ -433,8 +450,15 @@ def paginas_de_personagens(paginas_html, pessoas, fios):
     partes = []
     for p in pessoas:
         eu = p['caminho']
-        h = f'<p class="fj-npc-lado"><span class="fj-npc-chip fj-teia-lado-{slug(p["lado"])}">{escape(p["lado"])}</span></p>\n'
-        h += f'<p>{escape(p["nota"])}</p>\n'
+        r = resumos.pop(p['nome'], {})
+        h = ''
+        if r.get('retrato'):
+            h += (f'<img class="fj-retrato-mestre fj-npc-retrato" src="retratos/{r["retrato"]}" '
+                  f'alt="Retrato de {escape(p["nome"])}">\n')
+        h += f'<p class="fj-npc-lado"><span class="fj-npc-chip fj-teia-lado-{slug(p["lado"])}">{escape(p["lado"])}</span></p>\n'
+        h += f'<p class="fj-npc-nota"><em>{escape(p["nota"])}</em></p>\n'
+        if r.get('texto'):
+            h += markdown.markdown(r['texto']) + '\n'
         meus = [f for f in fios if p['nome'] in f[:2]]
         if meus:
             h += '<h2>Laços</h2>\n<ul>\n'
@@ -456,7 +480,10 @@ def paginas_de_personagens(paginas_html, pessoas, fios):
                 onde = escape(secao) if secao else escape(titulo)
                 h += (f'<div class="fj-npc-trecho"><p>{rebasear(texto, caminho, eu)}</p>'
                       f'<p class="fj-npc-onde"><a href="{destino}">{onde} →</a></p></div>\n')
-        partes.append({'parte': f'quem-{p["slug"]}', 'titulo': p['nome'], 'html': h, 'pagina': f'quem/{p["slug"]}'})
+        partes.append({'parte': f'quem-{p["slug"]}', 'titulo': p['nome'], 'html': h, 'pagina': f'quem/{p["slug"]}',
+                       'base': AQUI})
+    for nome in resumos:
+        print(f'Personagens: "{nome}" (personagens-mestre.md) não está na Teia')
     # o índice: todos, por lado
     h = '<p>Todo personagem da Teia tem uma página com o que o mundo e as notas dizem dele. ' \
         'Em qualquer página da Área do Mestre, o nome dele vira link para ela.</p>\n'
@@ -538,7 +565,7 @@ def main():
     ordem = ([p for p in partes if p['parte'] != 'index' and p['parte'] not in material]
              + [p for p in partes if p['parte'] == 'index'] + [p for p in partes if p['parte'] in material])
     npcs = paginas_de_personagens([(p['parte'], p['titulo'], p['caminho'], p['html']) for p in ordem],
-                                  pessoas, fios)
+                                  pessoas, fios, ler_resumos())
     feitas, paginas_feitas, mudadas = set(), set(), 0
     for p in partes + npcs:
         parte = p['parte']
