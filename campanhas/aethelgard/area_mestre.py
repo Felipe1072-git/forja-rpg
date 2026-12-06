@@ -35,6 +35,7 @@ from html import escape
 import io
 import json
 import os
+import posixpath
 import re
 import sys
 import unicodedata
@@ -302,6 +303,177 @@ def separar_teia(md):
     return texto + '\n\nFJ-TEIA\n', {'pontos': pontos, 'fios': fios}
 
 
+LADOS_ORDEM = ['Vivos', 'Fenda', 'Drows', 'Fadas', 'Mortos', 'Horda', 'Mente', 'Outros']
+ARTIGOS = ('O ', 'A ', 'Os ', 'As ')
+
+
+def ler_personagens():
+    """Os personagens da Teia Desenhada, cada um com página própria em area-mestre/quem/.
+
+    Vêm da tabela Personagens; os laços, da tabela Fios; os outros jeitos de chamar
+    cada um ("Broz" para "Prefeito Broz"), da tabela Outros nomes. Nome com artigo
+    ("O aboleth") também vale sem ele. O grupo fica de fora: aparece em todo lugar.
+    """
+    _, secoes = dividir()
+    corpo = next((c for t, c in secoes if t == 'A Teia Desenhada'), [])
+    pontos, fios, apelidos = [], [], {}
+    for linha in corpo:
+        cel = [c.strip() for c in linha.strip().strip('|').split('|')]
+        if not linha.startswith('|') or set(cel[0]) <= set('-') or cel[0] in ('Personagem', 'De'):
+            continue
+        if len(cel) == 4 and re.fullmatch(r'\d+\s*,\s*\d+', cel[2]):
+            pontos.append({'nome': cel[0], 'lado': cel[1], 'nota': cel[3]})
+        elif len(cel) == 4:
+            fios.append(cel)
+        elif len(cel) == 2:
+            apelidos[cel[0]] = [a.strip() for a in cel[1].split(',') if a.strip()]
+    pessoas = []
+    for p in pontos:
+        if p['lado'] == 'Grupo':
+            continue
+        nomes = [p['nome']] + apelidos.pop(p['nome'], [])
+        if p['nome'].startswith(ARTIGOS):
+            nomes.append(p['nome'].split(' ', 1)[1])
+        p.update(slug=slug(p['nome']), nomes=nomes, caminho=f'quem/{slug(p["nome"])}/')
+        pessoas.append(p)
+    for nome in apelidos:
+        print(f'Outros nomes: "{nome}" não está em Personagens')
+    return pessoas, fios
+
+
+def relativo(de, para):
+    """Link da página `de` para a página `para`; os caminhos contam a partir de area-mestre/."""
+    alvo, _, ancora = para.partition('#')
+    return absoluto_para(posixpath.normpath('/area-mestre/' + alvo), de, alvo == '' or alvo.endswith('/'), ancora)
+
+
+def absoluto_para(absoluto, de, pasta=True, ancora=''):
+    rel = posixpath.relpath(absoluto, '/area-mestre/' + de)
+    if pasta:
+        rel = '' if rel == '.' else rel + '/'
+    return rel + (f'#{ancora}' if ancora else '')
+
+
+def ligar_nomes(html, caminho, pessoas, proprio=None):
+    """Cada nome de personagem no texto vira link para a página dele (fora de títulos e links)."""
+    por_nome = {n: p for p in pessoas for n in p['nomes'] if p['slug'] != proprio}
+    if not por_nome:
+        return html
+    padrao = re.compile(r'(?<!\w)(' + '|'.join(re.escape(n) for n in sorted(por_nome, key=len, reverse=True))
+                        + r')(?!\w)')
+    saida, fora = [], 0   # fora > 0: dentro de <a>, <h1>…<h6>, <script>, <style>, <svg>
+    for pedaco in re.split(r'(<[^>]+>)', html):
+        m = re.match(r'<(/?)(a|h[1-6]|script|style|svg)\b', pedaco, re.I)
+        if m:
+            fora += -1 if m.group(1) else 1
+        elif not pedaco.startswith('<') and fora <= 0:
+            pedaco = padrao.sub(lambda t: f'<a class="fj-npc" data-npc="{por_nome[t.group(1)]["slug"]}" '
+                                          f'href="{relativo(caminho, por_nome[t.group(1)]["caminho"])}">'
+                                          f'{t.group(1)}</a>', pedaco)
+        saida.append(pedaco)
+    return ''.join(saida)
+
+
+def id_titulo(texto, usados):
+    """O mesmo id que o area-mestre.js dá aos ## e ### (para o link cair na seção certa)."""
+    base = unicodedata.normalize('NFD', texto)
+    base = re.sub(r'[^a-z0-9]+', '-', re.sub(r'[̀-ͯ]', '', base).lower()).strip('-') or 'secao'
+    novo, k = base, 2
+    while novo in usados:
+        novo, k = f'{base}-{k}', k + 1
+    usados.add(novo)
+    return novo
+
+
+def trechos(html):
+    """Parágrafos, itens de lista e linhas de tabela, cada um com a seção ##/### em que está."""
+    sem_tags = lambda s: re.sub(r'<[^>]+>', '', s)
+    titulos, usados = [], set()
+    for m in re.finditer(r'<h([23])[^>]*>(.*?)</h\1>', html, re.S):
+        titulos.append((m.start(), sem_tags(m.group(2)), id_titulo(sem_tags(m.group(2)), usados)))
+    blocos = []
+    for m in re.finditer(r'<p\b[^>]*>(.*?)</p>', html, re.S):
+        blocos.append((m.start(), m.group(1)))
+    for m in re.finditer(r'<li\b[^>]*>', html):
+        resto = html[m.end():]
+        fim = re.search(r'<li\b|</li>|<ul\b|<ol\b|<p\b', resto)
+        texto = resto[:fim.start()] if fim else resto
+        if texto.strip():
+            blocos.append((m.start(), texto))
+    for m in re.finditer(r'<tr>(.*?)</tr>', html, re.S):
+        celulas = re.findall(r'<td[^>]*>(.*?)</td>', m.group(1), re.S)
+        if celulas:
+            blocos.append((m.start(), ' · '.join(c for c in celulas if c.strip())))
+    saida = []
+    for pos, texto in sorted(blocos):
+        antes = [t for t in titulos if t[0] < pos]
+        saida.append((texto.strip(), antes[-1][1:] if antes else (None, None)))
+    return saida
+
+
+def rebasear(html, de, para):
+    """Ajusta os links relativos de um trecho que sai da página `de` para a página `para`."""
+    def troca(m):
+        href = m.group(1)
+        if not href or re.match(r'(https?:|#|/|data:|mailto:)', href):
+            return m.group(0)
+        caminho, _, ancora = href.partition('#')
+        absoluto = posixpath.normpath(posixpath.join('/area-mestre/' + de, caminho))
+        return f'href="{absoluto_para(absoluto, para, caminho.endswith("/"), ancora)}"'
+    return re.sub(r'href="([^"]*)"', troca, html)
+
+
+def paginas_de_personagens(paginas_html, pessoas, fios):
+    """Uma página por personagem (nota, laços e todos os trechos que citam o nome) e o índice."""
+    achados = {p['slug']: [] for p in pessoas}
+    for parte, titulo, caminho, html in paginas_html:
+        for texto, (secao, ancora) in trechos(html):
+            for s in set(re.findall(r'data-npc="([^"]+)"', texto)):
+                achados[s].append((parte, titulo, caminho, texto, secao, ancora))
+    partes = []
+    for p in pessoas:
+        eu = p['caminho']
+        h = f'<p class="fj-npc-lado"><span class="fj-npc-chip fj-teia-lado-{slug(p["lado"])}">{escape(p["lado"])}</span></p>\n'
+        h += f'<p>{escape(p["nota"])}</p>\n'
+        meus = [f for f in fios if p['nome'] in f[:2]]
+        if meus:
+            h += '<h2>Laços</h2>\n<ul>\n'
+            for de, para, tipo, texto in meus:
+                outro = para if de == p['nome'] else de
+                h += f'<li><strong>{escape(outro)}</strong> <em>({escape(tipo)})</em>: {escape(texto)}</li>\n'
+            h += '</ul>\n'
+        h = ligar_nomes(h, eu, pessoas, proprio=p['slug'])
+        if achados[p['slug']]:
+            h += '<h2>Onde aparece</h2>\n'
+            atual = None
+            for parte, titulo, caminho, texto, secao, ancora in achados[p['slug']]:
+                if parte != atual:
+                    h += f'<h3>{escape(titulo)}</h3>\n'
+                    atual = parte
+                texto = re.sub(rf'<a class="fj-npc" data-npc="{p["slug"]}" href="[^"]*">(.*?)</a>',
+                               r'<strong>\1</strong>', texto)
+                destino = relativo(eu, caminho + (f'#{ancora}' if ancora else ''))
+                onde = escape(secao) if secao else escape(titulo)
+                h += (f'<div class="fj-npc-trecho"><p>{rebasear(texto, caminho, eu)}</p>'
+                      f'<p class="fj-npc-onde"><a href="{destino}">{onde} →</a></p></div>\n')
+        partes.append({'parte': f'quem-{p["slug"]}', 'titulo': p['nome'], 'html': h, 'pagina': f'quem/{p["slug"]}'})
+    # o índice: todos, por lado
+    h = '<p>Todo personagem da Teia tem uma página com o que o mundo e as notas dizem dele. ' \
+        'Em qualquer página da Área do Mestre, o nome dele vira link para ela.</p>\n'
+    for lado in LADOS_ORDEM + sorted({p['lado'] for p in pessoas} - set(LADOS_ORDEM)):
+        do_lado = [p for p in pessoas if p['lado'] == lado]
+        if not do_lado:
+            continue
+        h += f'<h2>{escape(lado)}</h2>\n<ul class="fj-npc-lista">\n'
+        for p in sorted(do_lado, key=lambda p: slug(p['nome'].split(' ', 1)[1] if p['nome'].startswith(ARTIGOS) else p['nome'])):
+            n = len(achados[p['slug']])
+            h += (f'<li><a href="{relativo("quem/", p["caminho"])}">{escape(p["nome"])}</a>: {escape(p["nota"])} '
+                  f'<span class="fj-npc-conta">({n} {"trecho" if n == 1 else "trechos"})</span></li>\n')
+        h += '</ul>\n'
+    partes.append({'parte': 'personagens', 'titulo': 'Personagens', 'html': h, 'pagina': 'quem/index'})
+    return partes
+
+
 def chave(senha, sal, iteracoes=ITERACOES):
     kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=iteracoes)
     return kdf.derive(normalizar(senha).encode('utf-8'))
@@ -343,20 +515,34 @@ def main():
     if not senha:
         sys.exit('Passe a senha: python campanhas/aethelgard/area_mestre.py SENHA')
     partes = montar()
-    PAGINAS.mkdir(parents=True, exist_ok=True)
+    pessoas, fios = ler_personagens()
+    por_nome = {p['nome']: p for p in pessoas}
+    (PAGINAS / 'quem').mkdir(parents=True, exist_ok=True)
     DADOS.mkdir(parents=True, exist_ok=True)
-    feitas, mudadas = set(), 0
     for p in partes:
-        parte = p['parte']
         md, teia = separar_teia(p['md'])
         html = markdown.markdown(md, extensions=['tables', 'attr_list', 'md_in_html'])
-        html = embutir_imagens(html, p['base'])
         if teia:
+            for ponto in teia['pontos']:   # a Teia leva o caminho da página de cada um
+                ponto.append(por_nome[ponto[0]]['caminho'] if ponto[0] in por_nome else '')
             dados = escape(json.dumps(teia, ensure_ascii=False), quote=True)
             html = html.replace('<p>FJ-TEIA</p>', f'<div class="fj-teia" data-teia="{dados}"></div>')
         if p.get('relogio'):
             dados = escape(json.dumps(p['relogio'], ensure_ascii=False), quote=True)
             html = html.replace('<p>FJ-RELOGIO</p>', f'<div class="fj-relogio" data-relogio="{dados}"></div>')
+        p['caminho'] = '' if p['parte'] == 'index' else f'{p["parte"]}/'
+        p['html'] = ligar_nomes(html, p['caminho'], pessoas)
+        p['pagina'] = p['parte']
+    # páginas dos personagens: os trechos vêm do mundo, depois do Início, depois do material de mesa
+    material = {slug(t) for _, t, _, _ in MATERIAL}
+    ordem = ([p for p in partes if p['parte'] != 'index' and p['parte'] not in material]
+             + [p for p in partes if p['parte'] == 'index'] + [p for p in partes if p['parte'] in material])
+    npcs = paginas_de_personagens([(p['parte'], p['titulo'], p['caminho'], p['html']) for p in ordem],
+                                  pessoas, fios)
+    feitas, paginas_feitas, mudadas = set(), set(), 0
+    for p in partes + npcs:
+        parte = p['parte']
+        html = embutir_imagens(p['html'], p['base']) if p.get('base') else p['html']
         mudadas += gravar_cifrado(DADOS / f'{parte}.json', html.encode('utf-8'), senha)
         feitas.add(parte)
         pdf = None
@@ -364,16 +550,21 @@ def main():
             pdf = f'{parte}.pdf'
             mudadas += gravar_cifrado(DADOS / f'{pdf}.json', p['pdf'].read_bytes(), senha)
             feitas.add(pdf)
-        (PAGINAS / f'{parte}.md').write_text(pagina(parte, p['titulo'], pdf), encoding='utf-8')
-    # apaga páginas e dados que saíram do mundo ou da lista MATERIAL
-    for velho in list(PAGINAS.glob('*.md')) + list(DADOS.glob('*.json')):
+        destino = PAGINAS / f'{p["pagina"]}.md'
+        destino.write_text(pagina(parte, p['titulo'], pdf), encoding='utf-8')
+        paginas_feitas.add(destino)
+    # apaga páginas e dados que saíram do mundo, da Teia ou da lista MATERIAL
+    for velho in list(PAGINAS.glob('*.md')) + list(PAGINAS.glob('quem/*.md')):
+        if velho not in paginas_feitas:
+            velho.unlink()
+    for velho in DADOS.glob('*.json'):
         if velho.stem not in feitas:
             velho.unlink()
     total = sum(f.stat().st_size for f in DADOS.glob('*.json')) // 1024
-    print(f'{len(partes)} páginas, {total} KB cifrados, {mudadas} arquivos mudaram')
+    print(f'{len(partes)} páginas, {len(npcs) - 1} personagens, {total} KB cifrados, {mudadas} arquivos mudaram')
     nav = MKDOCS.read_text(encoding='utf-8')
-    faltam = [f'    - "{p["titulo"]}": area-mestre/{p["parte"]}.md' for p in partes
-              if p['parte'] != 'index' and f'area-mestre/{p["parte"]}.md' not in nav]
+    faltam = [f'    - "{p["titulo"]}": area-mestre/{p["pagina"]}.md' for p in partes + npcs[-1:]
+              if p['parte'] != 'index' and f'area-mestre/{p["pagina"]}.md' not in nav]
     if faltam:
         print('Faltam no nav do mkdocs.yml, na seção Área do Mestre:\n' + '\n'.join(faltam))
 

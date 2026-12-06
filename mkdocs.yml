@@ -71,6 +71,10 @@ markdown_extensions:
       permalink: true
       toc_depth: 3
 
+# Páginas dos personagens da Área do Mestre: abertas pelo índice Personagens e pelos links nos nomes
+not_in_nav: |
+  /area-mestre/quem/*.md
+
 nav:
   - Início: index.md
   - Regras:
@@ -179,6 +183,7 @@ nav:
       - Miniaturas da Cidadela: area-mestre/miniaturas-da-cidadela.md
     - Mundo:
       - A Teia Desenhada: area-mestre/a-teia-desenhada.md
+      - Personagens: area-mestre/quem/index.md
       - O Relógio do Fim: area-mestre/o-relogio-do-fim.md
       - Java: area-mestre/java.md
       - Torre Vermelha: area-mestre/torre-vermelha.md

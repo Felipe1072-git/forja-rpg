@@ -48,7 +48,7 @@
     const gFios = svg.appendChild(no('g', {}));
     const gPontos = svg.appendChild(no('g', {}));
     const P = {};
-    pontos.forEach(([nome, l, x, y, texto]) => { P[nome] = { nome, lado: l, x, y, texto }; });
+    pontos.forEach(([nome, l, x, y, texto, pagina]) => { P[nome] = { nome, lado: l, x, y, texto, pagina }; });
 
     const linhas = fios.filter(([de, para]) => P[de] && P[para]).map(([de, para, tipo, texto]) => ({
       de, para, tipo, texto,
@@ -80,6 +80,12 @@
       titulo.textContent = p.nome;
       nota.appendChild(document.createElement('span')).textContent = ` · ${p.lado}`;
       nota.appendChild(document.createElement('p')).textContent = p.texto;
+      if (p.pagina) {
+        const ir = nota.appendChild(document.createElement('p')).appendChild(document.createElement('a'));
+        ir.href = `../${p.pagina}`;
+        ir.className = 'fj-teia-ir';
+        ir.textContent = `Abrir a página de ${p.nome} →`;
+      }
       const lista = nota.appendChild(document.createElement('ul'));
       meus.forEach(f => {
         const li = lista.appendChild(document.createElement('li'));
