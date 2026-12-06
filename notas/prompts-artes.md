@@ -629,6 +629,10 @@ python campanhas/aethelgard/recortar_retratos.py campanhas/aethelgard/retratos/g
 | 8 | Vó Petúnia | petunia |
 | 9 | O Mestre de Baixo | mestre-de-baixo |
 
+**Avulso: Zargon, versão nova** (`zargon`, no visual da miniatura). Use o prompt de retrato único com esta linha:
+
+> A towering one-horned demon worshipped as a god, seen from the waist up and looming over the viewer: a lean, gaunt humanoid torso with a ribbed chest split down the middle by a dark gash along the spine, spiked ridges on the shoulders, a single long curved horn rising from the top of its head, one huge round glowing eye in the middle of its face, a wide jaw packed with long needle fangs and a long tongue hanging out, strands of slime dripping everywhere. Instead of arms, a mass of long writhing tentacles spreads out to both sides, studded with small eyes and ending in hooked thorns. Its lower body sinks into a churning pool of thick slime. In the foreground, at the bottom left and bottom right, two small human worshippers in plain robes and blank expressionless masks kneel with hands pressed together in prayer, tiny next to it.
+
 **Avulso: Brannor** (`brannor`). Use o prompt de retrato único com esta linha:
 
 > A dwarf god of the forge: a massive, stern old dwarf with a long beard braided with iron rings, eyes glowing like coals, bare scarred muscular arms, a heavy leather apron, a war hammer resting on an anvil beside him throwing sparks, a faint halo of embers behind his head.
