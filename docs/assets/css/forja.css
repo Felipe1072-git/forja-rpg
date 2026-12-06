@@ -1928,12 +1928,12 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .fj-teia {
   --fj-teia-aliado: #2f7d63; --fj-teia-inimigo: #a8321f; --fj-teia-familia: #6a4fa3;
   --fj-teia-fadas: #a83f6e; --fj-teia-drows: #6a4fa3; --fj-teia-vivos: #2f7d63; --fj-teia-grupo: #9a6a0c;
-  --fj-teia-fenda: #a8321f; --fj-teia-mortos: #4f6475; --fj-teia-horda: #6b7a1f; --fj-teia-outros: #6b6257;
+  --fj-teia-fenda: #a8321f; --fj-teia-mortos: #4f6475; --fj-teia-horda: #6b7a1f; --fj-teia-mente: #1f7487; --fj-teia-outros: #6b6257;
 }
 [data-md-color-scheme="slate"] .fj-teia {
   --fj-teia-aliado: #5fbf98; --fj-teia-inimigo: #e0776d; --fj-teia-familia: #a493de;
   --fj-teia-fadas: #e08ab0; --fj-teia-drows: #a493de; --fj-teia-vivos: #5fbf98; --fj-teia-grupo: #e0b04a;
-  --fj-teia-fenda: #e0776d; --fj-teia-mortos: #93a9ba; --fj-teia-horda: #b5c46a; --fj-teia-outros: #b3a894;
+  --fj-teia-fenda: #e0776d; --fj-teia-mortos: #93a9ba; --fj-teia-horda: #b5c46a; --fj-teia-mente: #6cc3d4; --fj-teia-outros: #b3a894;
 }
 .md-typeset .fj-teia-legenda { display: flex; flex-wrap: wrap; gap: .4em 1.2em; font-size: .8rem; margin: 1em 0 .5em; }
 .md-typeset .fj-teia-legenda span { display: inline-flex; align-items: center; gap: .45em; }
@@ -1958,6 +1958,7 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .fj-teia-lado-fenda { --fj-teia-cor: var(--fj-teia-fenda); }
 .fj-teia-lado-mortos { --fj-teia-cor: var(--fj-teia-mortos); }
 .fj-teia-lado-horda { --fj-teia-cor: var(--fj-teia-horda); }
+.fj-teia-lado-mente { --fj-teia-cor: var(--fj-teia-mente); }
 .fj-teia-lado-outros { --fj-teia-cor: var(--fj-teia-outros); }
 .fj-teia-apagado { opacity: .1; }
 .md-typeset .fj-teia-nota {
