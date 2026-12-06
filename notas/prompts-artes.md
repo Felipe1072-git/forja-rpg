@@ -637,6 +637,10 @@ python campanhas/aethelgard/recortar_retratos.py campanhas/aethelgard/retratos/g
 
 > A dwarf god of the forge: a massive, stern old dwarf with a long beard braided with iron rings, eyes glowing like coals, bare scarred muscular arms, a heavy leather apron, a war hammer resting on an anvil beside him throwing sparks, a faint halo of embers behind his head.
 
+**Avulso: Morvhen** (`morvhen`). Use o prompt de retrato único com esta linha:
+
+> The goddess of the dead, the Last Door: a tall, ageless woman with a calm, stern face, deep shadowed eyes that are neither kind nor cruel, wrapped in a long grey hooded robe with heavy folds, holding a long wooden ferry oar upright beside her like a staff, standing in front of a tall plain stone doorway whose opening is solid black ink, a few small moths around the hood.
+
 ## Cenas de Sessão
 
 Uma arte por sessão para o Diário de cada campanha, feita a partir das miniaturas da mesa. Proporção **3:2** horizontal no Gemini. Mande primeiro o prompt completo; se ele embolar os personagens, peça ajustes um por vez ("Make the dwarf bald with a grey beard", "Remove the extra drow"). Salve como `docs/assets/images/<campanha>/sessao-<n>.webp`. No Diário, logo depois do título da sessão:
