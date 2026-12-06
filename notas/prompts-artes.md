@@ -629,6 +629,10 @@ python campanhas/aethelgard/recortar_retratos.py campanhas/aethelgard/retratos/g
 | 8 | Vó Petúnia | petunia |
 | 9 | O Mestre de Baixo | mestre-de-baixo |
 
+**Avulso: Brannor** (`brannor`). Use o prompt de retrato único com esta linha:
+
+> A dwarf god of the forge: a massive, stern old dwarf with a long beard braided with iron rings, eyes glowing like coals, bare scarred muscular arms, a heavy leather apron, a war hammer resting on an anvil beside him throwing sparks, a faint halo of embers behind his head.
+
 ## Cenas de Sessão
 
 Uma arte por sessão para o Diário de cada campanha, feita a partir das miniaturas da mesa. Proporção **3:2** horizontal no Gemini. Mande primeiro o prompt completo; se ele embolar os personagens, peça ajustes um por vez ("Make the dwarf bald with a grey beard", "Remove the extra drow"). Salve como `docs/assets/images/<campanha>/sessao-<n>.webp`. No Diário, logo depois do título da sessão:
