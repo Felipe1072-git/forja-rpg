@@ -49,6 +49,10 @@
 
 Situações de estresse causam dano à Sanidade. A vítima faz um teste com o seu maior atributo mental (Inteligência, Sabedoria ou Carisma), CD 12. Com sucesso, não perde Sanidade.
 
+**20 natural.** Não perde Sanidade e tem vantagem contra aquele mesmo horror até o fim da cena.
+
+**1 natural.** Perde o dobro: dobre os dados, ou o valor fixo (1 vira 2). O 1 natural ainda custa o seu 1 de Sanidade de sempre.
+
 | Situação | Dano |
 |---|---|
 | Cena macabra (cadáver mutilado, câmara de tortura) | 1 |

@@ -8,7 +8,7 @@ Sua ficha não lista tudo o que você pode fazer. Descreva o que seu personagem 
 
 **Vantagem e desvantagem se anulam.** Se você tem as duas, role normalmente.
 
-**20 natural.** Em um ataque, você acerta automaticamente e causa um **crítico**: dobre os dados de dano, de arma ou de habilidade. Em um teste, você tem o melhor sucesso possível.
+**20 natural.** Em um ataque, você acerta automaticamente e causa um **crítico**: dobre os dados de dano, de arma ou de habilidade. Em um teste, você tem o melhor sucesso possível. Em um teste de resistência, veja Testes de Resistência.
 
 **1 natural.** Em um ataque, você erra automaticamente. Em um teste, você falha. Nos dois casos, perca 1 de Sanidade.
 
@@ -47,9 +47,19 @@ O Mestre pede um teste quando:
 
 Quando um perigo, um monstro ou uma habilidade pede um teste de resistência, role d20 + modificador do atributo indicado contra a CD. Contra a habilidade de um personagem, a CD é a **CD de habilidade** dele: 10 + modificador do atributo principal (veja Testes em Habilidades).
 
+**20 natural.** Você não sofre dano nenhum, nem a metade que um sucesso normal sofreria.
+
+**1 natural.** Você falha e sofre um crítico: dobre os dados de dano.
+
+**Vale para todos.** Personagens e monstros, contra habilidades, ataques de monstros, venenos, quedas, armadilhas e baforadas. Para testes contra perda de Sanidade, veja Sanidade.
+
+Ex.: uma Bola de Fogo causa 4d6. Com sucesso, metade. Com 20 natural, nada. Com 1 natural, 8d6.
+
 ### TESTES RESISTIDOS
 
 Quando duas criaturas disputam a mesma coisa, cada uma rola um teste do atributo adequado. O maior resultado vence. Em caso de empate, rolem de novo.
+
+**20 e 1 natural.** Um 20 natural vence sempre e um 1 natural perde sempre, seja qual for o total. Se os dois tirarem 20, ou os dois tirarem 1, rolem de novo.
 
 ### USANDO ATRIBUTOS
 
