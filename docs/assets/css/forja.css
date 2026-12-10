@@ -1920,10 +1920,37 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-senha-msg { min-height: 1.5em; margin: .4em 0 0; color: var(--fj-sangue); }
 [data-md-color-scheme="slate"] .md-typeset .fj-senha-msg { color: #e0776d; }
 .md-typeset .fj-area-conteudo .md-typeset__scrollwrap { overflow-x: auto; }
-.md-typeset .fj-zoom { overflow: auto; max-height: 80vh; border: 2px solid var(--fj-linha); background: #fff; margin: 1em 0; }
-.md-typeset .fj-zoom img { display: block; width: 100%; max-width: none; cursor: zoom-in; }
-.md-typeset .fj-zoom.fj-zoom-ativo img { width: 250%; cursor: zoom-out; }
-.md-typeset .fj-zoom.fj-zoom-ativo img.fj-mapa-continente { width: 450%; }  /* O Mundo: o Mapa e Os Continentes */
+/* imagens da Área do Mestre: inteiras na página; o toque abre o visor em tela cheia (area-mestre.js) */
+.md-typeset .fj-zoom {
+  position: relative; display: block; width: 100%; margin: 1em 0; padding: 0; font: inherit;
+  border: 2px solid var(--fj-linha); background: #fff; cursor: zoom-in;
+}
+.md-typeset .fj-zoom img { display: block; width: 100%; max-height: 80vh; object-fit: contain; }
+.md-typeset .fj-zoom-dica {
+  position: absolute; right: .5em; bottom: .5em; padding: .25em .7em; font-size: .75rem;
+  color: #fff; background: rgba(20, 18, 16, .78); border-radius: 1em; pointer-events: none;
+}
+.md-typeset .fj-zoom:focus-visible { outline: 3px solid var(--fj-sangue); outline-offset: 2px; }
+html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
+.fj-visor {
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: rgba(18, 16, 14, .96);
+  touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.fj-visor:active { cursor: grabbing; }
+.fj-visor-img {
+  position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0;
+  background: #fff; box-shadow: 0 0 2em rgba(0, 0, 0, .6); -webkit-user-drag: none; will-change: transform;
+}
+.fj-visor-botoes {
+  position: absolute; right: max(.75em, env(safe-area-inset-right)); bottom: max(.75em, env(safe-area-inset-bottom));
+  display: flex; gap: .5em;
+}
+.fj-visor-botoes button {
+  width: 48px; height: 48px; font-size: 1.4rem; line-height: 1; color: #fff; cursor: pointer;
+  background: rgba(20, 18, 16, .85); border: 2px solid rgba(255, 255, 255, .55); border-radius: 50%;
+}
+.fj-visor-botoes button[data-acao="fechar"] { background: #7a1f12; }
+.fj-visor-botoes button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 /* Área do Mestre: A Teia Desenhada (assets/js/area-mestre.js) */
 .fj-teia, .fj-npc-lado, .fj-area-conteudo, .fj-npc-dialogo {

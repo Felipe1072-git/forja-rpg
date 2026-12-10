@@ -647,6 +647,145 @@
     conteudo.appendChild(nav);
   }
 
+  // Visor em tela cheia para mapas e imagens: pinça, roda do mouse e toque duplo ampliam,
+  // arrastar move; fecha no ✕, no Esc ou no voltar do celular.
+  function abrirVisor(img) {
+    if (!img.naturalWidth) return;
+    const visor = document.createElement('div');
+    visor.className = 'fj-visor';
+    visor.setAttribute('role', 'dialog');
+    visor.setAttribute('aria-modal', 'true');
+    visor.setAttribute('aria-label', img.alt || 'Imagem ampliada');
+    visor.innerHTML = '<img class="fj-visor-img" alt="" draggable="false">' +
+      '<div class="fj-visor-botoes">' +
+      '<button type="button" data-acao="menos" aria-label="Diminuir">−</button>' +
+      '<button type="button" data-acao="caber" aria-label="Mostrar inteira">⤢</button>' +
+      '<button type="button" data-acao="mais" aria-label="Aumentar">+</button>' +
+      '<button type="button" data-acao="fechar" aria-label="Fechar">✕</button></div>';
+    const foto = visor.querySelector('img');
+    foto.src = img.currentSrc || img.src;
+    foto.alt = img.alt;
+    const nw = img.naturalWidth, nh = img.naturalHeight;
+    foto.style.width = nw + 'px';
+    foto.style.height = nh + 'px';
+    document.body.appendChild(visor);
+    document.documentElement.classList.add('fj-visor-aberto');
+    const voltarFoco = document.activeElement;
+
+    let s = 1, x = 0, y = 0, sCaber = 1, sMax = 2;
+    const W = () => visor.clientWidth, H = () => visor.clientHeight;
+    function aplicar() {
+      const iw = nw * s, ih = nh * s;
+      x = iw <= W() ? (W() - iw) / 2 : Math.min(0, Math.max(W() - iw, x));
+      y = ih <= H() ? (H() - ih) / 2 : Math.min(0, Math.max(H() - ih, y));
+      foto.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    }
+    function caber() {
+      sCaber = Math.min(W() / nw, H() / nh) * 0.97;
+      sMax = Math.max(1.5, sCaber * 3);
+      s = sCaber;
+      aplicar();
+    }
+    function zoom(fator, cx, cy) {
+      const ns = Math.min(sMax, Math.max(sCaber, s * fator));
+      x = cx - (cx - x) * ns / s;
+      y = cy - (cy - y) * ns / s;
+      s = ns;
+      aplicar();
+    }
+    caber();
+
+    const dedos = new Map();
+    let pinca = null, toque = null, ultimoToque = null;
+    visor.addEventListener('pointerdown', ev => {
+      if (ev.target.closest('button')) return;
+      visor.setPointerCapture(ev.pointerId);
+      dedos.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      toque = dedos.size === 1 ? { x: ev.clientX, y: ev.clientY, t: Date.now(), moveu: false } : null;
+      pinca = null;
+    });
+    visor.addEventListener('pointermove', ev => {
+      const antes = dedos.get(ev.pointerId);
+      if (!antes) return;
+      const agora = { x: ev.clientX, y: ev.clientY };
+      dedos.set(ev.pointerId, agora);
+      if (toque && Math.hypot(agora.x - toque.x, agora.y - toque.y) > 8) toque.moveu = true;
+      if (dedos.size === 1) {
+        x += agora.x - antes.x;
+        y += agora.y - antes.y;
+        aplicar();
+      } else if (dedos.size === 2) {
+        const [a, b] = [...dedos.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        if (pinca) {
+          x += m.x - pinca.m.x;
+          y += m.y - pinca.m.y;
+          zoom(d / pinca.d, m.x, m.y);
+        }
+        pinca = { d, m };
+      }
+    });
+    function soltar(ev) {
+      if (!dedos.delete(ev.pointerId)) return;
+      pinca = null;
+      if (toque && !toque.moveu && Date.now() - toque.t < 300) {
+        if (ultimoToque && Date.now() - ultimoToque.t < 350 &&
+            Math.hypot(ev.clientX - ultimoToque.x, ev.clientY - ultimoToque.y) < 30) {
+          if (s > sCaber * 1.05) caber(); else zoom(3, ev.clientX, ev.clientY);
+          ultimoToque = null;
+        } else {
+          ultimoToque = { x: ev.clientX, y: ev.clientY, t: Date.now() };
+        }
+      }
+      toque = null;
+    }
+    visor.addEventListener('pointerup', soltar);
+    visor.addEventListener('pointercancel', soltar);
+    visor.addEventListener('wheel', ev => {
+      ev.preventDefault();
+      zoom(Math.exp(-ev.deltaY * 0.0015), ev.clientX, ev.clientY);
+    }, { passive: false });
+
+    function aoRedimensionar() {
+      const estavaInteira = s <= sCaber * 1.01;
+      sCaber = Math.min(W() / nw, H() / nh) * 0.97;
+      sMax = Math.max(1.5, sCaber * 3);
+      if (estavaInteira) caber(); else { s = Math.max(s, sCaber); aplicar(); }
+    }
+    function teclas(ev) {
+      if (ev.key === 'Escape') fechar();
+      else if (ev.key === '+' || ev.key === '=') zoom(1.4, W() / 2, H() / 2);
+      else if (ev.key === '-') zoom(1 / 1.4, W() / 2, H() / 2);
+    }
+    let aberto = true;
+    function desmontar() {
+      if (!aberto) return;
+      aberto = false;
+      visor.remove();
+      document.documentElement.classList.remove('fj-visor-aberto');
+      window.removeEventListener('resize', aoRedimensionar);
+      window.removeEventListener('keydown', teclas);
+      window.removeEventListener('popstate', desmontar);
+      if (voltarFoco && voltarFoco.focus) voltarFoco.focus();
+    }
+    function fechar() {
+      if (history.state && history.state.fjVisor) history.back(); else desmontar();
+    }
+    history.pushState({ fjVisor: true }, '');   // o voltar do celular fecha o visor, não sai da página
+    window.addEventListener('popstate', desmontar);
+    window.addEventListener('resize', aoRedimensionar);
+    window.addEventListener('keydown', teclas);
+    visor.querySelector('.fj-visor-botoes').addEventListener('click', ev => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      const acao = b.dataset.acao;
+      if (acao === 'fechar') fechar();
+      else if (acao === 'caber') caber();
+      else zoom(acao === 'mais' ? 1.6 : 1 / 1.6, W() / 2, H() / 2);
+    });
+    visor.querySelector('[data-acao="fechar"]').focus();
+  }
+
   function iniciar() {
     const raiz = document.getElementById('fj-area-mestre');
     if (!raiz) return;
@@ -725,17 +864,18 @@
         caixa.appendChild(tab);
       });
       raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre):not(.fj-arte-mapa)').forEach(img => {
-        const caixa = document.createElement('div');
+        const caixa = document.createElement('button');
+        caixa.type = 'button';
         caixa.className = 'fj-zoom';
+        caixa.setAttribute('aria-label', 'Ampliar: ' + (img.alt || 'imagem'));
         img.replaceWith(caixa);
         caixa.appendChild(img);
-        img.addEventListener('click', () => {
-          const largo = caixa.classList.toggle('fj-zoom-ativo');
-          if (largo) {
-            caixa.scrollLeft = (caixa.scrollWidth - caixa.clientWidth) / 2;
-            caixa.scrollTop = (caixa.scrollHeight - caixa.clientHeight) / 2;
-          }
-        });
+        const dica = document.createElement('span');
+        dica.className = 'fj-zoom-dica';
+        dica.setAttribute('aria-hidden', 'true');
+        dica.textContent = '⤢ Ampliar';
+        caixa.appendChild(dica);
+        caixa.addEventListener('click', () => abrirVisor(img));
       });
       montarIndice(raiz.querySelector('.fj-area-conteudo'));
       limparNavegacaoNpcs();

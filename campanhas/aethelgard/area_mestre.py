@@ -77,11 +77,11 @@ def mapas_do_mundo():
     EXTRAS['O Mundo: o Mapa'] = [
         'Toque no mapa para ampliar. Os mapas de cada continente, maiores, ficam em Os Continentes.', '',
         f'![{MUNDO_NOME}: os três continentes na mesma grade, com {DRAYONE[2].title()} marcada de vermelho]'
-        '(mundo/mundo.webp){ .fj-mapa-continente }', '']
+        '(mundo/mundo.webp)', '']
     linhas = ['Toque num mapa para ampliar.', '']
     for arquivo, ((nome, epiteto), _) in CONTINENTES.items():
         titulo = f'{nome}, {epiteto}' if epiteto else nome
-        linhas += [f'## {titulo}', '', f'![Mapa de {nome}](mundo/{arquivo}.webp){{ .fj-mapa-continente }}', '']
+        linhas += [f'## {titulo}', '', f'![Mapa de {nome}](mundo/{arquivo}.webp)', '']
     EXTRAS['Os Continentes'] = linhas + ['## Sobre os Mapas', '']
 
 
