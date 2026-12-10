@@ -1,11 +1,13 @@
-"""Ficha personalizada do Sarrath (Empíreo draconato, nível 1).
+"""Ficha personalizada do Aurelion, o Sol da Meia-Noite (Empíreo draconato, nível 1).
 
-Gera ficha-sarrath.html e imprime ficha-sarrath.pdf com o Chrome headless.
+Até 10/12/2026 o personagem se chamava Sarrath; o jogador trocou o nome.
+
+Gera ficha-aurelion.html e imprime ficha-aurelion.pdf com o Chrome headless.
 Fundo branco: a cor fica só nos detalhes (ouro, anil e um toque de brasa).
 
 Retrato: usa retrato.png/.webp/.jpg desta pasta se existir (fundo transparente,
 fica dentro do arco); senão, o selo das seis asas com a estrela caída.
-Rode: python fichas/personalizadas/sarrath/gerar.py
+Rode: python fichas/personalizadas/aurelion/gerar.py
 """
 import math
 import os
@@ -26,13 +28,13 @@ CHROMES = [
 
 import json as _json
 _J = Path(__file__).resolve().parent.parent / 'jogadores.json'  # fora do git: o repositório é público
-JOGADOR = _json.loads(_J.read_text(encoding='utf-8')).get('sarrath', '') if _J.exists() else ''
+JOGADOR = _json.loads(_J.read_text(encoding='utf-8')).get('aurelion', '') if _J.exists() else ''
 
 # ------------------------------------------------------------ dados
 
 # Atributos rolados em ordem (11, 9, 11, 18, 10, 10) + Despertar: +1 Força, +3 Constituição.
 P = {
-    'nome': 'Sarrath', 'titulo': 'Desperto', 'jogador': JOGADOR,
+    'nome': 'Aurelion', 'alcunha': 'O Sol da Meia-Noite', 'titulo': 'Desperto', 'jogador': JOGADOR,
     'anc': 'Draconato', 'classe': 'Empíreo', 'nivel': 1,
     'antecedente': 'Marinheiro',
     'antecedente_txt': 'Vantagem para navegar, lidar com barcos e prever o tempo no mar.',
@@ -383,8 +385,8 @@ def pagina1(retrato):
       <div class="ident">
         <div class="forja">Forja RPG · Ficha de Personagem</div>
         <h1>{p['nome']}</h1>
-        <div class="alcunha">o {p['titulo']}</div>
-        <div class="linha-classe">{p['anc']} · {p['classe']} · Nível {p['nivel']}</div>
+        <div class="alcunha">{p['alcunha']}</div>
+        <div class="linha-classe">{p['titulo']} · {p['anc']} · {p['classe']} · Nível {p['nivel']}</div>
         <dl class="fatos">
           <div><dt>Antecedente</dt><dd>{p['antecedente']}</dd></div>
           <div><dt>Tendência</dt><dd>{p['tendencia']}</dd></div>
@@ -496,7 +498,7 @@ def pagina2():
           <li>Para cada degrau novo, role 1d20 nas Marcas.</li></ol>
           <p class="peq-t">Próximo Dom de cada asa:</p>
           <table class="proximos">{proximos}</table>""")}
-        {secao('Saga de Sarrath', '<p class="peq">O que caiu do céu, o que você ouviu no mar, o que está nascendo em você.</p><div class="linhas encher"></div>', 'cresce')}
+        {secao(f"Saga de {p['nome']}", '<p class="saga">Sua primeira memória em Aethelgard: um ser ainda desconhecido soprou o nome Aurelion no seu ouvido e deu uma missão, levar esperança até os lugares mais sombrios. Daí o Sol da Meia-Noite. Você quer descobrir quem foi e por quê. Até lá, segue o que o move: <i>proteger os outros.</i></p><div class="linhas encher"></div>', 'cresce')}
       </div>
     </div>
   </div>
@@ -528,6 +530,7 @@ p { margin: 0 0 1.2mm; }
 h1 { font-family: "Cinzel Decorative", "Cinzel", serif; font-size: 36pt; line-height: 1; margin: 1mm 0 0; letter-spacing: .03em; }
 .alcunha { font-size: 13pt; color: var(--ouro); letter-spacing: .12em; margin-top: .5mm; }
 .linha-classe { font-style: italic; font-size: 11pt; margin-top: .3mm; }
+.saga { font-size: 9pt; line-height: 1.26; }
 .fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3mm 4mm; margin: 2.2mm 0 0; }
 .fatos div { border-bottom: .3mm solid var(--tinta); padding-bottom: .4mm; }
 dt { font-size: 6.6pt; color: var(--anil); letter-spacing: .06em; }
@@ -662,7 +665,7 @@ table.proximos { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
 
 
 def html(retrato):
-    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Sarrath</title>
+    return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Aurelion</title>
 <style>{CSS}</style></head><body>{pagina1(retrato)}{pagina2()}</body></html>'''
 
 
@@ -694,10 +697,10 @@ def main():
     BUILD.mkdir(parents=True, exist_ok=True)
     retrato = achar_retrato()
     chrome = achar_chrome()
-    arq = AQUI / 'ficha-sarrath.html'
+    arq = AQUI / 'ficha-aurelion.html'
     arq.write_text(html(retrato), encoding='utf-8')
-    pdf = AQUI / 'ficha-sarrath.pdf'
-    tmp = BUILD / 'ficha-sarrath.pdf'
+    pdf = AQUI / 'ficha-aurelion.pdf'
+    tmp = BUILD / 'ficha-aurelion.pdf'
     tmp.unlink(missing_ok=True)
     imprimir(chrome, arq, tmp)
     if not tmp.exists():
@@ -709,7 +712,7 @@ def main():
     print(pdf)
     sys.path.insert(0, str(AQUI.parent))
     from publicar import publicar
-    print(publicar(html(retrato), AQUI, 'sarrath', P['nivel'], P['jogador'], chrome, imprimir, retrato))
+    print(publicar(html(retrato), AQUI, 'aurelion', P['nivel'], P['jogador'], chrome, imprimir, retrato))
 
 
 if __name__ == '__main__':

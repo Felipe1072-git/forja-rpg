@@ -1,6 +1,6 @@
 # Otto Dedo-Duro: prompt para o Gemini
 
-Mesmo estilo do Harbek, do Wizzle e do Sarrath: nanquim no estilo Shadowdark com cor chapada por cima. Anexe a foto da miniatura e cole o prompt.
+Mesmo estilo do Harbek, do Wizzle e do Aurelion: nanquim no estilo Shadowdark com cor chapada por cima. Anexe a foto da miniatura e cole o prompt.
 
 Salve o resultado nesta pasta como `retrato.png` e rode `python fichas/personalizadas/otto/gerar.py`. O retrato entra recortado no escudo, no lugar do símbolo de Woltander. Fundo branco basta: o escudo também é branco.
 

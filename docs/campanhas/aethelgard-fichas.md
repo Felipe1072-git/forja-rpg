@@ -6,6 +6,21 @@ As fichas dos personagens de Aethelgard, para revisar entre as sessões. Cada n�
 
 <div class="fj-card" markdown>
 
+## Aurelion
+
+O Sol da Meia-Noite · Draconato · Empíreo
+{ .epigrafe }
+
+![Retrato de Aurelion](../assets/images/aethelgard/grupo/aurelion.webp){ .fj-retrato loading=lazy }
+
+[Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/aurelion-nivel-1.pdf)
+
+**Nível 1.** Feita em 29/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/aurelion-nivel-1.pdf). Chamava-se Sarrath; o nome mudou para Aurelion, o Sol da Meia-Noite, em 10/12/2026. Atributos rolados em ordem: 11, 9, 11, 18, 10, 10. Despertar: +1 em Força e +3 em Constituição. PV 19: 7 do nível 0 + 10 no d12 + 2 de Constituição. Linhagem: fogo. Origem 3. Marcas 2 e 14, roladas na mesa (as que o gerador sorteou não valem). Divindade: Woltander. Equipamento por compra livre, com 30 po guardados. Movimento 3: Força 12, abaixo dos 13 da cota de anéis e do escudo de torre.
+
+</div>
+
+<div class="fj-card" markdown>
+
 ## Harbek
 
 Fera do Norte · Anão · Lobo do Mar
@@ -46,21 +61,6 @@ Templário · Humano · Sacerdote
 [Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/otto-nivel-1.pdf)
 
 **Nível 1.** Feita em 29/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/otto-nivel-1.pdf). Veio do Funil. Atributos: 14, 14, 12, 8, 9, 12. Ambicioso (humano): avanço Atributos, +2 em Sabedoria (9 vira 11). PV 12: 8 do nível 0 (7 no dado + 1 de Constituição) + 4 no d8. Antecedente Trombadinha. Bem · Ordem. Preces: Palavra de Cura, Escudo da Fé e Orientação. Divindade: Woltander, por devoção (fora do gerador). Equipamento comprado com 195 po; sobraram 44.
-
-</div>
-
-<div class="fj-card" markdown>
-
-## Sarrath
-
-O Desperto · Draconato · Empíreo
-{ .epigrafe }
-
-![Retrato de Sarrath](../assets/images/aethelgard/grupo/sarrath.webp){ .fj-retrato loading=lazy }
-
-[Ficha atual: nível 1 (PDF)](../assets/campanhas/aethelgard/fichas/sarrath-nivel-1.pdf)
-
-**Nível 1.** Feita em 29/11/2026. [Ficha (PDF)](../assets/campanhas/aethelgard/fichas/sarrath-nivel-1.pdf). Atributos rolados em ordem: 11, 9, 11, 18, 10, 10. Despertar: +1 em Força e +3 em Constituição. PV 19: 7 do nível 0 + 10 no d12 + 2 de Constituição. Linhagem: fogo. Origem 3. Marcas 2 e 14, roladas na mesa (as que o gerador sorteou não valem). Divindade: Woltander. Equipamento por compra livre, com 30 po guardados. Movimento 3: Força 12, abaixo dos 13 da cota de anéis e do escudo de torre.
 
 </div>
 

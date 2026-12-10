@@ -1,6 +1,6 @@
 # Norvik Meia-Orelha: prompt para o Gemini
 
-Mesmo estilo do Harbek, do Wizzle, do Sarrath e do Otto: nanquim no estilo Shadowdark com cor chapada por cima. Anexe a foto da miniatura e cole o prompt.
+Mesmo estilo do Harbek, do Wizzle, do Aurelion e do Otto: nanquim no estilo Shadowdark com cor chapada por cima. Anexe a foto da miniatura e cole o prompt.
 
 Salve o resultado nesta pasta como `retrato.png` e rode `python fichas/personalizadas/norvik/gerar.py`. O retrato entra recortado na placa rebitada, no lugar do símbolo de Brannor. Para o site ficar sem o fundo branco, mande a arte no chat que o Claude tira o fundo.
 
