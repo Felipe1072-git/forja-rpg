@@ -1,0 +1,204 @@
+"""Mapas de cada lugar do mundo, para a Área do Mestre.
+
+Recorte em tinta do mapa de Dyson Logos (o mesmo estilo do exemplo de viagem do
+livro), cortado na borda dos hexágonos, com a região do lugar pintada de
+vermelho e os lugares vizinhos marcados. Grava campanhas/aethelgard/regioes/*.webp;
+o mundo-mestre.md usa as imagens e o area_mestre.py as embute, cifradas.
+
+    python campanhas/aethelgard/regioes.py
+
+Lugar novo: acrescente uma linha em LUGARES (e, se ele aparece no mapa dos
+outros, em MARCAS).
+"""
+import math
+from pathlib import Path
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+
+from mapa import PASTA, FONTES, centro, cantos, SANGUE
+
+AQUI = Path(__file__).resolve().parent
+SAIDA = AQUI / 'regioes'
+ESCALA = 2
+LARGURA_FINAL = 1000
+TINTA = (20, 18, 16)
+LADOS = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]  # lado i liga o canto i ao i+1
+
+# arquivo: (hexágono do lugar, hexágonos da região)
+LUGARES = {
+    'o-reino-elfico': ((6, -1), [(4, 0), (4, 1), (4, 2), (5, -1), (5, 0), (5, 1), (5, 2), (6, -1), (6, 0),
+                                 (6, 1), (7, -2), (7, -1), (7, 0), (8, -2), (8, -1), (8, 0)]),
+    'a-corte-das-fadas': ((2, 1), [(1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]),
+    'a-fortaleza-ana': ((5, 4), [(4, 4), (4, 5), (5, 4), (5, 5)]),
+    'a-torre-da-ilha': ((8, 2), [(7, 3), (8, 2), (8, 3), (9, 1), (9, 2), (10, 1), (10, 2), (11, 1), (11, 2)]),
+    'a-grande-fenda': ((7, 7), [(5, 7), (5, 8), (5, 9), (6, 7), (6, 8), (6, 9), (7, 6), (7, 7), (7, 8),
+                                (8, 6), (8, 7)]),
+    'a-cidade-perdida': ((3, 9), [(3, 9), (4, 9), (4, 8), (3, 8), (2, 9), (2, 10), (3, 10)]),
+    'a-terra-morta': ((12, 5), [(9, 6), (9, 7), (10, 5), (10, 6), (10, 7), (11, 5), (11, 6), (11, 7), (12, 4),
+                                (12, 5), (12, 6), (13, 4), (13, 5), (13, 6), (14, 4), (14, 5), (15, 4), (15, 5)]),
+    'java': ((17, -3), [(17, -4), (17, -3), (18, -4), (18, -3)]),
+    'torre-vermelha': ((10, -1), [(9, -1), (10, -1)]),
+    'as-colinas-da-horda': ((15, 2), [(12, 3), (13, 3), (14, 2), (14, 3), (15, 1), (15, 2), (15, 3), (16, 0),
+                                      (16, 1), (16, 2), (16, 3), (17, 0), (17, 1), (17, 2), (17, 3), (18, 1),
+                                      (18, 2), (18, 3)]),
+    'a-colina-mansa': ((2, 6), [(2, 6)]),
+}
+
+# Fora do recorte, uma seta aponta para eles
+REFERENCIAS = {(17, -3): 'Java', (10, -1): 'Torre Vermelha'}
+
+# Pontos de referência que aparecem no mapa dos outros: hexágono -> nome
+MARCAS = {
+    (6, -1): 'Ilvaren',
+    (2, 1): 'Corte das Fadas',
+    (5, 4): 'Durnhal',
+    (8, 2): 'Torre da Ilha',
+    (7, 7): 'A Fenda',
+    (3, 9): 'Cidade Perdida',
+    (4, 9): 'Oásis',
+    (12, 5): 'Fortaleza Vermelha',
+    (17, -3): 'Java',
+    (10, -1): 'Torre Vermelha',
+    (9, -1): 'Cidadela',
+    (15, 3): 'Forte de Ulgrath',
+    (2, 6): 'Colina Mansa',
+}
+
+
+def distancia(a, b):
+    dq, dr = a[0] - b[0], a[1] - b[1]
+    return (abs(dq) + abs(dr) + abs(dq + dr)) // 2
+
+
+def base_em_tinta():
+    """O mapa limpo em preto e branco, com a grade vermelha em cinza, ampliado."""
+    im = Image.open(PASTA / 'mapa-drayone-limpo.webp').convert('RGB')
+    vermelho = ImageChops.subtract(im.getchannel('R'), im.getchannel('G')).point(lambda v: 255 if v > 50 else 0)
+    cinza = im.convert('L')
+    cinza.paste(185, mask=vermelho)
+    return cinza.convert('RGB').resize((im.width * ESCALA, im.height * ESCALA), Image.LANCZOS)
+
+
+def no_mapa(h):
+    return all(8 < x < 1488 and 8 < y < 1020 for x, y in cantos(*h))
+
+
+def borda(h):
+    return [(x * ESCALA, y * ESCALA) for x, y in cantos(*h)]
+
+
+def ponto(h):
+    x, y = centro(*h)
+    return x * ESCALA, y * ESCALA
+
+
+def contorno(d, grupo, cor, largura):
+    for q, r in grupo:
+        c = borda((q, r))
+        for i, (dq, dr) in enumerate(LADOS):
+            if (q + dq, r + dr) not in grupo:
+                d.line([c[i], c[(i + 1) % 6]], fill=cor, width=largura)
+
+
+OCUPADO = []  # caixas dos nomes já escritos no mapa atual
+
+
+def rotulo(d, texto, x, y, fonte, cor, k, caixa):
+    """Nome com contorno branco, empurrado para dentro do recorte se passar da borda."""
+    meia = d.textlength(texto, font=fonte) / 2
+    x = min(max(x, caixa[0] + meia + 10 * k), caixa[2] - meia - 10 * k)
+    alto = fonte.size * 1.1
+    for _ in range(4):  # desce até não bater em outro nome
+        caixa_txt = (x - meia, y, x + meia, y + alto)
+        if not any(a[0] < caixa_txt[2] and caixa_txt[0] < a[2] and a[1] < caixa_txt[3] and caixa_txt[1] < a[3]
+                   for a in OCUPADO):
+            break
+        y += alto
+    OCUPADO.append((x - meia, y, x + meia, y + alto))
+    d.text((x, y), texto, font=fonte, fill=cor, anchor='mt', stroke_width=round(7 * k), stroke_fill='white')
+
+
+def seta(d, mascara, lugar, alvo, nome, fonte, k, caixa):
+    """Seta na borda do recorte, apontando para um lugar que ficou de fora."""
+    (x0, y0), (x1, y1) = ponto(lugar), ponto(alvo)
+    dist = math.dist((x0, y0), (x1, y1))
+    ux, uy = (x1 - x0) / dist, (y1 - y0) / dist
+    t = 0
+    while mascara.getpixel((int(x0 + ux * t), int(y0 + uy * t))) and t < dist:
+        t += 4
+    x, y = x0 + ux * (t - 30 * k), y0 + uy * (t - 30 * k)  # ponta da seta
+    px, py = -uy, ux
+    c, m = 40 * k, 22 * k
+    d.polygon([(x, y), (x - ux * c + px * m, y - uy * c + py * m), (x - ux * c - px * m, y - uy * c - py * m)],
+              fill=TINTA, outline='white')
+    pontas = [(x, y), (x - ux * c + px * m, y - uy * c + py * m), (x - ux * c - px * m, y - uy * c - py * m)]
+    OCUPADO.append((min(p[0] for p in pontas), min(p[1] for p in pontas),
+                    max(p[0] for p in pontas), max(p[1] for p in pontas)))  # nome nenhum por cima da seta
+    texto = f'{nome} ({distancia(lugar, alvo)})'
+    largura = d.textlength(texto, font=fonte)
+    tx = x - ux * (70 * k + abs(ux) * largura / 2)
+    ty = y - uy * (70 * k + abs(uy) * 22 * k) - 20 * k
+    rotulo(d, texto, tx, ty, fonte, TINTA, k, caixa)
+
+
+def gerar(arquivo, lugar, regiao, base):
+    OCUPADO.clear()
+    folga = 2 if len(regiao) > 2 else 3
+    recorte_hex = {(q, r) for q in range(-2, 34) for r in range(-18, 16)
+                   if no_mapa((q, r)) and min(distancia((q, r), h) for h in regiao) <= folga}
+    mascara = Image.new('L', base.size, 0)
+    dm = ImageDraw.Draw(mascara)
+    for h in recorte_hex:
+        dm.polygon(borda(h), fill=255)
+    caixa = mascara.getbbox()
+    k = max(1, (caixa[2] - caixa[0]) / LARGURA_FINAL)  # tudo cresce se a imagem vai encolher
+    im = Image.new('RGB', base.size, 'white')
+    im.paste(base, mask=mascara)
+    im = im.convert('RGBA')
+
+    camada = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(camada)
+    for h in regiao:
+        dc.polygon(borda(h), fill=SANGUE + (55,))
+    dc.polygon(borda(lugar), fill=SANGUE + (70,))
+    im.alpha_composite(camada)
+    d = ImageDraw.Draw(im)
+    contorno(d, set(regiao), SANGUE, round(7 * k))
+    im.paste((255, 255, 255, 255), mask=ImageOps.invert(mascara))  # nada fora do recorte
+    d = ImageDraw.Draw(im)
+    contorno(d, recorte_hex, TINTA, round(5 * k))
+
+    fonte = ImageFont.truetype(FONTES['lugar'][0], round(34 * k))
+    for h, nome in REFERENCIAS.items():
+        if h not in recorte_hex:
+            seta(d, mascara, lugar, h, nome, fonte, k, caixa)
+    for h, nome in MARCAS.items():  # os vizinhos, em tinta
+        if h in recorte_hex and h != lugar:
+            x, y = ponto(h)
+            r = 13 * k
+            d.ellipse([x - r, y - r, x + r, y + r], fill='white', outline=TINTA, width=round(6 * k))
+            rotulo(d, nome, x, y + 20 * k, fonte, TINTA, k, caixa)
+    x, y = ponto(lugar)  # o lugar, em vermelho
+    r1, r2 = 26 * k, 9 * k
+    d.ellipse([x - r1, y - r1, x + r1, y + r1], fill=SANGUE, outline='white', width=round(7 * k))
+    d.ellipse([x - r2, y - r2, x + r2, y + r2], fill='white')
+    nome = MARCAS.get(lugar)
+    if nome:
+        rotulo(d, nome, x, y + 32 * k, ImageFont.truetype(FONTES['lugar'][0], round(40 * k)), SANGUE, k, caixa)
+
+    x0, y0, x1, y1 = caixa
+    im = im.crop((x0 - 6, y0 - 6, x1 + 6, y1 + 6)).convert('RGB')
+    if im.width > LARGURA_FINAL:
+        im = im.resize((LARGURA_FINAL, im.height * LARGURA_FINAL // im.width), Image.LANCZOS)
+    SAIDA.mkdir(exist_ok=True)
+    im.save(SAIDA / f'{arquivo}.webp', quality=85)
+    return im.size
+
+
+def main():
+    base = base_em_tinta()
+    for arquivo, (lugar, regiao) in LUGARES.items():
+        print(arquivo, gerar(arquivo, lugar, regiao, base))
+
+
+if __name__ == '__main__':
+    main()

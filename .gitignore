@@ -26,3 +26,7 @@ campanhas/evento-apr/build/
 
 # build do material do Mestre de Aethelgard (spoilers)
 campanhas/aethelgard/build/
+
+# folhas de Dyson Logos e mapas do mundo (campanhas/aethelgard/mundo.py); vão cifrados para a Área do Mestre
+campanhas/aethelgard/dyson/
+campanhas/aethelgard/mundo/

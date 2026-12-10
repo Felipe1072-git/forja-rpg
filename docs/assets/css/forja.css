@@ -1923,6 +1923,7 @@ body:has(.fj-vizinhas) .md-footer__inner {
 .md-typeset .fj-zoom { overflow: auto; max-height: 80vh; border: 2px solid var(--fj-linha); background: #fff; margin: 1em 0; }
 .md-typeset .fj-zoom img { display: block; width: 100%; max-width: none; cursor: zoom-in; }
 .md-typeset .fj-zoom.fj-zoom-ativo img { width: 250%; cursor: zoom-out; }
+.md-typeset .fj-zoom.fj-zoom-ativo img.fj-mapa-continente { width: 450%; }  /* O Mundo: o Mapa */
 
 /* Área do Mestre: A Teia Desenhada (assets/js/area-mestre.js) */
 .fj-teia, .fj-npc-lado, .fj-area-conteudo, .fj-npc-dialogo {

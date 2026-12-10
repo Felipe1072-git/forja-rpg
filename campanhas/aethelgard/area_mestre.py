@@ -10,6 +10,7 @@ O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
   desenho interativo (o navegador desenha; veja `separar_teia`);
 - uma página para "O Relógio do Fim" (todos os passos de Agora juntos);
 - uma página para "A Treva: o Mapa", com o mapa da Treva (`mapa-treva.png`);
+- uma página para "O Mundo: o Mapa", com os continentes feitos por `mundo.py` (`mundo/*.webp`);
 - uma página para cada material de mesa da lista MATERIAL (notas da campanha,
   viagem, vila, ganchos, bestiário, Cidadela Escarlate), com o PDF de impressão
   para baixar, quando houver. Os nomes dos jogadores
@@ -60,11 +61,27 @@ ITERACOES = 250_000
 EXTRAS = {
     'A Teia Desenhada': [],
     'O Relógio do Fim': [],
+    'Como a Região Funciona': [],
     'A Treva: o Mapa': ['Toque no mapa para ampliar.', '',
                         '![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, '
                         'a Cidade-Teia dos drows e a Garganta ao sul, e o lago da superfície '
                         'em tracejado azul](mapa-treva.png)', ''],
+    'O Mundo: o Mapa': [],   # preenchida por mapas_do_mundo()
 }
+
+
+def mapas_do_mundo():
+    """O começo da página O Mundo: a vista do mundo e um mapa por continente (mundo.py)."""
+    from mundo import CONTINENTES, DRAYONE
+    linhas = ['Toque num mapa para ampliar.', '',
+              f'![Os continentes do mundo, com {DRAYONE[2].title()} marcada de vermelho](mundo/mundo.webp)', '']
+    for arquivo, ((nome, epiteto), _) in CONTINENTES.items():
+        titulo = f'{nome}, {epiteto}' if epiteto else nome
+        linhas += [f'## {titulo}', '', f'![Mapa de {nome}](mundo/{arquivo}.webp){{ .fj-mapa-continente }}', '']
+    return linhas + ['## Sobre os Mapas', '']
+
+
+EXTRAS['O Mundo: o Mapa'] = mapas_do_mundo()
 # Ordem das seções na página Início (as outras vêm depois, na ordem do arquivo).
 ORDEM_INICIO = ['Os Lugares', 'A Teia', 'Mistura de Ideias']
 
