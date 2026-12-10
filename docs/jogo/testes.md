@@ -47,13 +47,13 @@ O Mestre pede um teste quando:
 
 Quando um perigo, um monstro ou uma habilidade pede um teste de resistência, role d20 + modificador do atributo indicado contra a CD. Contra a habilidade de um personagem, a CD é a **CD de habilidade** dele: 10 + modificador do atributo principal (veja Testes em Habilidades).
 
-**20 natural.** Você não sofre dano nenhum, nem a metade que um sucesso normal sofreria.
+**20 natural.** Você não sofre dano nenhum, nem a metade que um sucesso normal sofreria. Se o efeito impõe uma condição, você fica imune a esse mesmo efeito até o fim da cena.
 
-**1 natural.** Você falha e sofre um crítico: dobre os dados de dano.
+**1 natural.** Você falha e sofre um crítico: dobre os dados de dano. Uma condição com duração dura o dobro.
 
 **Vale para todos.** Personagens e monstros, contra habilidades, ataques de monstros, venenos, quedas, armadilhas e baforadas. Para testes contra perda de Sanidade, veja Sanidade.
 
-Ex.: uma Bola de Fogo causa 4d6. Com sucesso, metade. Com 20 natural, nada. Com 1 natural, 8d6.
+Ex.: uma Bola de Fogo causa 4d6. Com sucesso, metade. Com 20 natural, nada. Com 1 natural, 8d6. Uma magia que paralisa por 2 rodadas paralisa por 4 com 1 natural; com 20 natural, aquela magia não paralisa o alvo de novo até o fim da cena.
 
 ### TESTES RESISTIDOS
 
