@@ -1,15 +1,16 @@
 """O mapa do mundo de Aethelgard, para a Área do Mestre.
 
-Junta as folhas de hexágonos de Dyson Logos em três continentes, cada um num
-recorte em tinta como os de regioes.py (cortado na borda dos hexágonos, grade
-cinza), mais uma vista do mundo com os três. Drayone, a região da campanha
-(a folha A de The Autumn Lands), fica marcada de vermelho.
+Junta as folhas de hexágonos de Dyson Logos num mapa só de Aethelgard, com os
+três continentes encostados na mesma grade, e num mapa de cada continente. Tudo
+em tinta como os recortes de regioes.py (cortado na borda dos hexágonos, grade
+cinza, o mar das folhas incluído). Drayone, a região da campanha (a folha A de
+The Autumn Lands), fica marcada de vermelho.
 
     python campanhas/aethelgard/mundo.py
 
 Baixa as folhas que faltarem para campanhas/aethelgard/dyson/ (fora do git) e
 grava campanhas/aethelgard/mundo/*.webp; o area_mestre.py embute as imagens,
-cifradas, na página "O Mundo: o Mapa".
+cifradas, nas páginas "O Mundo: o Mapa" e "Os Continentes".
 
 Como as folhas se encaixam (medido uma vez, guardado aqui):
 - GRADE: lado do hexágono e centro do hexágono (0, 0) de cada folha, em pixels
@@ -38,7 +39,8 @@ R3 = math.sqrt(3)
 TINTA = (20, 18, 16)
 L_TRABALHO = 64          # lado do hexágono enquanto monta (desenha grande e reduz no fim)
 L_FINAL = 34             # lado do hexágono nos mapas dos continentes
-L_MUNDO = 11             # lado do hexágono na vista do mundo
+L_TRABALHO_MUNDO = 48    # lado enquanto monta Aethelgard inteira
+L_MUNDO = 22             # lado do hexágono no mapa de Aethelgard
 
 SITE = 'https://dysonlogos.blog/wp-content/uploads/'
 ARQUIVOS = {
@@ -88,9 +90,14 @@ DRAYONE = ('aldmere', 'aut-a', 'DRAYONE')
 # Hexágono (q, r) do mapa.py dentro da folha A -> hexágono da folha: (q - 1, r - 1)
 DE_MAPA_PARA_FOLHA = (-1, -1)
 
-# Vista do mundo: onde fica o hexágono (0, 0) de cada continente, em hexágonos.
-# Sylmareth (Midsummer) fica ao norte de Aldmere (Autumn) e Ophidra (Serpent) ao sul, com mar entre eles.
-MUNDO = {'sylmareth': (16, -40), 'aldmere': (0, 0), 'ophidra': (2, 41)}
+# Aethelgard inteira: onde cai o hexágono (0, 0) de cada continente na grade de Aldmere.
+# Sylmareth (Midsummer) encosta no norte de Aldmere (Autumn C) como na montagem do Dyson; Ophidra
+# (Serpent) encosta no sul, na posição em que mais terra encontra terra e mar encontra mar na emenda,
+# com a ponta leste (as ilhas do Serpent 1) embaixo do mar de ilhas do Autumn I.
+MUNDO_NOME = 'Aethelgard'
+MUNDO = {'aldmere': (0, 0), 'sylmareth': (16, -32), 'ophidra': (7, 30)}
+# onde vai o nome de cada continente no mapa de Aethelgard: perto das folhas da lista
+ROTULOS = {'aldmere': ['aut-f'], 'sylmareth': ['mid-5', 'mid-1'], 'ophidra': ['ser-3', 'ser-2']}
 
 
 def baixar():
@@ -147,9 +154,17 @@ def preparar(n, L0):
     b, g, r = [im[:, :, k].astype(int) for k in range(3)]
     vermelho = (r - g) > 25
     cinza = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
-    papel = np.percentile(cinza[valido > 0], 75)   # o JPG da folha F tem papel cinza
-    if papel < 250:
-        cinza = np.clip(cinza.astype(float) * 255 / papel, 0, 255).astype(np.uint8)
+    # papel branco: o JPG da folha F tem papel cinza, mais escuro na borda. O fundo de cada ponto é
+    # o bloco mais claro em volta (média de blocos de 16 px, para o ruído do JPG não contar)
+    so_mapa = cinza.astype(np.float32)
+    so_mapa[valido == 0] = np.nan
+    hb, wb = h // 16, w // 16
+    blocos = np.nanmean(so_mapa[:hb * 16, :wb * 16].reshape(hb, 16, wb, 16), axis=(1, 3))
+    blocos = np.nan_to_num(blocos, nan=0).astype(np.float32)
+    blocos = cv2.dilate(blocos, np.ones((7, 7), np.uint8))
+    fundo = cv2.resize(cv2.GaussianBlur(blocos, (0, 0), 2), (w, h), interpolation=cv2.INTER_LINEAR)
+    fundo = np.clip(fundo - 4, 170, 255)        # um pouco abaixo da média, para o papel virar branco
+    cinza = np.clip(cinza.astype(np.float32) * 255 / fundo, 0, 255).astype(np.uint8)
     grade = vermelho | (cinza < 110)
     cinza[vermelho] = 255
     cinza[cinza > 215] = 255        # sobras claras da grade vermelha
@@ -204,8 +219,8 @@ def montar(folhas, L0):
 VIZINHOS = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]  # lado i liga o canto i ao i+1
 
 
-def hexagonos_do_continente(tela, dono, origem, L0, folga=3):
-    """Os hexágonos inteiros com mapa, até `folga` casas de terra, sem buracos."""
+def ler_hexagonos(tela, dono, origem, L0):
+    """Os hexágonos inteiros cobertos pelas folhas, e quais deles têm terra (tinta dentro)."""
     H, W = tela.shape
     tinta = (tela < 140).astype(np.uint8)
     coberto = (dono >= 0).astype(np.uint8)
@@ -221,11 +236,37 @@ def hexagonos_do_continente(tela, dono, origem, L0, folga=3):
             t, mi, _ = recorte_local(tinta, hexagono(cx, cy, L0 * 0.8))
             if t[mi > 0].mean() > 0.02:
                 terra.add((q, r))
-    perto, borda = set(terra), set(terra)
-    for _ in range(folga):
-        borda = {(q + dq, r + dr) for q, r in borda for dq, dr in VIZINHOS} & todos - perto
-        perto |= borda
-    return sem_buracos(perto)
+    return todos, terra
+
+
+def hexagonos_do_recorte(tela, dono, origem, L0):
+    """Todo hexágono coberto entra, mar também; buracos e reentrâncias são preenchidos."""
+    return sem_reentrancias(sem_buracos(fechar(ler_hexagonos(tela, dono, origem, L0)[0], 3)))
+
+
+def fechar(grupo, n):
+    """Fecha as baías estreitas de fora (até 2n hexágonos de largura) com mar: cresce n e encolhe n."""
+    def crescer(g):
+        return g | {(q + dq, r + dr) for q, r in g for dq, dr in VIZINHOS}
+    def encolher(g):
+        return {h for h in g if all((h[0] + dq, h[1] + dr) in g for dq, dr in VIZINHOS)}
+    g = set(grupo)
+    for _ in range(n):
+        g = crescer(g)
+    for _ in range(n):
+        g = encolher(g)
+    return g | set(grupo)
+
+
+def sem_reentrancias(grupo):
+    """Preenche os dentes da borda: hexágono de fora com 4 ou mais vizinhos dentro entra."""
+    grupo = set(grupo)
+    while True:
+        novos = {(q + dq, r + dr) for q, r in grupo for dq, dr in VIZINHOS} - grupo
+        novos = {h for h in novos if sum((h[0] + dq, h[1] + dr) in grupo for dq, dr in VIZINHOS) >= 4}
+        if not novos:
+            return grupo
+        grupo |= novos
 
 
 def sem_buracos(grupo):
@@ -277,36 +318,31 @@ def escrever(d, xy, texto, f, cor, contorno_branco, ancora='mm', espaco=0):
             xi += d.textlength(c, font=f) + espaco
 
 
-def desenhar(arquivo):
-    """Um continente em tinta, cortado nos hexágonos. Devolve a imagem e o necessário para a vista do mundo."""
-    nome, folhas = CONTINENTES[arquivo]
-    L = L_TRABALHO
+def em_tinta(folhas, L, drayone_folha=None):
+    """Monta as folhas e pinta o recorte: tinta, grade cinza, borda, e Drayone em vermelho se estiver ali."""
     tela, dono, origem = montar(folhas, L)
-    grupo = hexagonos_do_continente(tela, dono, origem, L)
+    grupo = hexagonos_do_recorte(tela, dono, origem, L)
     k = L / 40     # espessuras pensadas para lado 40
-
-    # grade cinza por baixo da tinta, só dentro do recorte
     grade = Image.new('L', (tela.shape[1], tela.shape[0]), 255)
     dg = ImageDraw.Draw(grade)
-    for h in grupo:
-        dg.polygon([tuple(p) for p in hexagono(*centro(h, origem, L), L)], outline=190, width=max(1, round(1.3 * k)))
-    base = np.minimum(tela, np.asarray(grade))
     dentro = Image.new('L', grade.size, 0)
     dd = ImageDraw.Draw(dentro)
     for h in grupo:
-        dd.polygon([tuple(p) for p in hexagono(*centro(h, origem, L), L)], fill=255)
+        v = [tuple(p) for p in hexagono(*centro(h, origem, L), L)]
+        dg.polygon(v, outline=190, width=max(1, round(1.3 * k)))
+        dd.polygon(v, fill=255)
+    base = np.minimum(tela, np.asarray(grade))      # grade cinza por baixo da tinta
     base[np.asarray(dentro) == 0] = 255
     im = Image.fromarray(base).convert('RGBA')
-
-    # Drayone em vermelho
+    nomes = list(folhas)
+    de_quem = {}   # hexágono -> folha que o desenhou
+    for h in grupo:
+        x, y = centro(h, origem, L)
+        i = dono[int(y), int(x)]
+        de_quem[h] = nomes[i] if i >= 0 else None
     drayone = set()
-    if DRAYONE[0] == arquivo:
-        idx = list(folhas).index(DRAYONE[1])
-        for h in grupo:
-            x, y = centro(h, origem, L)
-            if dono[int(y), int(x)] == idx:
-                drayone.add(h)
-        drayone = sem_buracos(drayone) & grupo
+    if drayone_folha in folhas:
+        drayone = sem_buracos({h for h, n in de_quem.items() if n == drayone_folha}) & grupo
         camada = Image.new('RGBA', im.size, (0, 0, 0, 0))
         dc = ImageDraw.Draw(camada)
         for h in drayone:
@@ -316,107 +352,84 @@ def desenhar(arquivo):
     if drayone:
         contorno(d, drayone, origem, L, SANGUE, round(5 * k))
     contorno(d, grupo, origem, L, TINTA, round(4 * k))
+    return dict(im=im, d=d, grupo=grupo, origem=origem, drayone=drayone, de_quem=de_quem, k=k, L=L)
 
-    if drayone:  # os lugares de Drayone, como nos mapas das regiões
-        fq, fr = folhas[DRAYONE[1]]
-        f = fonte('lugar', 27 * k)
-        for (q, r), texto in MARCAS.items():
-            x, y = centro((q + DE_MAPA_PARA_FOLHA[0] + fq, r + DE_MAPA_PARA_FOLHA[1] + fr), origem, L)
-            raio = 8 * k
-            d.ellipse([x - raio, y - raio, x + raio, y + raio], fill='white', outline=TINTA, width=round(3 * k))
-            escrever(d, (x, y + 12 * k), texto, f, TINTA, round(6 * k), 'mt')
-        xs = [centro(h, origem, L)[0] for h in drayone]
-        ys = [centro(h, origem, L)[1] for h in drayone]
-        escrever(d, ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2), DRAYONE[2], fonte('regiao', 46 * k),
-                 SANGUE, round(9 * k), espaco=round(7 * k))
 
-    # corta, põe o nome no alto e reduz
-    xs = [p[0] for h in grupo for p in hexagono(*centro(h, origem, L), L)]
-    ys = [p[1] for h in grupo for p in hexagono(*centro(h, origem, L), L)]
+def meio(hexs, r):
+    xs = [centro(h, r['origem'], r['L'])[0] for h in hexs]
+    ys = [centro(h, r['origem'], r['L'])[1] for h in hexs]
+    return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+
+def nome_drayone(r):
+    if r['drayone']:
+        k = r['k']
+        escrever(r['d'], meio(r['drayone'], r), DRAYONE[2], fonte('regiao', 46 * k), SANGUE, round(9 * k),
+                 espaco=round(7 * k))
+
+
+def salvar(r, nome, epiteto, arquivo, L_saida, tamanho=42):
+    """Corta no recorte, põe o nome no alto e reduz para lado L_saida."""
+    k, L, origem = r['k'], r['L'], r['origem']
+    xs = [p[0] for h in r['grupo'] for p in hexagono(*centro(h, origem, L), L)]
+    ys = [p[1] for h in r['grupo'] for p in hexagono(*centro(h, origem, L), L)]
     m = 8 * k
-    titulo = (112 if nome[1] else 70) * k
-    caixa = (int(min(xs) - m), int(min(ys) - m), int(max(xs) + m), int(max(ys) + m))
-    im = im.crop(caixa).convert('RGB')
+    t = tamanho / 42
+    titulo = (112 if epiteto else 70) * k * t
+    im = r['im'].crop((int(min(xs) - m), int(min(ys) - m), int(max(xs) + m), int(max(ys) + m))).convert('RGB')
     final = Image.new('RGB', (im.width, im.height + int(titulo)), 'white')
     final.paste(im, (0, int(titulo)))
     df = ImageDraw.Draw(final)
-    escrever(df, (m, 38 * k), nome[0].upper(), fonte('regiao', 42 * k), TINTA, 0, 'lm', espaco=round(6 * k))
-    if nome[1]:
-        escrever(df, (m + 2 * k, 82 * k), nome[1], fonte('regiao', 28 * k), TINTA, 0, 'lm', espaco=round(2 * k))
-    final = final.resize((round(final.width * L_FINAL / L), round(final.height * L_FINAL / L)), Image.LANCZOS)
+    escrever(df, (m, 38 * k * t), nome.upper(), fonte('regiao', tamanho * k), TINTA, 0, 'lm', espaco=round(6 * k * t))
+    if epiteto:
+        escrever(df, (m + 2 * k, 82 * k * t), epiteto, fonte('regiao', 28 * k * t), TINTA, 0, 'lm',
+                 espaco=round(2 * k * t))
+    final = final.resize((round(final.width * L_saida / L), round(final.height * L_saida / L)), Image.LANCZOS)
     SAIDA.mkdir(exist_ok=True)
     final.save(SAIDA / f'{arquivo}.webp', quality=86, method=6)
-    print(arquivo, final.size, f'{len(grupo)} hexágonos')
-    # para a vista do mundo: o recorte sem nomes, a máscara e onde fica o hexágono (0, 0)
-    sem_nomes = Image.fromarray(base).convert('RGB')
-    return dict(img=sem_nomes, dentro=dentro, origem=origem, grupo=grupo, drayone=drayone, nome=nome)
+    print(arquivo, final.size, f'{len(r["grupo"])} hexágonos')
 
 
-def vista_do_mundo(partes):
-    """Os três continentes juntos, pequenos, com o nome de cada um e Drayone marcada."""
-    e = L_MUNDO / L_TRABALHO
-    pos = {}
-    for arq, p in partes.items():
-        dq, dr = MUNDO[arq]
-        # canto da imagem do continente na grade do mundo
-        x, y = 1.5 * L_MUNDO * dq - p['origem'][0] * e, R3 * L_MUNDO * (dr + dq / 2) - p['origem'][1] * e
-        pos[arq] = (x, y)
-    x0 = min(pos[a][0] for a in partes) - 40
-    y0 = min(pos[a][1] for a in partes) - 120
-    x1 = max(pos[a][0] + partes[a]['img'].width * e for a in partes) + 40
-    y1 = max(pos[a][1] + partes[a]['img'].height * e for a in partes) + 40
-    ES = 3   # desenha no triplo e reduz
-    W, H = int((x1 - x0) * ES), int((y1 - y0) * ES)
-    mundo = Image.new('RGBA', (W, H), 'white')
-    for arq, p in partes.items():
-        tam = (round(p['img'].width * e * ES), round(p['img'].height * e * ES))
-        canto = (round((pos[arq][0] - x0) * ES), round((pos[arq][1] - y0) * ES))
-        mundo.paste(p['img'].resize(tam, Image.LANCZOS), canto, p['dentro'].resize(tam, Image.LANCZOS))
-    d = ImageDraw.Draw(mundo)
-    Lm = L_MUNDO * ES
+def desenhar(arquivo):
+    """Um continente em tinta, cortado nos hexágonos, com os lugares de Drayone se ela estiver nele."""
+    (nome, epiteto), folhas = CONTINENTES[arquivo]
+    r = em_tinta(folhas, L_TRABALHO, DRAYONE[1])
+    if r['drayone']:  # os lugares de Drayone, como nos mapas das regiões
+        k, d = r['k'], r['d']
+        fq, fr = folhas[DRAYONE[1]]
+        f = fonte('lugar', 27 * k)
+        for (q, rr), texto in MARCAS.items():
+            x, y = centro((q + DE_MAPA_PARA_FOLHA[0] + fq, rr + DE_MAPA_PARA_FOLHA[1] + fr), r['origem'], r['L'])
+            raio = 8 * k
+            d.ellipse([x - raio, y - raio, x + raio, y + raio], fill='white', outline=TINTA, width=round(3 * k))
+            escrever(d, (x, y + 12 * k), texto, f, TINTA, round(6 * k), 'mt')
+        nome_drayone(r)
+    salvar(r, nome, epiteto, arquivo, L_FINAL)
 
-    def c(arq, h):
-        dq, dr = MUNDO[arq]
-        q, r = h[0] + dq, h[1] + dr
-        return (1.5 * Lm * q - x0 * ES, R3 * Lm * (r + q / 2) - y0 * ES)
 
-    camada = Image.new('RGBA', mundo.size, (0, 0, 0, 0))
-    dc = ImageDraw.Draw(camada)
-    for arq, p in partes.items():
-        for h in p['drayone']:
-            dc.polygon([tuple(v) for v in hexagono(*c(arq, h), Lm)], fill=SANGUE + (70,))
-    mundo.alpha_composite(camada)
-    d = ImageDraw.Draw(mundo)
-    for arq, p in partes.items():
-        for grupo, cor, larg in ((p['drayone'], SANGUE, 5), (p['grupo'], TINTA, 5)):
-            for h in grupo:
-                v = hexagono(*c(arq, h), Lm)
-                for i, (dq, dr) in enumerate(VIZINHOS):
-                    if (h[0] + dq, h[1] + dr) not in grupo:
-                        d.line([tuple(v[i]), tuple(v[(i + 1) % 6])], fill=cor, width=larg)
-    for arq, p in partes.items():
-        xs = [c(arq, h)[0] for h in p['grupo']]
-        ys = [c(arq, h)[1] for h in p['grupo']]
-        nome, epiteto = p['nome']
-        meio = (min(xs) + max(xs)) / 2
-        escrever(d, (meio, min(ys) - (4.4 if epiteto else 2.2) * Lm), nome.upper(), fonte('regiao', 84),
-                 TINTA, 16, espaco=14)
+def desenhar_mundo():
+    """Aethelgard inteira: os três continentes na mesma grade, um encostado no outro."""
+    folhas = {}
+    for arq, (dq, dr) in MUNDO.items():   # Aldmere primeiro: nas emendas, ganha a folha dele
+        for n, (q, r) in CONTINENTES[arq][1].items():
+            folhas[n] = (q + dq, r + dr)
+    r = em_tinta(folhas, L_TRABALHO_MUNDO, DRAYONE[1])
+    k, d = r['k'], r['d']
+    for arq, perto_de in ROTULOS.items():
+        nome, epiteto = CONTINENTES[arq][0]
+        x, y = meio([h for h, n in r['de_quem'].items() if n in perto_de], r)
+        escrever(d, (x, y), nome.upper(), fonte('regiao', 72 * k), TINTA, round(14 * k), espaco=round(12 * k))
         if epiteto:
-            escrever(d, (meio, min(ys) - 1.9 * Lm), epiteto, fonte('regiao', 54), TINTA, 12, espaco=4)
-        if p['drayone']:
-            xs = [c(arq, h)[0] for h in p['drayone']]
-            ys = [c(arq, h)[1] for h in p['drayone']]
-            escrever(d, ((min(xs) + max(xs)) / 2, max(ys) + 2.2 * Lm), 'DRAYONE', fonte('regiao', 60), SANGUE, 12,
-                     espaco=8)
-    mundo = mundo.convert('RGB').resize((W // ES, H // ES), Image.LANCZOS)
-    mundo.save(SAIDA / 'mundo.webp', quality=88, method=6)
-    print('mundo', mundo.size)
+            escrever(d, (x, y + 62 * k), epiteto, fonte('regiao', 40 * k), TINTA, round(10 * k), espaco=round(4 * k))
+    nome_drayone(r)
+    salvar(r, MUNDO_NOME, None, 'mundo', L_MUNDO, tamanho=60)
 
 
 def main():
     baixar()
-    partes = {arq: desenhar(arq) for arq in CONTINENTES}
-    vista_do_mundo(partes)
+    for arq in CONTINENTES:
+        desenhar(arq)
+    desenhar_mundo()
 
 
 if __name__ == '__main__':
