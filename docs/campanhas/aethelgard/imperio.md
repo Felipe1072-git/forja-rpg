@@ -18,6 +18,18 @@ Um império humano de nove regiões. Drayone, onde a campanha acontece, fica bem
 
 **Como ele chegou lá.** Djavan era cantor de estrada, famoso em todo o Império. A voz pagou a primeira fazenda de café em Java, e o café pagou o resto. Há uns 25 anos, o velho Imperador o ouviu cantar na corte e vendeu a ele o título, vago fazia quarenta anos. Ele pagou em café, e paga até hoje.
 
+## A Corte
+
+**O Imperador Teodric V.** Vinte anos, coroado há três, quando o pai morreu. Gosta de música, de caça e de café; não gosta de papelada. Ouviu o Barão cantar quando era criança e é o único na capital que fala bem dele.
+
+**A Chanceler Ysolde Marrow.** Tia do Imperador. Na capital, todo mundo sabe que quem governa é ela. Fria, conta tudo. É ela quem lê as cartas do Barão e quem responde.
+
+**O Duque Aldren Voss.** Senhor de Lorvane, a região do lago, ao norte de Drayone. Chama o Barão de "o cantor do café" e diz na corte que o Barão não segura a região e que ele seguraria.
+
+**A General Bruna Hask.** Comanda as legiões do Império. Tem fama de soldado honesta.
+
+**O Coletor Anselm Gris.** Cobrador de impostos da Coroa em Java. Conta as sacas de café no porto e escreve à Chanceler toda semana.
+
 ## As Regiões
 
 | Região | Onde | No mapa | Conhecida por |
