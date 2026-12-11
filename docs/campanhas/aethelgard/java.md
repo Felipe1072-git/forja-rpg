@@ -2,6 +2,8 @@
 
 A cidade inicial e a casa do grupo. Vive de exportar café e, cada vez mais, comida para o Império.
 
+![Java vista do alto: cafezais nos morros, a sede do Barão com a torre do relógio, o porto cheio de navios e, ao longe, as fazendas de fora, com fumaça subindo de uma delas](../../assets/images/aethelgard/java.webp){ .fj-arte loading=lazy }
+
 **Quem manda.** O Barão de Java.
 
 **Onde.** No leste de Drayone, perto da costa (veja [Drayone](drayone.md)).
