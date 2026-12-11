@@ -2258,6 +2258,7 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
 .fj-imp-cartao .fj-imp-linha { margin: 0; padding: .45em 0; border-bottom: .3mm solid #000; }
 .fj-imp-cartao .fj-imp-atr { word-spacing: .2em; border-bottom-width: .6mm; }
 .fj-imp-marcar { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 2mm; margin-top: .6em; padding-top: .3em; border-top: .6mm solid #000; }
+.fj-imp-marcar:not(:has(span:nth-child(3))) { grid-template-columns: 1fr 1.6fr; }
 .fj-imp-marcar span { padding-top: 5mm; border-bottom: .2mm solid #000; font-size: .75em; font-variant: small-caps; letter-spacing: .05em; line-height: 1; }
 .fj-imp-cartao .fj-imp-grupo {
   margin: .6em 0 .25em; font-family: "IM Fell English SC", Georgia, serif; font-size: 1.1em; line-height: 1.1;

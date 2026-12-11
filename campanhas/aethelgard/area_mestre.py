@@ -668,7 +668,8 @@ def html_impressao(r, p):
         h += '</p>\n'
     for grupo, texto in f['grupos']:
         h += f'<p class="fj-imp-grupo">{escape(grupo)}</p>\n{markdown.markdown(sem_sugestao(texto))}\n'
-    h += '<div class="fj-imp-marcar"><span>PV</span><span>Mana</span><span>Condições</span></div>\n'
+    marcar = ['PV'] + (['Mana'] if any(c == 'Mana' for c, _, _ in f['numeros']) else []) + ['Condições']
+    h += '<div class="fj-imp-marcar">' + ''.join(f'<span>{m}</span>' for m in marcar) + '</div>\n'
     return h + '</div></div>\n'
 
 
