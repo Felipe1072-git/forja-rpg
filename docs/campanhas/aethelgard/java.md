@@ -1,12 +1,16 @@
 # Java
 
-A cidade inicial e a casa do grupo. Vive de exportar café.
+A cidade inicial e a casa do grupo. Vive de exportar café e, cada vez mais, comida para o Império.
 
 **Quem manda.** O Barão de Java.
 
 **Onde.** No leste de Drayone, perto da costa (veja [Drayone](drayone.md)).
 
 **Tamanho.** Java não é só uma cidade: é um complexo de fazendas de café com uma sede no meio, grande como uma capital. No mapa da região, ocupa uns 3 hexágonos.
+
+**Do café ao pão.** Java começou com o café do Barão, e o café ainda é a maior parte. Mas as fazendas cresceram para outros cultivos e hoje alimentam boa parte do Império.
+
+**As fazendas de fora.** Java continua crescendo, e cada plantação nova pede mais terra. Quanto mais longe da sede, mais difícil cuidar de tudo e manter tudo de pé.
 
 **O problema.** Pessoas desaparecendo. Foi a primeira aventura (veja [Diário](diario.md)).
 

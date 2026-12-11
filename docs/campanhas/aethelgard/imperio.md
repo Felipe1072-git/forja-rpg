@@ -34,7 +34,7 @@ Um império humano de nove regiões. Drayone, onde a campanha acontece, fica bem
 
 | Região | Onde | No mapa | Conhecida por |
 |---|---|---|---|
-| Drayone | o meio | vermelho | O café de Java e a Grande Fenda. |
+| Drayone | o meio | vermelho | O café e o pão de Java, e a Grande Fenda. |
 | As Terras da Coroa | oeste, a planície dos rios | azul | A capital, Valcorte, e a corte do Imperador. |
 | Valdrek | noroeste, as montanhas | cinza | As minas de ferro do Império. |
 | Lorvane | norte, o grande lago | verde-água | O lago e as estradas do norte. |

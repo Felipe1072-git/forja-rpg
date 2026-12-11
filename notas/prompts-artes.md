@@ -672,6 +672,34 @@ The enemies (drow, dark elves): skin rendered in solid black ink, wild white hai
 - Behind them, the drow sorceress Velistra, wounded, retreats toward the glowing crack in the floor, holding a staff topped with a spiked iron ring. Above her, a demon with huge ragged feathered wings swoops down to carry her away.
 ```
 
+## Lugares de Campanha
+
+Paisagens coloridas para a wiki de cada campanha, no estilo das artes de cenário dos livros de D&D 5e (pintura digital, não tinta preto e branco). Proporção **16:9** horizontal no Gemini. Salve como `docs/assets/images/<campanha>/<lugar>.webp` (largura máxima 2000 px, qualidade 80) e ponha logo depois da primeira frase da página do lugar:
+
+```markdown
+![Descrição curta da paisagem](../../assets/images/aethelgard/java.webp){ .fj-arte loading=lazy }
+```
+
+### Aethelgard: Java
+
+```text
+Fantasy landscape illustration in the style of official Dungeons & Dragons 5th edition sourcebook art: richly painted digital painting, detailed, realistic proportions, warm natural light, cinematic wide view. Horizontal 16:9 format. No text, no letters, no logo, no signature, no watermark, no border.
+
+Scene: a wide aerial view of Java, a rich farming city near the eastern coast, on a bright morning.
+
+Foreground and middle: rolling green hills covered in terraced coffee plantations, neat rows of dark-leaved coffee bushes heavy with red berries. Farmhands of many ages and skin tones carry wicker baskets along the rows. Ox carts loaded with burlap sacks roll down a dirt road toward the sea.
+
+Center: the heart of the city, a great manor house as big as a palace, with tiled roofs, a clock tower and wide courtyards full of drying coffee beans spread on the ground. Around it, warehouses, a big distribution hall, small houses, a market and a stone chapel with an old bell tower. To one side, a ruined windmill with a collapsed roof.
+
+Right side: a busy harbor on a calm blue sea, wooden piers, sailing ships of different sizes being loaded with sacks and barrels, gulls in the air.
+
+Left side and far background: the farms keep spreading inland, farther than anyone can watch. Golden wheat fields, orchards, pastures with cattle, scattered farmhouses and windmills, each one smaller and lonelier the farther it is. At the very edge, the newest farms touch dark wild woods and bluish rocky hills. A wooden fence is broken, a field is half harvested and left behind, and a thin column of smoke rises from one distant farmhouse.
+
+Mood: prosperous and alive near the city, quiet and uneasy at the far edge.
+```
+
+Se o Gemini puser a cidade grande demais (muralhas, castelo), peça na mesma conversa: "Same scene, but no city walls and no castle: Java is an open farming town around one huge manor house, surrounded by plantations."
+
 ## Formas do Metamorfo
 
 Artes pequenas e horizontais (3:2), uma por forma, logo abaixo do título de cada forma na página do Metamorfo, com `{ .fj-arte .fj-arte-fim loading=lazy }`. Arquivos em `docs/assets/images/classes/metamorfo-<forma>.webp`. Todas trazem uma algema de ferro quebrada com um pedaço de corrente, que liga as formas ao homem acorrentado da arte da classe. Mande o prompt base uma vez e depois "Same style, same rules. Next:" com a linha da forma.
