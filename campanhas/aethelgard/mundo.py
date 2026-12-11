@@ -78,7 +78,7 @@ TARJA = {
 
 # arquivo: ((nome, epíteto ou None), folhas -> hexágono da folha no continente). A primeira folha ganha nas sobras.
 CONTINENTES = {
-    'aldmere': (('Aldmere', None), {
+    'aldmere': (('Aldmere', 'O Império'), {
         'aut-a': (18, 3), 'aut-b': (36, -6), 'aut-c': (17, -8), 'aut-d': (36, -17), 'aut-e': (-1, 1),
         'aut-f': (0, 12), 'aut-g': (0, 22), 'aut-h': (19, 14), 'aut-i': (37, 4)}),
     'sylmareth': (('Sylmareth', 'As Terras Velhas'), {
@@ -87,6 +87,15 @@ CONTINENTES = {
         'ser-4': (0, 0), 'ser-3': (12, -6), 'ser-2': (24, -12), 'ser-1': (37, -18)}),
 }
 DRAYONE = ('aldmere', 'aut-a', 'DRAYONE')
+# As outras regiões do Império de Aldmere, uma por folha: nome (no meio da terra da folha) e
+# deslocamento em hexágonos a partir dali, para fugir de montanha ou de mar.
+REGIOES = {
+    'aut-f': ('TERRAS DA COROA', (0, -2)), 'aut-e': ('VALDREK', (0, 0)), 'aut-c': ('LORVANE', (0, 0)),
+    'aut-d': ('ILHAS DE SAL', (0, 0)), 'aut-b': ('ILHAS DO MEIO', (0, 0)), 'aut-i': ('COSTA ÂMBAR', (0, 0)),
+    'aut-h': ('MARCA DO SUL', (0, 0)), 'aut-g': ('BRENHOLD', (0, 0)),
+}
+# A capital: folha e hexágono da folha
+CAPITAL = ('aut-f', (7, 9), 'Valcorte')
 # Hexágono (q, r) do mapa.py dentro da folha A -> hexágono da folha: (q - 1, r - 1)
 DE_MAPA_PARA_FOLHA = (-1, -1)
 
@@ -404,7 +413,28 @@ def desenhar(arquivo):
             d.ellipse([x - raio, y - raio, x + raio, y + raio], fill='white', outline=TINTA, width=round(3 * k))
             escrever(d, (x, y + 12 * k), texto, f, TINTA, round(6 * k), 'mt')
         nome_drayone(r)
+        nomes_regioes(r, folhas)
     salvar(r, nome, epiteto, arquivo, L_FINAL)
+
+
+def nomes_regioes(r, folhas):
+    """Os nomes das outras regiões do Império, em tinta, e a capital com um ponto."""
+    k, d = r['k'], r['d']
+    for folha, (texto, (dq, dr)) in REGIOES.items():
+        if folha not in folhas:
+            continue
+        hs = [h for h, n in r['de_quem'].items() if n == folha]
+        x, y = meio(hs, r)
+        x += dq * 1.5 * r['L']
+        y += (dr + dq / 2) * R3 * r['L']
+        escrever(d, (x, y), texto, fonte('regiao', 34 * k), TINTA, round(8 * k), espaco=round(5 * k))
+    folha, (q, rr), texto = CAPITAL
+    if folha in folhas:
+        fq, fr = folhas[folha]
+        x, y = centro((q + fq, rr + fr), r['origem'], r['L'])
+        raio = 10 * k
+        d.ellipse([x - raio, y - raio, x + raio, y + raio], fill=TINTA, outline='white', width=round(3 * k))
+        escrever(d, (x, y + 14 * k), texto, fonte('lugar', 30 * k), TINTA, round(6 * k), 'mt')
 
 
 def desenhar_mundo():

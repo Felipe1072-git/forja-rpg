@@ -1,22 +1,18 @@
-/* Área do Mestre: pede a senha e decifra assets/data/mestre/<parte>.json no navegador.
-   O arquivo é gerado por campanhas/aethelgard/area_mestre.py (AES-GCM, chave PBKDF2).
-   A senha certa fica guardada neste navegador até o Mestre tocar em "Trancar". */
+/* Área do Mestre: lê assets/data/mestre/<parte>.json (base64) e monta a página no navegador.
+   O arquivo é gerado por campanhas/aethelgard/area_mestre.py. Sem senha desde 11/12/2026. */
 (function () {
   const PASTA = new URL('../data/mestre/', document.currentScript.src).href;
-  const CHAVE = 'fj-area-mestre';
+  // a senha antiga, guardada nos navegadores de antes, não serve mais
+  try { localStorage.removeItem('fj-area-mestre'); } catch (e) { /* nada */ }
 
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const normalizar = s => s.replace(/\s+/g, '').toLowerCase();
 
+  // "senha" ficou nas assinaturas, sem uso, para não mexer em quem chama
   async function decifrarBytes(senha, arquivo) {
     const resp = await fetch(PASTA + arquivo + '.json', { cache: 'no-cache' });
     if (!resp.ok) throw new Error('sem-arquivo');
     const p = await resp.json();
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalizar(senha)), 'PBKDF2', false, ['deriveKey']);
-    const chave = await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', hash: 'SHA-256', salt: b64(p.sal), iterations: p.iter },
-      base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, chave, b64(p.dados));
+    return b64(p.dados).buffer;
   }
 
   async function decifrar(senha, parte) {
@@ -791,37 +787,11 @@
     if (!raiz) return;
     const parte = raiz.dataset.parte || 'index';
 
-    function mostrarForm(msg) {
-      raiz.innerHTML = `
-        <form class="fj-senha" autocomplete="off">
-          <label for="fj-senha-campo">Senha do Mestre</label>
-          <div class="fj-senha-linha">
-            <input id="fj-senha-campo" type="password" autocomplete="current-password" required>
-            <button type="submit" class="md-button">Entrar</button>
-          </div>
-          <p class="fj-senha-msg" role="status">${msg || ''}</p>
-        </form>`;
-      const form = raiz.querySelector('form');
-      const campo = form.querySelector('input');
-      const aviso = form.querySelector('.fj-senha-msg');
-      form.addEventListener('submit', async e => {
-        e.preventDefault();
-        aviso.textContent = 'Abrindo…';
-        await abrir(campo.value, true, aviso);
-      });
-    }
-
-    let senhaAberta = null;
-
-    async function abrir(senha, guardar, aviso) {
+    async function abrir() {
       try {
-        const html = await decifrar(senha, parte);
-        if (guardar) try { localStorage.setItem(CHAVE, senha); } catch (e) { /* navegador sem armazenamento */ }
-        senhaAberta = senha;
-        mostrarConteudo(html);
+        mostrarConteudo(await decifrar(null, parte));
       } catch (e) {
-        if (!aviso) return mostrarForm('');
-        aviso.textContent = e.message === 'sem-arquivo' ? 'Não achei o conteúdo da área.' : 'Senha errada.';
+        raiz.innerHTML = '<p>Não achei o conteúdo da área.</p>';
       }
     }
 
@@ -829,8 +799,7 @@
       const pdf = raiz.dataset.pdf;
       raiz.innerHTML = (pdf ? `<p class="fj-baixar-linha"><button type="button" class="md-button fj-baixar">Baixar PDF para imprimir</button>
           <span class="fj-baixar-msg" role="status"></span></p>` : '') +
-        `<div class="fj-area-conteudo">${html}</div>
-        <p><button type="button" class="md-button fj-trancar">Trancar</button></p>`;
+        `<div class="fj-area-conteudo">${html}</div>`;
       raiz.querySelectorAll('.fj-teia').forEach(desenharTeia);
       raiz.querySelectorAll('.fj-relogio').forEach(c => desenharRelogio(c, raiz.querySelector('.fj-area-conteudo')));
       if (pdf) {
@@ -839,7 +808,7 @@
         botao.addEventListener('click', async () => {
           msg.textContent = 'Preparando…';
           try {
-            const bytes = await decifrarBytes(senhaAberta, pdf);
+            const bytes = await decifrarBytes(null, pdf);
             const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
             const a = document.createElement('a');
             a.href = url;
@@ -880,20 +849,11 @@
       montarIndice(raiz.querySelector('.fj-area-conteudo'));
       limparNavegacaoNpcs();
       if (parte === 'personagens') montarIndiceNpcs(raiz.querySelector('.fj-area-conteudo'));
-      if (parte.startsWith('quem-')) montarNavegacaoNpc(raiz.querySelector('.fj-area-conteudo'), senhaAberta, parte.slice(5));
-      raiz.querySelector('.fj-trancar').addEventListener('click', () => {
-        limparNavegacaoNpcs();
-        try { localStorage.removeItem(CHAVE); } catch (e) { /* nada */ }
-        const lateral = document.querySelector('.md-sidebar--secondary .md-nav--secondary');
-        if (lateral) lateral.innerHTML = '';
-        mostrarForm('Trancada.');
-      });
+      if (parte.startsWith('quem-')) montarNavegacaoNpc(raiz.querySelector('.fj-area-conteudo'), null, parte.slice(5));
     }
 
-    let guardada = null;
-    try { guardada = localStorage.getItem(CHAVE); } catch (e) { /* nada */ }
-    if (guardada) { raiz.innerHTML = '<p>Abrindo…</p>'; abrir(guardada, false, null); }
-    else mostrarForm('');
+    raiz.innerHTML = '<p>Abrindo…</p>';
+    abrir();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

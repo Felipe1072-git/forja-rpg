@@ -1,0 +1,50 @@
+{
+  "versao": 2,
+  "nome": "Djavan, o Barão de Java",
+  "nivel": 8,
+  "classe": "Bardo",
+  "anc": "Humano",
+  "mistura": [],
+  "antecedente": "Mercador",
+  "bem": 1,
+  "ordem": 0,
+  "titulo": "Menestrel da Corte",
+  "divindade": "nenhuma",
+  "atr": [8, 10, 11, 13, 12, 16],
+  "principal": "Carisma",
+  "pv": [2, 6, 2, 4, 2, 2, 2, 3],
+  "habilidades": [
+    { "i": 12, "col": 0 },
+    { "i": 4, "col": 0 },
+    { "i": 0, "col": 0 },
+    { "i": 11, "col": 0 },
+    { "i": 3, "col": 0 },
+    { "i": 7, "col": 0 },
+    { "i": 9, "col": 0 },
+    { "i": 17, "col": 0 }
+  ],
+  "melhorias": [
+    { "i": 12, "k": 0 },
+    { "i": 11, "k": 2 },
+    { "i": 4, "k": 2 },
+    { "i": 12, "k": 2 }
+  ],
+  "outros": [
+    { "tipo": "atributos", "a1": 5, "a2": 5 },
+    { "tipo": "treino", "texto": "idioma: Élfico (para falar com Ilvaren)" }
+  ],
+  "elemento": null,
+  "despertar": [null, null, null, null],
+  "tipoMorto": null,
+  "equipModo": "pacote",
+  "arma": "Florete",
+  "armadura": "Couro batido",
+  "equipamento": null,
+  "equipExtra": "Bengala com o florete escondido dentro\nCasaco de veludo sobre o couro batido\nRelógio de bolso\nÓculos de lentes (na testa)\nSaquinho de grãos de café\nAlaúde velho, dos tempos de estrada\nSelo do Baronato de Java",
+  "compras": [],
+  "ouroInicial": null,
+  "compraLivre": false,
+  "ouro": 0,
+  "extras": null,
+  "extrasChave": ""
+}

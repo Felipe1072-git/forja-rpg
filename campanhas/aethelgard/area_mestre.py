@@ -1,4 +1,4 @@
-"""Área do Mestre do site: cifra o mundo de Aethelgard com uma senha.
+"""Área do Mestre do site: o mundo de Aethelgard em páginas, sem senha.
 
 O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
 `*-mestre.md`). O script divide o arquivo em páginas:
@@ -16,26 +16,22 @@ O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
   para baixar, quando houver. Os nomes dos jogadores
   (`fichas/personalizadas/jogadores.json`) viram os nomes dos personagens.
 
-Cada parte vira HTML, as imagens são embutidas, e tudo é cifrado com AES-GCM
-numa chave tirada da senha (PBKDF2). O site só recebe os arquivos cifrados,
-em `docs/assets/data/mestre/<parte>.json`, e páginas quase vazias em
-`docs/area-mestre/`, que pedem a senha e decifram no navegador
-(`docs/assets/js/area-mestre.js`). A senha certa fica guardada no navegador e
-abre todas as páginas.
+Cada parte vira HTML, com as imagens embutidas, e vai para
+`docs/assets/data/mestre/<parte>.json` (em base64, sem cifra: a área não tem
+mais senha, decisão do autor em 11/12/2026). As páginas em `docs/area-mestre/`
+são quase vazias; o navegador lê o JSON e monta o conteúdo
+(`docs/assets/js/area-mestre.js`).
 
 Rode de novo sempre que mudar o mundo ou o mapa. Lugar novo pede também uma
-linha no `nav` do `mkdocs.yml`; o script avisa. A senha não fica guardada em
-lugar nenhum. Maiúsculas e espaços não contam: "Porta Velha 7" e
-"portavelha7" são a mesma senha.
+linha no `nav` do `mkdocs.yml`; o script avisa.
 
 Uso:
-    python campanhas/aethelgard/area_mestre.py SENHA
+    python campanhas/aethelgard/area_mestre.py
 """
 import base64
 from html import escape
 import io
 import json
-import os
 import posixpath
 import re
 import sys
@@ -44,9 +40,6 @@ from pathlib import Path
 
 import markdown
 from PIL import Image
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
@@ -55,12 +48,12 @@ RESUMOS = AQUI / 'personagens-mestre.md'   # resumo e retrato de cada personagem
 PAGINAS = RAIZ / 'docs' / 'area-mestre'
 DADOS = RAIZ / 'docs' / 'assets' / 'data' / 'mestre'
 MKDOCS = RAIZ / 'mkdocs.yml'
-ITERACOES = 250_000
 
 # Seções sem número que ganham página própria, e o que entra no começo delas.
 EXTRAS = {
     'A Teia Desenhada': [],
     'O Relógio do Fim': [],
+    'O Império de Aldmere': ['O mapa com as regiões fica em Os Continentes.', ''],
     'Como a Região Funciona': [],
     'A Treva: o Mapa': ['Toque no mapa para ampliar.', '',
                         '![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, '
@@ -97,7 +90,7 @@ INICIO_RELOGIO = {'mes': 10, 'ano': 248}
 CAMPANHAS = AQUI.parent
 JOGADORES = RAIZ / 'fichas' / 'personalizadas' / 'jogadores.json'
 # Material de mesa: (grupo, título da página, nota em campanhas/, PDF em campanhas/ ou None).
-# A página ganha o slug do título; o PDF vai cifrado junto, para baixar.
+# A página ganha o slug do título; o PDF vai junto, para baixar.
 MATERIAL = [
     ('Campanha', 'Notas da Campanha', 'aethelgard-mestre.md', None),
     ('Campanha', 'Sessão 1: O Sino da Capela', 'o-sino-da-capela-mestre.md', 'o-sino-da-capela-v4-mestre.pdf'),
@@ -112,10 +105,6 @@ MATERIAL = [
     ('Cidadela Escarlate', 'A Cidadela Escarlate', 'cidadela-escarlate-mestre.md', None),
     ('Cidadela Escarlate', 'Miniaturas da Cidadela', 'cidadela-escarlate-miniaturas-mestre.md', None),
 ]
-
-
-def normalizar(senha):
-    return re.sub(r'\s+', '', senha).lower()
 
 
 def slug(texto):
@@ -588,30 +577,15 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
     return partes
 
 
-def chave(senha, sal, iteracoes=ITERACOES):
-    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=sal, iterations=iteracoes)
-    return kdf.derive(normalizar(senha).encode('utf-8'))
-
-
-def cifrar(dados, senha):
-    sal, iv = os.urandom(16), os.urandom(12)
-    b64 = lambda b: base64.b64encode(b).decode('ascii')
-    return {'v': 1, 'iter': ITERACOES, 'sal': b64(sal), 'iv': b64(iv),
-            'dados': b64(AESGCM(chave(senha, sal)).encrypt(iv, dados, None))}
-
-
-def gravar_cifrado(destino, dados, senha):
-    """Cifra e grava, mas só se o conteúdo mudou: assim o git não guarda cópias iguais."""
+def gravar(destino, dados):
+    """Grava em base64, mas só se o conteúdo mudou: assim o git não guarda cópias iguais."""
     if destino.exists():
         try:
-            p = json.loads(destino.read_text(encoding='utf-8'))
-            b = base64.b64decode
-            velho = AESGCM(chave(senha, b(p['sal']), p['iter'])).decrypt(b(p['iv']), b(p['dados']), None)
-            if velho == dados:
+            if base64.b64decode(json.loads(destino.read_text(encoding='utf-8'))['dados']) == dados:
                 return False
         except Exception:
             pass
-    destino.write_text(json.dumps(cifrar(dados, senha)), encoding='utf-8')
+    destino.write_text(json.dumps({'v': 0, 'dados': base64.b64encode(dados).decode('ascii')}), encoding='utf-8')
     return True
 
 
@@ -625,9 +599,6 @@ def pagina(parte, titulo, pdf=None):
 
 
 def main():
-    senha = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('FORJA_SENHA_MESTRE')
-    if not senha:
-        sys.exit('Passe a senha: python campanhas/aethelgard/area_mestre.py SENHA')
     partes = montar()
     pessoas, fios = ler_personagens()
     por_nome = {p['nome']: p for p in pessoas}
@@ -657,12 +628,12 @@ def main():
     for p in partes + npcs:
         parte = p['parte']
         html = embutir_imagens(p['html'], p['base']) if p.get('base') else p['html']
-        mudadas += gravar_cifrado(DADOS / f'{parte}.json', html.encode('utf-8'), senha)
+        mudadas += gravar(DADOS / f'{parte}.json', html.encode('utf-8'))
         feitas.add(parte)
         pdf = None
         if p.get('pdf'):
             pdf = f'{parte}.pdf'
-            mudadas += gravar_cifrado(DADOS / f'{pdf}.json', p['pdf'].read_bytes(), senha)
+            mudadas += gravar(DADOS / f'{pdf}.json', p['pdf'].read_bytes())
             feitas.add(pdf)
         destino = PAGINAS / f'{p["pagina"]}.md'
         destino.write_text(pagina(parte, p['titulo'], pdf), encoding='utf-8')
@@ -675,7 +646,7 @@ def main():
         if velho.stem not in feitas:
             velho.unlink()
     total = sum(f.stat().st_size for f in DADOS.glob('*.json')) // 1024
-    print(f'{len(partes)} páginas, {len(npcs) - 1} personagens, {total} KB cifrados, {mudadas} arquivos mudaram')
+    print(f'{len(partes)} páginas, {len(npcs) - 1} personagens, {total} KB, {mudadas} arquivos mudaram')
     nav = MKDOCS.read_text(encoding='utf-8')
     faltam = [f'    - "{p["titulo"]}": area-mestre/{p["pagina"]}.md' for p in partes + npcs[-1:]
               if p['parte'] != 'index' and f'area-mestre/{p["pagina"]}.md' not in nav]
