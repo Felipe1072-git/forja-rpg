@@ -850,10 +850,46 @@
       limparNavegacaoNpcs();
       if (parte === 'personagens') montarIndiceNpcs(raiz.querySelector('.fj-area-conteudo'));
       if (parte.startsWith('quem-')) montarNavegacaoNpc(raiz.querySelector('.fj-area-conteudo'), null, parte.slice(5));
+      montarImpressaoNpc(raiz.querySelector('.fj-area-conteudo'));
     }
 
     raiz.innerHTML = '<p>Abrindo…</p>';
     abrir();
+  }
+
+  /* Ficha de papel do personagem importante: area_mestre.py deixa o cartão (meia folha A4) escondido na página.
+     O botão copia o cartão para fora do site (body > .fj-impressao-solta), põe o retrato da página,
+     diminui a letra até tudo caber no cartão e imprime só ele (CSS em forja.css). */
+  function montarImpressaoNpc(conteudo) {
+    const botao = conteudo && conteudo.querySelector('.fj-npc-imprimir');
+    const molde = conteudo && conteudo.querySelector('.fj-npc-impressao');
+    if (!botao || !molde) return;
+    botao.addEventListener('click', () => {
+      document.querySelectorAll('body > .fj-impressao-solta').forEach((e) => e.remove());
+      const folha = document.createElement('div');
+      folha.className = 'fj-impressao-solta';
+      folha.innerHTML = molde.innerHTML;
+      const foto = conteudo.querySelector('img.fj-npc-retrato');
+      const alvo = folha.querySelector('img.fj-imp-retrato');
+      if (alvo && foto) alvo.src = foto.src;
+      else if (alvo) alvo.remove();
+      document.body.appendChild(folha);
+      const cartao = folha.querySelector('.fj-imp-cartao');
+      let corpo = 11.5;   // pontos; desce até caber, sem ficar ilegível
+      cartao.style.fontSize = corpo + 'pt';
+      while (cartao.scrollHeight > cartao.clientHeight + 1 && corpo > 6) {
+        corpo -= 0.25;
+        cartao.style.fontSize = corpo + 'pt';
+      }
+      document.body.classList.add('fj-imprime-npc');
+      const limpar = () => {
+        document.body.classList.remove('fj-imprime-npc');
+        folha.remove();
+        window.removeEventListener('afterprint', limpar);
+      };
+      window.addEventListener('afterprint', limpar);
+      window.print();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

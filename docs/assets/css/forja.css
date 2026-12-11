@@ -2194,7 +2194,7 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
 [data-md-color-scheme="slate"] .md-typeset .fj-npc-quadro,
 [data-md-color-scheme="slate"] .md-typeset .fj-npc-ficha { --fj-ficha-cor: #e0533f; }
 .md-typeset .fj-npc-quadro {
-  float: right; width: 42%; max-width: 300px; margin: .2em 0 1.2em 1.4em; font-size: .78rem; line-height: 1.4;
+  float: right; width: 44%; max-width: 330px; margin: .2em 0 1.2em 1.4em; font-size: .78rem; line-height: 1.4;
   border: 1.5px solid var(--fj-linha); border-top: 5px solid var(--fj-teia-cor, var(--fj-linha)); background: var(--fj-zebra);
 }
 .md-typeset .fj-area-conteudo .fj-npc-quadro img.fj-npc-retrato {
@@ -2206,8 +2206,8 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
   margin: .5em 0 0; padding: .2em .6em; text-align: center; font-weight: 700; font-variant: small-caps; letter-spacing: .05em;
   background: var(--fj-cabecalho-tabela); color: var(--fj-texto-cabecalho);
 }
-.md-typeset .fj-npc-quadro dl { display: grid; grid-template-columns: minmax(5.5em, 38%) 1fr; gap: .3em .7em; margin: 0; padding: .45em .7em .6em; }
-.md-typeset .fj-npc-quadro dt { margin: 0; font-weight: 700; }
+.md-typeset .fj-npc-quadro dl { display: grid; grid-template-columns: minmax(min-content, 38%) 1fr; gap: .3em .7em; margin: 0; padding: .45em .7em .6em; }
+.md-typeset .fj-npc-quadro dt { margin: 0; font-weight: 700; overflow-wrap: normal; word-break: normal; hyphens: none; }
 .md-typeset .fj-npc-quadro dd { margin: 0; }
 @media (max-width: 600px) {
   .md-typeset .fj-npc-quadro { float: none; width: auto; max-width: 340px; margin: 0 auto 1.4em; font-size: .8rem; }
@@ -2237,4 +2237,36 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
 @media (max-width: 600px) {
   .md-typeset .fj-npc-ficha { padding: .8em .8em .9em; }
   .md-typeset .fj-npc-ficha-atr { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Ficha de papel do personagem importante (botão Imprimir ficha, area-mestre.js): meia folha A4 (A5) para recortar.
+   Na tela, o cartão fica fora da vista (só para medir); na impressão, só ele aparece. */
+.fj-impressao-solta { position: fixed; left: -10000px; top: 0; }
+.fj-imp-cartao {
+  box-sizing: border-box; width: 148mm; height: 210mm; padding: 7mm; overflow: hidden;
+  border: .3mm dashed #000; background: #fff; color: #000;
+  font-family: "EB Garamond", Georgia, serif; font-size: 9pt; line-height: 1.22;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.fj-imp-cartao p { margin: 0 0 .5em; }
+.fj-imp-cartao a { color: inherit; text-decoration: none; }
+.fj-imp-cartao strong { font-variant: small-caps; letter-spacing: .02em; }
+.fj-imp-topo { display: flex; gap: 3mm; align-items: flex-start; padding-bottom: 1.6mm; border-bottom: .6mm solid #000; }
+.fj-imp-retrato { flex: none; width: 24mm; height: 24mm; object-fit: cover; object-position: 50% 15%; border: .3mm solid #000; }
+.fj-imp-cartao .fj-imp-nome { margin: 0; font-family: "IM Fell English SC", Georgia, serif; font-size: 2em; line-height: 1; }
+.fj-imp-cartao .fj-imp-tipo { margin: .25em 0 0; font-style: italic; }
+.fj-imp-cartao .fj-imp-linha { margin: 0; padding: .45em 0; border-bottom: .3mm solid #000; }
+.fj-imp-cartao .fj-imp-atr { word-spacing: .2em; border-bottom-width: .6mm; }
+.fj-imp-marcar { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 2mm; margin-top: .6em; padding-top: .3em; border-top: .6mm solid #000; }
+.fj-imp-marcar span { padding-top: 5mm; border-bottom: .2mm solid #000; font-size: .75em; font-variant: small-caps; letter-spacing: .05em; line-height: 1; }
+.fj-imp-cartao .fj-imp-grupo {
+  margin: .6em 0 .25em; font-family: "IM Fell English SC", Georgia, serif; font-size: 1.1em; line-height: 1.1;
+}
+.fj-imp-cartao .fj-imp-grupo + p, .fj-imp-cartao p { margin: 0 0 .3em; }
+@page npc { size: A4 portrait; margin: 12mm; }
+@media print {
+  html:has(body.fj-imprime-npc), body.fj-imprime-npc { background: #fff !important; }
+  body.fj-imprime-npc > :not(.fj-impressao-solta) { display: none !important; }
+  body.fj-imprime-npc > .fj-impressao-solta { position: static; page: npc; }
+  .fj-imp-cartao { break-inside: avoid; }
 }

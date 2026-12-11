@@ -547,12 +547,7 @@ def ler_resumos():
         arquivo = next(iter(sorted((AQUI / 'retratos').glob(ret.group(1) + '.*'))), None) if ret else None
         if ret and not arquivo:
             print(f'Personagens: não achei o retrato "{ret.group(1)}" de {nome}')
-        ficha = re.search(r'^ficha:\s*(\S+)', corpo, re.M)
-        json_ficha = AQUI / 'fichas' / f'{ficha.group(1)}.forja.json' if ficha else None
-        if json_ficha and not json_ficha.exists():
-            print(f'Personagens: não achei a ficha "{json_ficha.name}" de {nome}')
-            json_ficha = None
-        corpo = re.sub(r'^(retrato|nome|ficha):.*$\n?', '', corpo, flags=re.M)
+        corpo = re.sub(r'^(retrato|nome):.*$\n?', '', corpo, flags=re.M)
         # o resumo vai até o primeiro ####; depois vêm o Quadro, a Ficha e as seções da página
         blocos = re.split(r'^#### (.+)\n', corpo, flags=re.M)
         secoes, quadro, cartao = [], None, None
@@ -566,8 +561,7 @@ def ler_resumos():
                 secoes.append((titulo, texto.strip()))
         resumos[nome] = {'retrato': arquivo.name if arquivo else None,
                          'nome': proprio.group(1) if proprio else None,
-                         'texto': blocos[0].strip(), 'quadro': quadro, 'ficha': cartao, 'secoes': secoes,
-                         'json': json_ficha}
+                         'texto': blocos[0].strip(), 'quadro': quadro, 'ficha': cartao, 'secoes': secoes}
     return resumos
 
 
@@ -648,12 +642,34 @@ def html_ficha(r, p):
         h += '</div>\n'
     for grupo, texto in f['grupos']:
         h += f'<p class="fj-npc-ficha-grupo">{escape(grupo)}</p>\n{markdown.markdown(texto)}\n'
-    if r.get('json'):
-        dados = base64.b64encode(r['json'].read_bytes()).decode('ascii')
-        h += (f'<p class="fj-npc-ficha-baixar"><a class="md-button" download="{r["json"].name}" '
-              f'href="data:application/json;base64,{dados}">Baixar a ficha completa</a> '
-              'Depois, abra o <a href="../../../gerador/">Gerador</a>, aba Montar, e use Carregar ficha (JSON).</p>\n')
-    return h + '</div>\n'
+    h += ('<p class="fj-npc-ficha-baixar"><button type="button" class="md-button fj-npc-imprimir">Imprimir ficha</button> '
+          'Sai em meia folha A4 (14,8 × 21 cm), para recortar e guardar atrás do escudo.</p>\n')
+    return h + '</div>\n' + html_impressao(r, p)
+
+
+def html_impressao(r, p):
+    """A ficha de papel, como um bloco de estatísticas do Shadowdark: os números numa linha, os
+    modificadores na outra, as habilidades uma por parágrafo, sem as sugestões, em meia folha A4 escondida
+    na página. O botão Imprimir ficha (area-mestre.js) copia o cartão, põe o retrato e ajusta a letra."""
+    f = r['ficha']
+    sem_sugestao = lambda md: re.sub(r'\s*\*\([Ss]ugestão\.?\)\*', '', md)
+    h = '<div class="fj-npc-impressao" hidden><div class="fj-imp-cartao">\n<div class="fj-imp-topo">'
+    if r.get('retrato'):
+        h += '<img class="fj-imp-retrato fj-sem-ampliar" alt="">'
+    h += f'<div><p class="fj-imp-nome">{escape(p["exibir"])}</p>'
+    if f['tipo']:
+        h += f'<p class="fj-imp-tipo">{escape(f["tipo"])}</p>'
+    h += '</div></div>\n<p class="fj-imp-linha">'
+    h += ', '.join(f'<b>{escape(c)}</b> {escape(v)}' + (f' ({escape(n)})' if n else '') for c, v, n in f['numeros'])
+    h += '</p>\n'
+    if f['atributos'] and len(f['atributos']) == 6:
+        h += '<p class="fj-imp-linha fj-imp-atr">' + ' '.join(
+            f'<b>{n}</b> {modificador(v)}' for n, v in zip(('For', 'Des', 'Con', 'Int', 'Sab', 'Car'), f['atributos']))
+        h += '</p>\n'
+    for grupo, texto in f['grupos']:
+        h += f'<p class="fj-imp-grupo">{escape(grupo)}</p>\n{markdown.markdown(sem_sugestao(texto))}\n'
+    h += '<div class="fj-imp-marcar"><span>PV</span><span>Mana</span><span>Condições</span></div>\n'
+    return h + '</div></div>\n'
 
 
 def relativo(de, para):
