@@ -10,7 +10,7 @@
   "ordem": 0,
   "titulo": "Menestrel da Corte",
   "divindade": "nenhuma",
-  "atr": [8, 10, 11, 18, 12, 18],
+  "atr": [8, 16, 11, 18, 12, 18],
   "principal": "Carisma",
   "pv": [2, 6, 2, 4, 2, 2, 2, 3],
   "habilidades": [
