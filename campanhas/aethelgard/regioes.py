@@ -134,7 +134,7 @@ def _sobra(a, b):
 
 
 def lugar_do_nome(d, texto, fonte, x, y, raio, tinta, ocupado, dentro, contorno=0, longe=1, limite=None,
-                  com_custo=False):
+                  com_custo=False, custo_passo=0.6):
     """O nome de um ponto no lado em que cobre menos desenho, sem bater em outro nome ou ponto nem sair do
     recorte. tinta e dentro: arrays numpy (1 = desenho; 1 = dentro do recorte). Com longe > 1, tenta também
     mais afastado do ponto (cada passo custa um pouco). limite: caixa da imagem final; o nome nunca passa dela
@@ -155,7 +155,7 @@ def lugar_do_nome(d, texto, fonte, x, y, raio, tinta, ocupado, dentro, contorno=
                 if dx:
                     xy = (xy[0] + dx, xy[1])
                     b = (b[0] + dx, b[1], b[2] + dx, b[3])
-            custo = (preferencia + 0.6 * passo + 3 * _fracao(tinta, b) + 200 * sum(_sobra(b, o) for o in ocupado)
+            custo = (preferencia + custo_passo * passo + 5 * _fracao(tinta, b) + 200 * sum(_sobra(b, o) for o in ocupado)
                      + 20 * (1 - _fracao(dentro, b)))
             if limite and (b[0] < limite[0] or b[1] < limite[1] or b[2] > limite[2] or b[3] > limite[3]):
                 custo += 1000
@@ -165,6 +165,25 @@ def lugar_do_nome(d, texto, fonte, x, y, raio, tinta, ocupado, dentro, contorno=
         ocupado.append(melhor[3])
         return melhor[1:]
     return melhor[1:] + (melhor[0],)
+
+
+def lugar_do_ponto(h, raio, tinta, ocupado, dentro):
+    """Onde pôr o marcador de um lugar: na borda do hexágono, nunca no meio, onde fica a arte do lugar (castelo,
+    muralha, torre). Vai para o lado com menos desenho, dentro do recorte e sem bater em outro marcador ou seta.
+    Devolve (x, y)."""
+    cx, cy = ponto(h)
+    meio = math.dist((cx, cy), borda(h)[0]) * math.sqrt(3) / 2  # do centro até o meio de um lado
+    melhor = None
+    for dist in (.9, 1.05):
+        for i in range(12):
+            a = math.pi * i / 6 + math.pi / 12
+            x, y = cx + math.cos(a) * meio * dist, cy + math.sin(a) * meio * dist
+            b = (x - raio * 1.4, y - raio * 1.4, x + raio * 1.4, y + raio * 1.4)
+            custo = (4 * _fracao(tinta, b) + .3 * (dist > 1) + 50 * sum(_sobra(b, o) for o in ocupado)
+                     + 50 * (1 - _fracao(dentro, b)))
+            if melhor is None or custo < melhor[0]:
+                melhor = (custo, x, y)
+    return melhor[1:]
 
 
 def seta(d, mascara, lugar, alvo, nome, fonte, k, caixa):
@@ -220,8 +239,11 @@ def gerar(arquivo, lugar, regiao, base, jogadores=False):
                       for h, nome in REFERENCIAS.items() if h not in recorte_hex]
     vizinhos = [h for h in MARCAS if h in recorte_hex and h != lugar
                 and (not jogadores or MARCAS[h] in CONHECIDOS)]
+    arte = (np.asarray(im.convert('L')) < 140).astype(np.float32)  # o desenho do mapa, antes dos marcadores
+    recorte = (np.asarray(mascara) > 0).astype(np.uint8)
+    pontos = {}
     for h in vizinhos:  # os vizinhos, em tinta
-        x, y = ponto(h)
+        x, y = pontos[h] = lugar_do_ponto(h, 13 * k, arte, OCUPADO, recorte)
         r = 13 * k
         d.ellipse([x - r, y - r, x + r, y + r], fill='white', outline=TINTA, width=round(6 * k))
         OCUPADO.append((x - r, y - r, x + r, y + r))
@@ -232,6 +254,7 @@ def gerar(arquivo, lugar, regiao, base, jogadores=False):
         x = sum(ponto(h)[0] for h in regiao) / len(regiao)
         y = sum(ponto(h)[1] for h in regiao) / len(regiao)
     else:
+        x, y = lugar_do_ponto(lugar, r1, arte, OCUPADO, recorte)
         d.ellipse([x - r1, y - r1, x + r1, y + r1], fill=SANGUE, outline='white', width=round(7 * k))
         d.ellipse([x - r2, y - r2, x + r2, y + r2], fill='white')
         OCUPADO.append((x - r1, y - r1, x + r1, y + r1))
@@ -254,19 +277,20 @@ def gerar(arquivo, lugar, regiao, base, jogadores=False):
         else:
             ancora, xy, _ = lugar_do_nome(d, nome, f, x, y, r1 + 8 * k, tinta, OCUPADO, dentro, round(7 * k))
         d.text(xy, nome, font=f, fill=SANGUE, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
-    for h in vizinhos:
-        x, y = ponto(h)
-        ancora, xy, _ = lugar_do_nome(d, MARCAS[h], fonte, x, y, 13 * k + 7 * k, fora, OCUPADO, dentro, round(7 * k),
-                                      longe=2, limite=caixa)
-        d.text(xy, MARCAS[h], font=fonte, fill=TINTA, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
     for texto, x, y in nomes_de_setas:  # perto da seta, no lado com menos desenho e fora da região
         jeitos = [(texto, 0), (texto.replace(' (', '\n('), 1.5)]  # numa linha, ou o número embaixo
         opcoes = [(lugar_do_nome(d, t, fonte, x, y, 34 * k, fora, OCUPADO, dentro, round(7 * k), longe=6,
-                                 limite=caixa, com_custo=True), t, c) for t, c in jeitos]
+                                 limite=caixa, com_custo=True, custo_passo=1.2), t, c) for t, c in jeitos]
         (ancora, xy, b, _), t, _ = min(opcoes, key=lambda o: o[0][3] + o[2])
         OCUPADO.append(b)
         d.multiline_text(xy, t, font=fonte, fill=TINTA, anchor=ancora, align='center', stroke_width=round(7 * k),
                          stroke_fill='white')
+    for h in vizinhos:
+        x, y = pontos[h]
+        evitar = tinta if h in regiao else fora  # quem fica dentro da região pode ter o nome nela
+        ancora, xy, _ = lugar_do_nome(d, MARCAS[h], fonte, x, y, 13 * k + 7 * k, evitar, OCUPADO, dentro, round(7 * k),
+                                      longe=2, limite=caixa)
+        d.text(xy, MARCAS[h], font=fonte, fill=TINTA, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
 
     x0, y0, x1, y1 = caixa
     im = im.crop((x0 - 6, y0 - 6, x1 + 6, y1 + 6)).convert('RGB')
