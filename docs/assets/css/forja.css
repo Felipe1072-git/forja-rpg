@@ -2187,3 +2187,54 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
 [data-md-color-scheme="slate"] .md-typeset .fj-wiki-arte img { filter: invert(1) hue-rotate(180deg); }
 /* Wiki dos jogadores: miniatura colorida (mapa pintado, retrato) não inverte no tema escuro */
 [data-md-color-scheme="slate"] .md-typeset .fj-wiki-arte img.fj-cor { filter: none; }
+
+/* Área do Mestre: personagem importante (area_mestre.py): quadro de informações embaixo do retrato,
+   como nas wikis de D&D, e o cartão de ficha */
+.md-typeset .fj-npc-quadro, .md-typeset .fj-npc-ficha { --fj-ficha-cor: var(--fj-sangue); }
+[data-md-color-scheme="slate"] .md-typeset .fj-npc-quadro,
+[data-md-color-scheme="slate"] .md-typeset .fj-npc-ficha { --fj-ficha-cor: #e0533f; }
+.md-typeset .fj-npc-quadro {
+  float: right; width: 42%; max-width: 300px; margin: .2em 0 1.2em 1.4em; font-size: .78rem; line-height: 1.4;
+  border: 1.5px solid var(--fj-linha); border-top: 5px solid var(--fj-teia-cor, var(--fj-linha)); background: var(--fj-zebra);
+}
+.md-typeset .fj-area-conteudo .fj-npc-quadro img.fj-npc-retrato {
+  float: none; display: block; width: 100%; max-width: none; margin: 0; border: 0; border-bottom: 1.5px solid var(--fj-linha);
+}
+.md-typeset .fj-area-conteudo .fj-npc-quadro .fj-npc-retrato-vazio { float: none; width: 100%; max-width: none; margin: 0; border: 0; }
+.md-typeset .fj-npc-quadro-nome { margin: .45em .6em .2em; text-align: center; font-family: var(--fj-titulo); font-size: 1.5em; line-height: 1.1; }
+.md-typeset .fj-npc-quadro-grupo {
+  margin: .5em 0 0; padding: .2em .6em; text-align: center; font-weight: 700; font-variant: small-caps; letter-spacing: .05em;
+  background: var(--fj-cabecalho-tabela); color: var(--fj-texto-cabecalho);
+}
+.md-typeset .fj-npc-quadro dl { display: grid; grid-template-columns: minmax(5.5em, 38%) 1fr; gap: .3em .7em; margin: 0; padding: .45em .7em .6em; }
+.md-typeset .fj-npc-quadro dt { margin: 0; font-weight: 700; }
+.md-typeset .fj-npc-quadro dd { margin: 0; }
+@media (max-width: 600px) {
+  .md-typeset .fj-npc-quadro { float: none; width: auto; max-width: 340px; margin: 0 auto 1.4em; font-size: .8rem; }
+}
+.md-typeset .fj-npc-ficha {
+  margin: .8em 0 1.6em; padding: .9em 1.1em 1em; border: 1.5px solid var(--fj-linha); border-top: 5px solid var(--fj-ficha-cor);
+  background: var(--fj-zebra);
+}
+.md-typeset .fj-npc-ficha p { margin: 0 0 .55em; }
+.md-typeset .fj-npc-ficha .fj-npc-ficha-nome { margin: 0; font-family: var(--fj-titulo); font-size: 1.7em; line-height: 1.1; color: var(--fj-ficha-cor); }
+.md-typeset .fj-npc-ficha .fj-npc-ficha-tipo { margin: .15em 0 .5em; font-style: italic; }
+.md-typeset .fj-npc-ficha-numeros, .md-typeset .fj-npc-ficha-atr {
+  display: grid; gap: .5em .4em; margin: 0 0 .2em; padding: .55em 0; border-top: 2px solid var(--fj-ficha-cor);
+}
+.md-typeset .fj-npc-ficha-numeros { grid-template-columns: repeat(auto-fit, minmax(5.2em, 1fr)); }
+.md-typeset .fj-npc-ficha-atr { grid-template-columns: repeat(6, 1fr); border-bottom: 2px solid var(--fj-ficha-cor); margin-bottom: .6em; }
+.md-typeset .fj-npc-ficha-numeros > div, .md-typeset .fj-npc-ficha-atr > div { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.md-typeset .fj-npc-ficha-campo { font-size: .78em; font-weight: 700; font-variant: small-caps; letter-spacing: .06em; }
+.md-typeset .fj-npc-ficha-valor { font-size: 1.3em; font-weight: 700; line-height: 1.2; }
+.md-typeset .fj-npc-ficha-nota { font-size: .72em; line-height: 1.25; opacity: .8; }
+.md-typeset .fj-npc-ficha .fj-npc-ficha-grupo {
+  margin: 1em 0 .45em; padding-bottom: .1em; border-bottom: 1px solid var(--fj-ficha-cor);
+  font-family: var(--fj-titulo); font-size: 1.2em; color: var(--fj-ficha-cor);
+}
+.md-typeset .fj-npc-ficha .fj-npc-ficha-baixar { margin: 1.2em 0 0; font-size: .85em; }
+.md-typeset .fj-npc-ficha-baixar .md-button { min-height: 44px; margin: 0 .8em .4em 0; }
+@media (max-width: 600px) {
+  .md-typeset .fj-npc-ficha { padding: .8em .8em .9em; }
+  .md-typeset .fj-npc-ficha-atr { grid-template-columns: repeat(3, 1fr); }
+}

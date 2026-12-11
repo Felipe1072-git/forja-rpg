@@ -547,10 +547,113 @@ def ler_resumos():
         arquivo = next(iter(sorted((AQUI / 'retratos').glob(ret.group(1) + '.*'))), None) if ret else None
         if ret and not arquivo:
             print(f'Personagens: não achei o retrato "{ret.group(1)}" de {nome}')
+        ficha = re.search(r'^ficha:\s*(\S+)', corpo, re.M)
+        json_ficha = AQUI / 'fichas' / f'{ficha.group(1)}.forja.json' if ficha else None
+        if json_ficha and not json_ficha.exists():
+            print(f'Personagens: não achei a ficha "{json_ficha.name}" de {nome}')
+            json_ficha = None
+        corpo = re.sub(r'^(retrato|nome|ficha):.*$\n?', '', corpo, flags=re.M)
+        # o resumo vai até o primeiro ####; depois vêm o Quadro, a Ficha e as seções da página
+        blocos = re.split(r'^#### (.+)\n', corpo, flags=re.M)
+        secoes, quadro, cartao = [], None, None
+        for titulo, texto in zip(blocos[1::2], blocos[2::2]):
+            titulo = titulo.strip()
+            if titulo == 'Quadro':
+                quadro = ler_quadro(texto)
+            elif titulo == 'Ficha':
+                cartao = ler_ficha(texto)
+            else:
+                secoes.append((titulo, texto.strip()))
         resumos[nome] = {'retrato': arquivo.name if arquivo else None,
                          'nome': proprio.group(1) if proprio else None,
-                         'texto': re.sub(r'^(retrato|nome):.*$\n?', '', corpo, flags=re.M).strip()}
+                         'texto': blocos[0].strip(), 'quadro': quadro, 'ficha': cartao, 'secoes': secoes,
+                         'json': json_ficha}
     return resumos
+
+
+def ler_quadro(texto):
+    """O quadro de informações (#### Quadro): grupos ##### Nome com linhas `Campo: valor`."""
+    grupos = []
+    for linha in texto.splitlines():
+        linha = linha.strip()
+        if linha.startswith('##### '):
+            grupos.append((linha[6:].strip(), []))
+        elif ':' in linha:
+            if not grupos:
+                grupos.append(('', []))
+            campo, valor = linha.split(':', 1)
+            grupos[-1][1].append((campo.strip(), valor.strip()))
+    return grupos
+
+
+def ler_ficha(texto):
+    """O cartão de ficha (#### Ficha): o que ele é, os números (`CA: 12 (couro)`...), os atributos e
+    grupos ##### Nome com parágrafos **Termo.** texto."""
+    partes = re.split(r'^##### (.+)\n', texto, flags=re.M)
+    tipo, numeros, atributos = '', [], None
+    for linha in partes[0].strip().splitlines():
+        linha = linha.strip()
+        m = re.match(r'([A-Za-zÀ-ÿ]+):\s*(.+)', linha)
+        if m and m.group(1) == 'Atributos':
+            atributos = [int(v) for v in m.group(2).split()]
+        elif m:
+            valor, nota = re.match(r'([^(]*?)\s*(?:\((.*)\))?$', m.group(2)).groups()
+            numeros.append((m.group(1), valor, nota or ''))
+        elif linha and not tipo:
+            tipo = linha
+    grupos = [(t.strip(), c.strip()) for t, c in zip(partes[1::2], partes[2::2])]
+    return {'tipo': tipo, 'numeros': numeros, 'atributos': atributos, 'grupos': grupos}
+
+
+def modificador(valor):
+    """O modificador de um atributo (veja O Básico): 10–11 dá +0, e cada 2 pontos mudam 1."""
+    m = (valor - 10) // 2
+    return f'+{m}' if m >= 0 else f'−{-m}'
+
+
+def html_quadro(r, p, retrato):
+    """O quadro de informações embaixo do retrato, como nas wikis de D&D."""
+    h = f'<aside class="fj-npc-quadro fj-teia-lado-{slug(p["lado"])}">\n{retrato}'
+    h += f'<p class="fj-npc-quadro-nome">{escape(p["exibir"])}</p>\n'
+    for grupo, linhas in r['quadro']:
+        if grupo:
+            h += f'<p class="fj-npc-quadro-grupo">{escape(grupo)}</p>\n'
+        h += '<dl>\n'
+        for campo, valor in linhas:
+            valor = markdown.markdown(valor)[3:-4]   # sem o <p>
+            h += f'<dt>{escape(campo)}</dt><dd>{valor}</dd>\n'
+        h += '</dl>\n'
+    return h + '</aside>\n'
+
+
+def html_ficha(r, p):
+    """O cartão de ficha: nome, o que ele é, números, atributos e os grupos de traços e ações."""
+    f = r['ficha']
+    h = '<div class="fj-npc-ficha">\n<div class="fj-npc-ficha-topo">'
+    h += f'<p class="fj-npc-ficha-nome">{escape(p["exibir"])}</p>'
+    if f['tipo']:
+        h += f'<p class="fj-npc-ficha-tipo">{escape(f["tipo"])}</p>'
+    h += '</div>\n<div class="fj-npc-ficha-numeros">\n'
+    for campo, valor, nota in f['numeros']:
+        h += (f'<div><span class="fj-npc-ficha-campo">{escape(campo)}</span>'
+              f'<span class="fj-npc-ficha-valor">{escape(valor)}</span>'
+              + (f'<span class="fj-npc-ficha-nota">{escape(nota)}</span>' if nota else '') + '</div>\n')
+    h += '</div>\n'
+    if f['atributos'] and len(f['atributos']) == 6:
+        h += '<div class="fj-npc-ficha-atr">\n'
+        for nome, valor in zip(('For', 'Des', 'Con', 'Int', 'Sab', 'Car'), f['atributos']):
+            h += (f'<div><span class="fj-npc-ficha-campo">{nome}</span>'
+                  f'<span class="fj-npc-ficha-valor">{valor}</span>'
+                  f'<span class="fj-npc-ficha-nota">{modificador(valor)}</span></div>\n')
+        h += '</div>\n'
+    for grupo, texto in f['grupos']:
+        h += f'<p class="fj-npc-ficha-grupo">{escape(grupo)}</p>\n{markdown.markdown(texto)}\n'
+    if r.get('json'):
+        dados = base64.b64encode(r['json'].read_bytes()).decode('ascii')
+        h += (f'<p class="fj-npc-ficha-baixar"><a class="md-button" download="{r["json"].name}" '
+              f'href="data:application/json;base64,{dados}">Baixar a ficha completa</a> '
+              'Depois, abra o <a href="../../../gerador/">Gerador</a>, aba Montar, e use Carregar ficha (JSON).</p>\n')
+    return h + '</div>\n'
 
 
 def relativo(de, para):
@@ -688,12 +791,12 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
     for p in pessoas:
         eu = p['caminho']
         r = resumos.pop(p['nome'], {})
-        h = ''
         if r.get('retrato'):
-            h += (f'<img class="fj-retrato-mestre fj-npc-retrato" src="retratos/{r["retrato"]}" '
-                  f'alt="Retrato de {escape(p["exibir"])}">\n')
+            retrato = (f'<img class="fj-retrato-mestre fj-npc-retrato" src="retratos/{r["retrato"]}" '
+                       f'alt="Retrato de {escape(p["exibir"])}">\n')
         else:
-            h += f'<div class="fj-npc-retrato fj-npc-retrato-vazio">{silhueta(p["exibir"], p["lado"])}</div>\n'
+            retrato = f'<div class="fj-npc-retrato fj-npc-retrato-vazio">{silhueta(p["exibir"], p["lado"])}</div>\n'
+        h = html_quadro(r, p, retrato) if r.get('quadro') else retrato
         fig = (f'<img src="{miniatura(r["retrato"])}" alt="Retrato de {escape(p["exibir"])}" decoding="async">'
                if r.get('retrato') else silhueta(p['exibir'], p['lado']))
         resumo = ligar_nomes(markdown.markdown(r['texto']), 'quem/', pessoas, proprio=p['slug']) if r.get('texto') else ''
@@ -705,6 +808,10 @@ def paginas_de_personagens(paginas_html, pessoas, fios, resumos):
         h += f'<p class="fj-npc-nota"><em>{escape(p["nota"])}</em></p>\n'
         if r.get('texto'):
             h += markdown.markdown(r['texto']) + '\n'
+        for titulo, texto in r.get('secoes', []):
+            h += f'<h2>{escape(titulo)}</h2>\n{markdown.markdown(texto)}\n'
+        if r.get('ficha'):
+            h += '<h2>Ficha</h2>\n' + html_ficha(r, p)
         meus = [f for f in fios if p['nome'] in f[:2]]
         if meus:
             h += '<h2>Laços</h2>\n<ul>\n'
