@@ -133,34 +133,38 @@ def _sobra(a, b):
     return 0 if x <= 0 or y <= 0 else x * y / max(1, (a[2] - a[0]) * (a[3] - a[1]))
 
 
-def lugar_do_nome(d, texto, fonte, x, y, raio, tinta, ocupado, dentro, contorno=0):
+def lugar_do_nome(d, texto, fonte, x, y, raio, tinta, ocupado, dentro, contorno=0, longe=1, limite=None,
+                  com_custo=False):
     """O nome de um ponto no lado em que cobre menos desenho, sem bater em outro nome ou ponto nem sair do
-    recorte. tinta e dentro: arrays numpy (1 = desenho; 1 = dentro do recorte). Devolve (âncora, xy, caixa)."""
+    recorte. tinta e dentro: arrays numpy (1 = desenho; 1 = dentro do recorte). Com longe > 1, tenta também
+    mais afastado do ponto (cada passo custa um pouco). limite: caixa da imagem final; o nome nunca passa dela
+    (se passar dos lados, desliza para dentro). Texto em duas linhas vai centrado. Devolve (âncora, xy, caixa),
+    e o custo no fim com com_custo."""
     melhor = None
-    for ancora, ux, uy, preferencia in EM_VOLTA:
-        xy = (x + ux * raio, y + uy * raio)
-        b = d.textbbox(xy, texto, font=fonte, anchor=ancora, stroke_width=contorno)
-        custo = (preferencia + 3 * _fracao(tinta, b) + 20 * sum(_sobra(b, o) for o in ocupado)
-                 + 20 * (1 - _fracao(dentro, b)))
-        if melhor is None or custo < melhor[0]:
-            melhor = (custo, ancora, xy, b)
-    ocupado.append(melhor[3])
-    return melhor[1:]
-
-
-def rotulo(d, texto, x, y, fonte, cor, k, caixa):
-    """Nome com contorno branco, empurrado para dentro do recorte se passar da borda."""
-    meia = d.textlength(texto, font=fonte) / 2
-    x = min(max(x, caixa[0] + meia + 10 * k), caixa[2] - meia - 10 * k)
-    alto = fonte.size * 1.1
-    for _ in range(4):  # desce até não bater em outro nome
-        caixa_txt = (x - meia, y, x + meia, y + alto)
-        if not any(a[0] < caixa_txt[2] and caixa_txt[0] < a[2] and a[1] < caixa_txt[3] and caixa_txt[1] < a[3]
-                   for a in OCUPADO):
-            break
-        y += alto
-    OCUPADO.append((x - meia, y, x + meia, y + alto))
-    d.text((x, y), texto, font=fonte, fill=cor, anchor='mt', stroke_width=round(7 * k), stroke_fill='white')
+    linhas = '\n' in texto
+    extra = {'align': 'center'} if linhas else {}
+    for passo in range(longe):
+        r = raio * (1 + 1.5 * passo)
+        for ancora, ux, uy, preferencia in EM_VOLTA:
+            if linhas:  # texto de várias linhas só aceita topo (a), meio (m) e base (d)
+                ancora = ancora[0] + {'t': 'a', 'b': 'd'}.get(ancora[1], ancora[1])
+            xy = (x + ux * r, y + uy * r)
+            b = d.textbbox(xy, texto, font=fonte, anchor=ancora, stroke_width=contorno, **extra)
+            if limite:  # desliza para dentro, pelos lados
+                dx = max(0, limite[0] + 4 - b[0]) - max(0, b[2] - limite[2] + 4)
+                if dx:
+                    xy = (xy[0] + dx, xy[1])
+                    b = (b[0] + dx, b[1], b[2] + dx, b[3])
+            custo = (preferencia + 0.6 * passo + 3 * _fracao(tinta, b) + 200 * sum(_sobra(b, o) for o in ocupado)
+                     + 20 * (1 - _fracao(dentro, b)))
+            if limite and (b[0] < limite[0] or b[1] < limite[1] or b[2] > limite[2] or b[3] > limite[3]):
+                custo += 1000
+            if melhor is None or custo < melhor[0]:
+                melhor = (custo, ancora, xy, b)
+    if not com_custo:
+        ocupado.append(melhor[3])
+        return melhor[1:]
+    return melhor[1:] + (melhor[0],)
 
 
 def seta(d, mascara, lugar, alvo, nome, fonte, k, caixa):
@@ -180,10 +184,7 @@ def seta(d, mascara, lugar, alvo, nome, fonte, k, caixa):
     OCUPADO.append((min(p[0] for p in pontas), min(p[1] for p in pontas),
                     max(p[0] for p in pontas), max(p[1] for p in pontas)))  # nome nenhum por cima da seta
     texto = f'{nome} ({distancia(lugar, alvo)})'
-    largura = d.textlength(texto, font=fonte)
-    tx = x - ux * (70 * k + abs(ux) * largura / 2)
-    ty = y - uy * (70 * k + abs(uy) * 22 * k) - 20 * k
-    return texto, tx, ty   # o nome vai depois dos pontos, para não cobrir nenhum
+    return texto, x - ux * c / 2, y - uy * c / 2   # o nome vai depois dos pontos, para não cobrir nenhum
 
 
 def gerar(arquivo, lugar, regiao, base, jogadores=False):
@@ -236,8 +237,14 @@ def gerar(arquivo, lugar, regiao, base, jogadores=False):
         OCUPADO.append((x - r1, y - r1, x + r1, y + r1))
 
     # os nomes: cada um no lado do ponto que cobre menos desenho
-    tinta = (np.asarray(im.convert('L')) < 140).astype(np.uint8)
+    tinta = (np.asarray(im.convert('L')) < 140).astype(np.float32)
     dentro = (np.asarray(mascara) > 0).astype(np.uint8)
+    # para os nomes dos outros: a região pintada pesa como desenho grosso, para nenhum nome ficar em cima dela
+    mancha = Image.new('L', im.size, 0)
+    dmancha = ImageDraw.Draw(mancha)
+    for h in regiao:
+        dmancha.polygon(borda(h), fill=255)
+    fora = tinta + 30 * (np.asarray(mancha) > 0)
     nome = MARCAS.get(lugar)
     if nome:
         f = ImageFont.truetype(FONTES['lugar'][0], round(40 * k))
@@ -249,10 +256,17 @@ def gerar(arquivo, lugar, regiao, base, jogadores=False):
         d.text(xy, nome, font=f, fill=SANGUE, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
     for h in vizinhos:
         x, y = ponto(h)
-        ancora, xy, _ = lugar_do_nome(d, MARCAS[h], fonte, x, y, 13 * k + 7 * k, tinta, OCUPADO, dentro, round(7 * k))
+        ancora, xy, _ = lugar_do_nome(d, MARCAS[h], fonte, x, y, 13 * k + 7 * k, fora, OCUPADO, dentro, round(7 * k),
+                                      longe=2, limite=caixa)
         d.text(xy, MARCAS[h], font=fonte, fill=TINTA, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
-    for texto, tx, ty in nomes_de_setas:
-        rotulo(d, texto, tx, ty, fonte, TINTA, k, caixa)
+    for texto, x, y in nomes_de_setas:  # perto da seta, no lado com menos desenho e fora da região
+        jeitos = [(texto, 0), (texto.replace(' (', '\n('), 1.5)]  # numa linha, ou o número embaixo
+        opcoes = [(lugar_do_nome(d, t, fonte, x, y, 34 * k, fora, OCUPADO, dentro, round(7 * k), longe=6,
+                                 limite=caixa, com_custo=True), t, c) for t, c in jeitos]
+        (ancora, xy, b, _), t, _ = min(opcoes, key=lambda o: o[0][3] + o[2])
+        OCUPADO.append(b)
+        d.multiline_text(xy, t, font=fonte, fill=TINTA, anchor=ancora, align='center', stroke_width=round(7 * k),
+                         stroke_fill='white')
 
     x0, y0, x1, y1 = caixa
     im = im.crop((x0 - 6, y0 - 6, x1 + 6, y1 + 6)).convert('RGB')
