@@ -103,7 +103,7 @@ REGIOES = {
 _DONO_ALDMERE = {}   # as regiões do mapa de Aldmere, guardadas para o mapa do mundo
 ALCANCE = {'aut-f': 0.82, 'aut-g': 0.95}
 MAR = (172, 202, 222)      # o oceano do mapa do mundo
-COR_DRAYONE_MUNDO = (186, 72, 124)   # Drayone no mapa do mundo: uma região como as outras, sem o vermelho
+COR_DRAYONE_MUNDO = (178, 34, 28)   # Drayone no mapa do mundo: vermelha como no mapa de Aldmere, sem o contorno
 MAR_GRADE = (140, 172, 196)
 # A capital: folha e hexágono da folha
 CAPITAL = ('aut-f', (7, 9), 'Valcorte')
@@ -712,7 +712,8 @@ def agua_multiplicada(im, hexes, origem, L, cor):
 def desenhar_mundo():
     """Aethelgard inteira como um mapa-múndi de hexágonos: os três continentes na mesma grade, no meio
     de um oceano que enche o retângulo todo, com as costas cortadas contornadas, as regiões do Império
-    pintadas (Drayone sem destaque), moldura, título e rosa dos ventos."""
+    pintadas (Drayone em vermelho, com o nome), o nome do Império atravessando todas elas, moldura,
+    título e rosa dos ventos."""
     folhas = {}
     for arq, (dq, dr) in MUNDO.items():   # Aldmere primeiro: nas emendas, ganha a folha dele
         for n, (q, r) in CONTINENTES[arq][1].items():
@@ -725,9 +726,16 @@ def desenhar_mundo():
     r['terra'] = terra = r['terra'] - cortado
     drayone = sem_buracos({h for h, n in r['de_quem'].items() if n == DRAYONE[1]}) & grupo
     territorios(r, folhas, drayone, pintar_drayone=True, reusar=True)
-    rotulos = [(arq, meio(drayone, r) if arq == 'aldmere' else
-                meio([h for h, n in r['de_quem'].items() if n in perto_de], r)) for arq, perto_de in ROTULOS.items()]
+    rotulos = [(arq, meio([h for h, n in r['de_quem'].items() if n in perto_de], r))
+               for arq, perto_de in ROTULOS.items() if arq != 'aldmere']
     nomes = [(f, ponto_regiao(r, f)) for f in REGIOES if f in folhas]
+    ponto_drayone = meio(drayone, r)
+    # Aldmere é o Império todo: o nome atravessa a terra firme das regiões, entre a fileira de
+    # Valdrek e Lorvane e a da Coroa e de Drayone, e não fica em cima de uma região só
+    firme = [h for h, f in r['territorios'].items() if f in ('aut-e', 'aut-f', 'aut-g', 'aut-c', 'aut-a', 'aut-h')]
+    xs_f = [centro(h, r['origem'], L)[0] for h in firme]
+    y_imperio = (ponto_regiao(r, 'aut-c')[1] + ponto_regiao(r, 'aut-f')[1]) / 2
+    imperio = ((min(xs_f) + max(xs_f)) / 2, y_imperio, max(xs_f) - min(xs_f))
 
     # a tela cresce até um retângulo com margem de mar em volta
     xs = [centro(h, r['origem'], L)[0] for h in grupo]
@@ -779,6 +787,18 @@ def desenhar_mundo():
     for f, p in nomes:
         escuro = tuple(round(c * 0.7) for c in REGIOES[f][2])
         escrever(d, mover(p), REGIOES[f][0], fonte('regiao', 30 * k), escuro, round(7 * k), espaco=round(4 * k))
+    x, y = mover(ponto_drayone)
+    escrever(d, (x, y), DRAYONE[2], fonte('regiao', 36 * k), (120, 20, 16), round(8 * k), espaco=round(5 * k))
+    # Aldmere: letras grandes e espaçadas de um lado ao outro da terra firme, como nos atlas
+    x, y, larg = imperio
+    x, y = mover((x, y))
+    nome, epiteto = CONTINENTES['aldmere'][0]
+    f = fonte('regiao', 96 * k)
+    letras = sum(d.textlength(c, font=f) for c in nome.upper())
+    espaco = max(12 * k, (0.7 * larg - letras) / (len(nome) - 1))
+    escrever(d, (x, y), nome.upper(), f, TINTA, round(16 * k), espaco=round(espaco))
+    escrever(d, (x, y + 82 * k), epiteto.upper(), fonte('regiao', 46 * k), TINTA, round(10 * k),
+             espaco=round(16 * k))
     for arq, p in rotulos:
         nome, epiteto = CONTINENTES[arq][0]
         x, y = mover(p)
