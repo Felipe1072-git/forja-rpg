@@ -700,6 +700,24 @@ Mood: prosperous and alive near the city, quiet and uneasy at the far edge.
 
 Se o Gemini puser a cidade grande demais (muralhas, castelo), peça na mesma conversa: "Same scene, but no city walls and no castle: Java is an open farming town around one huge manor house, surrounded by plantations."
 
+### Aethelgard: ícone do grupo do WhatsApp
+
+Proporção **1:1**. O WhatsApp corta em círculo e mostra pequeno: tudo o que importa fica no meio, com formas grandes e contraste forte. Duas opções; a primeira é a cena, a segunda o brasão.
+
+```text
+Fantasy illustration in the style of official Dungeons & Dragons 5th edition art: richly painted, dramatic lighting, bold readable shapes. Square 1:1 format, designed to be cropped into a small circle: keep everything important in the center, nothing important near the corners. No text, no letters, no logo, no watermark, no border.
+
+Scene: seen from behind, five adventurers stand on a hilltop at dusk, small dark silhouettes against the sky: a tall dragonborn knight with a kite shield, a tiny gnome in a huge floppy pointed hat, an old priest with a tall staff glowing with holy light, a stocky dwarf with a forge hammer on his shoulder, and a burly sea raider with a fur cloak and an axe. Below them, green hills of coffee plantations with red berries roll down toward a small town with a clock tower. On the far horizon, a giant jagged crack in the earth glows blood red, and a red light splits the purple sky above it, with tiny winged shapes flying out of it.
+
+Colors: warm green and gold in the foreground, deep purple sky, one strong blood-red glow on the horizon. High contrast, epic and ominous.
+```
+
+```text
+Fantasy emblem in the style of official Dungeons & Dragons 5th edition art: richly painted, metallic and gemstone detail, dramatic lighting. Square 1:1 format, designed to be cropped into a small circle: a single centered emblem filling most of the frame, on a dark plain background. No text, no letters, no banner, no watermark.
+
+Emblem: a round bronze shield, battered and scratched. Across it, a jagged crack runs from top to bottom, glowing blood red from inside, with faint demonic eyes in the glow. Wrapped around the shield, a branch of coffee with dark green leaves and bright red berries. Behind the shield, crossed: a longsword and a wizard's staff. Ember sparks drift up from the crack.
+```
+
 ## Formas do Metamorfo
 
 Artes pequenas e horizontais (3:2), uma por forma, logo abaixo do título de cada forma na página do Metamorfo, com `{ .fj-arte .fj-arte-fim loading=lazy }`. Arquivos em `docs/assets/images/classes/metamorfo-<forma>.webp`. Todas trazem uma algema de ferro quebrada com um pedaço de corrente, que liga as formas ao homem acorrentado da arte da classe. Mande o prompt base uma vez e depois "Same style, same rules. Next:" com a linha da forma.
