@@ -31,15 +31,13 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from mapa import FONTES, SANGUE
-from regioes import MARCAS, lugar_do_nome
+from regioes import CONHECIDOS, MARCAS, lugar_do_nome
 
 AQUI = Path(__file__).resolve().parent
 FOLHAS = AQUI / 'dyson'
 SAIDA = AQUI / 'mundo'
 PUBLICO = AQUI.parent.parent / 'docs' / 'assets' / 'images' / 'aethelgard'   # mapas da wiki dos jogadores
-# Lugares de Drayone que o grupo já conhece: só esses aparecem no mapa de Aldmere dos jogadores.
-# Quando o grupo descobrir um lugar, ponha o nome dele aqui (igual ao de MARCAS, no regioes.py).
-CONHECIDOS = {'Java', 'Torre Vermelha', 'Cidadela', 'Cidade Perdida'}
+# Os lugares que o grupo conhece ficam em CONHECIDOS, no regioes.py.
 R3 = math.sqrt(3)
 TINTA = (20, 18, 16)
 L_TRABALHO = 64          # lado do hexágono enquanto monta (desenha grande e reduz no fim)

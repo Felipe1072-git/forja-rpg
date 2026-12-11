@@ -20,6 +20,7 @@ from mapa import PASTA, FONTES, centro, cantos, SANGUE
 
 AQUI = Path(__file__).resolve().parent
 SAIDA = AQUI / 'regioes'
+PUBLICO = AQUI.parent.parent / 'docs' / 'assets' / 'images' / 'aethelgard' / 'regioes'
 ESCALA = 2
 LARGURA_FINAL = 1000
 TINTA = (20, 18, 16)
@@ -64,6 +65,12 @@ MARCAS = {
     (15, 3): 'Forte de Ulgrath',
     (2, 6): 'Colina Mansa',
 }
+
+# O que o grupo já conhece: só esses nomes entram nos mapas dos jogadores (aqui e em mundo.py).
+# Quando o grupo descobrir um lugar, ponha o nome de MARCAS aqui e rode os dois scripts.
+CONHECIDOS = {'Java', 'Torre Vermelha', 'Cidadela', 'Cidade Perdida'}
+# Lugares cujo hexágono exato o grupo não sabe: no mapa dos jogadores, só a região e o nome, sem ponto.
+SEM_PONTO = {'a-cidade-perdida'}
 
 
 def distancia(a, b):
@@ -179,7 +186,7 @@ def seta(d, mascara, lugar, alvo, nome, fonte, k, caixa):
     return texto, tx, ty   # o nome vai depois dos pontos, para não cobrir nenhum
 
 
-def gerar(arquivo, lugar, regiao, base):
+def gerar(arquivo, lugar, regiao, base, jogadores=False):
     OCUPADO.clear()
     folga = 2 if len(regiao) > 2 else 3
     recorte_hex = {(q, r) for q in range(-2, 34) for r in range(-18, 16)
@@ -198,7 +205,8 @@ def gerar(arquivo, lugar, regiao, base):
     dc = ImageDraw.Draw(camada)
     for h in regiao:
         dc.polygon(borda(h), fill=SANGUE + (55,))
-    dc.polygon(borda(lugar), fill=SANGUE + (70,))
+    if not (jogadores and arquivo in SEM_PONTO):  # o hexágono do lugar, mais escuro
+        dc.polygon(borda(lugar), fill=SANGUE + (70,))
     im.alpha_composite(camada)
     d = ImageDraw.Draw(im)
     contorno(d, set(regiao), SANGUE, round(7 * k))
@@ -209,7 +217,8 @@ def gerar(arquivo, lugar, regiao, base):
     fonte = ImageFont.truetype(FONTES['lugar'][0], round(34 * k))
     nomes_de_setas = [seta(d, mascara, lugar, h, nome, fonte, k, caixa)
                       for h, nome in REFERENCIAS.items() if h not in recorte_hex]
-    vizinhos = [h for h in MARCAS if h in recorte_hex and h != lugar]
+    vizinhos = [h for h in MARCAS if h in recorte_hex and h != lugar
+                and (not jogadores or MARCAS[h] in CONHECIDOS)]
     for h in vizinhos:  # os vizinhos, em tinta
         x, y = ponto(h)
         r = 13 * k
@@ -217,9 +226,14 @@ def gerar(arquivo, lugar, regiao, base):
         OCUPADO.append((x - r, y - r, x + r, y + r))
     x, y = ponto(lugar)  # o lugar, em vermelho
     r1, r2 = 26 * k, 9 * k
-    d.ellipse([x - r1, y - r1, x + r1, y + r1], fill=SANGUE, outline='white', width=round(7 * k))
-    d.ellipse([x - r2, y - r2, x + r2, y + r2], fill='white')
-    OCUPADO.append((x - r1, y - r1, x + r1, y + r1))
+    sem_ponto = jogadores and arquivo in SEM_PONTO
+    if sem_ponto:  # o nome no meio da região, sem dizer o hexágono
+        x = sum(ponto(h)[0] for h in regiao) / len(regiao)
+        y = sum(ponto(h)[1] for h in regiao) / len(regiao)
+    else:
+        d.ellipse([x - r1, y - r1, x + r1, y + r1], fill=SANGUE, outline='white', width=round(7 * k))
+        d.ellipse([x - r2, y - r2, x + r2, y + r2], fill='white')
+        OCUPADO.append((x - r1, y - r1, x + r1, y + r1))
 
     # os nomes: cada um no lado do ponto que cobre menos desenho
     tinta = (np.asarray(im.convert('L')) < 140).astype(np.uint8)
@@ -227,7 +241,11 @@ def gerar(arquivo, lugar, regiao, base):
     nome = MARCAS.get(lugar)
     if nome:
         f = ImageFont.truetype(FONTES['lugar'][0], round(40 * k))
-        ancora, xy, _ = lugar_do_nome(d, nome, f, x, y, r1 + 8 * k, tinta, OCUPADO, dentro, round(7 * k))
+        if sem_ponto:
+            ancora, xy = 'mm', (x, y)
+            OCUPADO.append(d.textbbox(xy, nome, font=f, anchor=ancora, stroke_width=round(7 * k)))
+        else:
+            ancora, xy, _ = lugar_do_nome(d, nome, f, x, y, r1 + 8 * k, tinta, OCUPADO, dentro, round(7 * k))
         d.text(xy, nome, font=f, fill=SANGUE, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
     for h in vizinhos:
         x, y = ponto(h)
@@ -240,8 +258,9 @@ def gerar(arquivo, lugar, regiao, base):
     im = im.crop((x0 - 6, y0 - 6, x1 + 6, y1 + 6)).convert('RGB')
     if im.width > LARGURA_FINAL:
         im = im.resize((LARGURA_FINAL, im.height * LARGURA_FINAL // im.width), Image.LANCZOS)
-    SAIDA.mkdir(exist_ok=True)
-    im.save(SAIDA / f'{arquivo}.webp', quality=85)
+    pasta = PUBLICO if jogadores else SAIDA
+    pasta.mkdir(parents=True, exist_ok=True)
+    im.save(pasta / f'{arquivo}.webp', quality=85)
     return im.size
 
 
@@ -249,6 +268,8 @@ def main():
     base = base_em_tinta()
     for arquivo, (lugar, regiao) in LUGARES.items():
         print(arquivo, gerar(arquivo, lugar, regiao, base))
+        if MARCAS.get(lugar) in CONHECIDOS:  # a versão da wiki dos jogadores
+            print(arquivo, '(jogadores)', gerar(arquivo, lugar, regiao, base, jogadores=True))
 
 
 if __name__ == '__main__':

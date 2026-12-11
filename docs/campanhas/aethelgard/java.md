@@ -20,6 +20,12 @@ A cidade inicial e a casa do grupo. Vive de exportar café e, cada vez mais, com
 
 **O moinho.** Destruído por uma explosão de farinha. Por baixo dele há passagens até as criptas da capela.
 
+## No Mapa
+
+Java em vermelho, no leste de Drayone. A seta aponta para Torre Vermelha, a 7 hexágonos.
+
+![Mapa de Java: os hexágonos dos cafezais pintados de vermelho, perto da costa, com a seta para Torre Vermelha](../../assets/images/aethelgard/regioes/java.webp){ .fj-arte-mapa loading=lazy }
+
 ## Gente de Java
 
 Quem o grupo já conhece.
