@@ -832,7 +832,7 @@
         rolo.appendChild(caixa);
         caixa.appendChild(tab);
       });
-      raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre):not(.fj-arte-mapa):not(.fj-wiki-grade img):not(.fj-wiki-quem img)').forEach(img => {
+      raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre):not(.fj-arte-mapa):not(.fj-sem-ampliar)').forEach(img => {
         const caixa = document.createElement('button');
         caixa.type = 'button';
         caixa.className = 'fj-zoom';

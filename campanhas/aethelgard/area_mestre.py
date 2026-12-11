@@ -256,7 +256,8 @@ def cartoes_html(alvos, de):
     h = '<div class="fj-classes fj-wiki-grade">\n'
     for n in alvos:
         arte = (f'<span class="fj-classe-arte fj-wiki-arte" aria-hidden="true">'
-                f'<img src="{miniatura_mapa(n["mapa_cartao"])}" alt="" loading="lazy" decoding="async"></span>'
+                f'<img class="fj-sem-ampliar" src="{miniatura_mapa(n["mapa_cartao"])}" alt="" loading="lazy" '
+                f'decoding="async"></span>'
                 if n.get('mapa_cartao') else '')
         h += (f'<a class="fj-classe fj-wiki-cartao{"" if arte else " fj-wiki-sem-arte"}" '
               f'href="{relativo(de, n["caminho"])}">{arte}'
@@ -776,17 +777,26 @@ def pagina(parte, titulo, pdf=None):
 
 
 def quem_aparece(html, caminho, galeria, minis):
-    """No fim da página: os retratos de quem ela cita, na ordem em que aparecem."""
+    """Os cartões (os mesmos da galeria de Personagens) de quem a página cita, numa fileira que corre
+    para o lado, no meio da página: logo depois do **Numa frase.** ou, sem ele, antes do primeiro título."""
     vistos = list(dict.fromkeys(re.findall(r'data-npc="([^"]+)"', html)))
     if not vistos:
         return html
-    h = '<h2>Quem Aparece Aqui</h2>\n<div class="fj-wiki-quem">\n'
+    h = ('<div class="fj-wiki-quem"><p class="fj-wiki-quem-titulo">Quem aparece aqui '
+         f'<span>({len(vistos)})</span></p>\n<div class="fj-wiki-quem-fila">\n')
     for s in vistos:
         d = galeria[s]
-        h += (f'<a class="fj-wiki-pessoa fj-teia-lado-{d["ls"]}" href="{relativo(caminho, f"quem/{s}/")}">'
-              f'<span class="fj-wiki-rosto" aria-hidden="true">{minis[s]}</span>'
-              f'<span class="fj-wiki-pessoa-nome">{escape(d["nome"])}</span></a>\n')
-    return html + h + '</div>\n'
+        h += (f'<a class="fj-classe fj-npc-cartao fj-teia-lado-{d["ls"]}" href="{relativo(caminho, f"quem/{s}/")}">'
+              f'<span class="fj-npc-cartao-lado">{escape(d["lado"])}</span>'
+              f'<span class="fj-classe-arte" aria-hidden="true">{minis[s]}</span>'
+              f'<span class="fj-classe-nome">{escape(d["nome"])}</span>'
+              f'<span class="fj-classe-info">{escape(d["nota"])}</span></a>\n')
+    h += '</div></div>\n'
+    frase = re.search(r'<p><strong>Numa frase\.</strong>.*?</p>\n?', html, re.S)
+    if frase:   # logo depois do que o lugar é
+        return html[:frase.end()] + h + html[frase.end():]
+    m = re.search(r'<h[23][ >]', html)
+    return html[:m.start()] + h + html[m.start():] if m else html + h
 
 
 def escrever_menu(arvore, material):
@@ -862,7 +872,8 @@ def main():
     minis = {}
     for p_ in pessoas:
         r = resumos.get(p_['nome'], {})
-        minis[p_['slug']] = (f'<img src="{miniatura(r["retrato"], 120)}" alt="" decoding="async">' if r.get('retrato')
+        minis[p_['slug']] = (f'<img class="fj-sem-ampliar" src="{miniatura(r["retrato"], 240)}" alt="" decoding="async">'
+                             if r.get('retrato')
                              else silhueta(p_['exibir'], p_['lado']))
     for p in partes:
         if p.get('quem'):
