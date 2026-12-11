@@ -30,7 +30,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from mapa import FONTES, SANGUE
-from regioes import MARCAS
+from regioes import MARCAS, lugar_do_nome
 
 AQUI = Path(__file__).resolve().parent
 FOLHAS = AQUI / 'dyson'
@@ -310,21 +310,26 @@ def fonte(estilo, tamanho):
 
 
 def escrever(d, xy, texto, f, cor, contorno_branco, ancora='mm', espaco=0):
-    """Texto com contorno branco; espaco separa as letras, como nos nomes de região do mapa.py."""
+    """Texto com contorno branco; espaco separa as letras, como nos nomes de região do mapa.py.
+    Devolve a caixa que o texto ocupa."""
     if not espaco:
         d.text(xy, texto, font=f, fill=cor, anchor=ancora, stroke_width=contorno_branco, stroke_fill='white')
-        return
+        return d.textbbox(xy, texto, font=f, anchor=ancora, stroke_width=contorno_branco)
     larg = sum(d.textlength(c, font=f) for c in texto) + espaco * (len(texto) - 1)
     x = xy[0] - larg / 2 if ancora[0] == 'm' else xy[0]
+    caixas = []
     for camada in ('contorno', 'letra'):
         xi = x
         for c in texto:
             if camada == 'contorno':
                 d.text((xi, xy[1]), c, font=f, fill='white', anchor='l' + ancora[1],
                        stroke_width=contorno_branco, stroke_fill='white')
+                caixas.append(d.textbbox((xi, xy[1]), c, font=f, anchor='l' + ancora[1],
+                                         stroke_width=contorno_branco))
             else:
                 d.text((xi, xy[1]), c, font=f, fill=cor, anchor='l' + ancora[1])
             xi += d.textlength(c, font=f) + espaco
+    return (min(b[0] for b in caixas), min(b[1] for b in caixas), max(b[2] for b in caixas), max(b[3] for b in caixas))
 
 
 def em_tinta(folhas, L, drayone_folha=None):
@@ -361,7 +366,8 @@ def em_tinta(folhas, L, drayone_folha=None):
     if drayone:
         contorno(d, drayone, origem, L, SANGUE, round(5 * k))
     contorno(d, grupo, origem, L, TINTA, round(4 * k))
-    return dict(im=im, d=d, grupo=grupo, origem=origem, drayone=drayone, de_quem=de_quem, k=k, L=L)
+    return dict(im=im, d=d, grupo=grupo, origem=origem, drayone=drayone, de_quem=de_quem, k=k, L=L,
+                dentro=(np.asarray(dentro) > 0).astype(np.uint8))
 
 
 def meio(hexs, r):
@@ -373,8 +379,9 @@ def meio(hexs, r):
 def nome_drayone(r):
     if r['drayone']:
         k = r['k']
-        escrever(r['d'], meio(r['drayone'], r), DRAYONE[2], fonte('regiao', 46 * k), SANGUE, round(9 * k),
-                 espaco=round(7 * k))
+        return [escrever(r['d'], meio(r['drayone'], r), DRAYONE[2], fonte('regiao', 46 * k), SANGUE, round(9 * k),
+                         espaco=round(7 * k))]
+    return []
 
 
 def salvar(r, nome, epiteto, arquivo, L_saida, tamanho=42):
@@ -407,19 +414,27 @@ def desenhar(arquivo):
         k, d = r['k'], r['d']
         fq, fr = folhas[DRAYONE[1]]
         f = fonte('lugar', 27 * k)
+        ocupado, nomes = [], []   # primeiro os pontos e os nomes grandes; depois cada nome no melhor lado
         for (q, rr), texto in MARCAS.items():
             x, y = centro((q + DE_MAPA_PARA_FOLHA[0] + fq, rr + DE_MAPA_PARA_FOLHA[1] + fr), r['origem'], r['L'])
             raio = 8 * k
             d.ellipse([x - raio, y - raio, x + raio, y + raio], fill='white', outline=TINTA, width=round(3 * k))
-            escrever(d, (x, y + 12 * k), texto, f, TINTA, round(6 * k), 'mt')
-        nome_drayone(r)
-        nomes_regioes(r, folhas)
+            ocupado.append((x - raio, y - raio, x + raio, y + raio))
+            nomes.append((texto, f, x, y, raio))
+        ocupado += nome_drayone(r)
+        ocupado += nomes_regioes(r, folhas, nomes)
+        tinta = (np.asarray(r['im'].convert('L')) < 140).astype(np.uint8)
+        for texto, f, x, y, raio in nomes:
+            ancora, xy, _ = lugar_do_nome(d, texto, f, x, y, raio + 4 * k, tinta, ocupado, r['dentro'], round(6 * k))
+            escrever(d, xy, texto, f, TINTA, round(6 * k), ancora)
     salvar(r, nome, epiteto, arquivo, L_FINAL)
 
 
-def nomes_regioes(r, folhas):
-    """Os nomes das outras regiões do Império, em tinta, e a capital com um ponto."""
+def nomes_regioes(r, folhas, nomes):
+    """Os nomes das outras regiões do Império, em tinta, e o ponto da capital (o nome dela vai para nomes).
+    Devolve as caixas ocupadas."""
     k, d = r['k'], r['d']
+    ocupado = []
     for folha, (texto, (dq, dr)) in REGIOES.items():
         if folha not in folhas:
             continue
@@ -427,14 +442,16 @@ def nomes_regioes(r, folhas):
         x, y = meio(hs, r)
         x += dq * 1.5 * r['L']
         y += (dr + dq / 2) * R3 * r['L']
-        escrever(d, (x, y), texto, fonte('regiao', 34 * k), TINTA, round(8 * k), espaco=round(5 * k))
+        ocupado.append(escrever(d, (x, y), texto, fonte('regiao', 34 * k), TINTA, round(8 * k), espaco=round(5 * k)))
     folha, (q, rr), texto = CAPITAL
     if folha in folhas:
         fq, fr = folhas[folha]
         x, y = centro((q + fq, rr + fr), r['origem'], r['L'])
         raio = 10 * k
         d.ellipse([x - raio, y - raio, x + raio, y + raio], fill=TINTA, outline='white', width=round(3 * k))
-        escrever(d, (x, y + 14 * k), texto, fonte('lugar', 30 * k), TINTA, round(6 * k), 'mt')
+        ocupado.append((x - raio, y - raio, x + raio, y + raio))
+        nomes.append((texto, fonte('lugar', 30 * k), x, y, raio))
+    return ocupado
 
 
 def desenhar_mundo():

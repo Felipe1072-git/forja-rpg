@@ -12,6 +12,8 @@ outros, em MARCAS).
 """
 import math
 from pathlib import Path
+
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 from mapa import PASTA, FONTES, centro, cantos, SANGUE
@@ -101,6 +103,43 @@ def contorno(d, grupo, cor, largura):
 
 OCUPADO = []  # caixas dos nomes já escritos no mapa atual
 
+# Onde o nome de um ponto pode ir: âncora do texto, direção a partir do ponto e preferência (menor = melhor)
+EM_VOLTA = [('mt', 0, 1, 0), ('mb', 0, -1, .04), ('lm', 1, 0, .08), ('rm', -1, 0, .08),
+            ('lt', .75, .75, .12), ('rt', -.75, .75, .12), ('lb', .75, -.75, .16), ('rb', -.75, -.75, .16)]
+
+
+def _fracao(mascara, b):
+    """Fração da caixa b em que a máscara (array numpy de 0 e 1) vale 1; o que sai da imagem conta como 0."""
+    h, w = mascara.shape
+    x0, y0, x1, y1 = (int(v) for v in b)
+    area = max(1, (x1 - x0) * (y1 - y0))
+    a, c, e, f = max(x0, 0), max(y0, 0), min(x1, w), min(y1, h)
+    if a >= e or c >= f:
+        return 0
+    return float(mascara[c:f, a:e].sum()) / area
+
+
+def _sobra(a, b):
+    """Quanto da caixa a fica embaixo da caixa b (fração da área de a)."""
+    x = min(a[2], b[2]) - max(a[0], b[0])
+    y = min(a[3], b[3]) - max(a[1], b[1])
+    return 0 if x <= 0 or y <= 0 else x * y / max(1, (a[2] - a[0]) * (a[3] - a[1]))
+
+
+def lugar_do_nome(d, texto, fonte, x, y, raio, tinta, ocupado, dentro, contorno=0):
+    """O nome de um ponto no lado em que cobre menos desenho, sem bater em outro nome ou ponto nem sair do
+    recorte. tinta e dentro: arrays numpy (1 = desenho; 1 = dentro do recorte). Devolve (âncora, xy, caixa)."""
+    melhor = None
+    for ancora, ux, uy, preferencia in EM_VOLTA:
+        xy = (x + ux * raio, y + uy * raio)
+        b = d.textbbox(xy, texto, font=fonte, anchor=ancora, stroke_width=contorno)
+        custo = (preferencia + 3 * _fracao(tinta, b) + 20 * sum(_sobra(b, o) for o in ocupado)
+                 + 20 * (1 - _fracao(dentro, b)))
+        if melhor is None or custo < melhor[0]:
+            melhor = (custo, ancora, xy, b)
+    ocupado.append(melhor[3])
+    return melhor[1:]
+
 
 def rotulo(d, texto, x, y, fonte, cor, k, caixa):
     """Nome com contorno branco, empurrado para dentro do recorte se passar da borda."""
@@ -137,7 +176,7 @@ def seta(d, mascara, lugar, alvo, nome, fonte, k, caixa):
     largura = d.textlength(texto, font=fonte)
     tx = x - ux * (70 * k + abs(ux) * largura / 2)
     ty = y - uy * (70 * k + abs(uy) * 22 * k) - 20 * k
-    rotulo(d, texto, tx, ty, fonte, TINTA, k, caixa)
+    return texto, tx, ty   # o nome vai depois dos pontos, para não cobrir nenhum
 
 
 def gerar(arquivo, lugar, regiao, base):
@@ -168,22 +207,34 @@ def gerar(arquivo, lugar, regiao, base):
     contorno(d, recorte_hex, TINTA, round(5 * k))
 
     fonte = ImageFont.truetype(FONTES['lugar'][0], round(34 * k))
-    for h, nome in REFERENCIAS.items():
-        if h not in recorte_hex:
-            seta(d, mascara, lugar, h, nome, fonte, k, caixa)
-    for h, nome in MARCAS.items():  # os vizinhos, em tinta
-        if h in recorte_hex and h != lugar:
-            x, y = ponto(h)
-            r = 13 * k
-            d.ellipse([x - r, y - r, x + r, y + r], fill='white', outline=TINTA, width=round(6 * k))
-            rotulo(d, nome, x, y + 20 * k, fonte, TINTA, k, caixa)
+    nomes_de_setas = [seta(d, mascara, lugar, h, nome, fonte, k, caixa)
+                      for h, nome in REFERENCIAS.items() if h not in recorte_hex]
+    vizinhos = [h for h in MARCAS if h in recorte_hex and h != lugar]
+    for h in vizinhos:  # os vizinhos, em tinta
+        x, y = ponto(h)
+        r = 13 * k
+        d.ellipse([x - r, y - r, x + r, y + r], fill='white', outline=TINTA, width=round(6 * k))
+        OCUPADO.append((x - r, y - r, x + r, y + r))
     x, y = ponto(lugar)  # o lugar, em vermelho
     r1, r2 = 26 * k, 9 * k
     d.ellipse([x - r1, y - r1, x + r1, y + r1], fill=SANGUE, outline='white', width=round(7 * k))
     d.ellipse([x - r2, y - r2, x + r2, y + r2], fill='white')
+    OCUPADO.append((x - r1, y - r1, x + r1, y + r1))
+
+    # os nomes: cada um no lado do ponto que cobre menos desenho
+    tinta = (np.asarray(im.convert('L')) < 140).astype(np.uint8)
+    dentro = (np.asarray(mascara) > 0).astype(np.uint8)
     nome = MARCAS.get(lugar)
     if nome:
-        rotulo(d, nome, x, y + 32 * k, ImageFont.truetype(FONTES['lugar'][0], round(40 * k)), SANGUE, k, caixa)
+        f = ImageFont.truetype(FONTES['lugar'][0], round(40 * k))
+        ancora, xy, _ = lugar_do_nome(d, nome, f, x, y, r1 + 8 * k, tinta, OCUPADO, dentro, round(7 * k))
+        d.text(xy, nome, font=f, fill=SANGUE, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
+    for h in vizinhos:
+        x, y = ponto(h)
+        ancora, xy, _ = lugar_do_nome(d, MARCAS[h], fonte, x, y, 13 * k + 7 * k, tinta, OCUPADO, dentro, round(7 * k))
+        d.text(xy, MARCAS[h], font=fonte, fill=TINTA, anchor=ancora, stroke_width=round(7 * k), stroke_fill='white')
+    for texto, tx, ty in nomes_de_setas:
+        rotulo(d, texto, tx, ty, fonte, TINTA, k, caixa)
 
     x0, y0, x1, y1 = caixa
     im = im.crop((x0 - 6, y0 - 6, x1 + 6, y1 + 6)).convert('RGB')

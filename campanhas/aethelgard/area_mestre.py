@@ -53,7 +53,7 @@ MKDOCS = RAIZ / 'mkdocs.yml'
 EXTRAS = {
     'A Teia Desenhada': [],
     'O Relógio do Fim': [],
-    'O Império de Aldmere': ['O mapa com as regiões fica em Os Continentes.', ''],
+    'O Império de Aldmere': [],   # preenchida por mapas_do_mundo()
     'Como a Região Funciona': [],
     'A Treva: o Mapa': ['Toque no mapa para ampliar.', '',
                         '![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, '
@@ -76,6 +76,10 @@ def mapas_do_mundo():
         titulo = f'{nome}, {epiteto}' if epiteto else nome
         linhas += [f'## {titulo}', '', f'![Mapa de {nome}](mundo/{arquivo}.webp)', '']
     EXTRAS['Os Continentes'] = linhas + ['## Sobre os Mapas', '']
+    EXTRAS['O Império de Aldmere'] = [
+        'Toque no mapa para ampliar.', '',
+        '![O Império de Aldmere: as nove regiões, a capital Valcorte e os lugares de Drayone, '
+        'marcada de vermelho no meio](mundo/aldmere.webp)', '']
 
 
 mapas_do_mundo()
