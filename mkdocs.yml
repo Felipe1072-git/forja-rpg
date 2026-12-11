@@ -169,36 +169,48 @@ nav:
       - A Cidade Perdida: campanhas/cidade-perdida.md
   - Área do Mestre:
     - area-mestre/index.md
-    - Campanha:
-      - Notas da Campanha: area-mestre/notas-da-campanha.md
-      - "Sessão 1: O Sino da Capela": area-mestre/sessao-1-o-sino-da-capela.md
-      - De Java a Torre Vermelha: area-mestre/de-java-a-torre-vermelha.md
-      - A Mãe dos Morros: area-mestre/a-mae-dos-morros.md
-      - A Mina da Treva: area-mestre/a-mina-da-treva.md
-      - "Torre Vermelha: a Vila": area-mestre/torre-vermelha-a-vila.md
-      - Quem É Quem em Torre Vermelha: area-mestre/quem-e-quem-em-torre-vermelha.md
-      - Bestiário: area-mestre/bestiario.md
-    - Cidadela Escarlate:
-      - A Cidadela Escarlate: area-mestre/a-cidadela-escarlate.md
-      - Miniaturas da Cidadela: area-mestre/miniaturas-da-cidadela.md
-    - Mundo:
-      - A Teia Desenhada: area-mestre/a-teia-desenhada.md
-      - Personagens: area-mestre/quem/index.md
-      - O Relógio do Fim: area-mestre/o-relogio-do-fim.md
-      - O Império de Aldmere: area-mestre/o-imperio-de-aldmere.md
-      - Como a Região Funciona: area-mestre/como-a-regiao-funciona.md
-      - Java: area-mestre/java.md
-      - Torre Vermelha: area-mestre/torre-vermelha.md
-      - O Reino Élfico: area-mestre/o-reino-elfico.md
-      - A Corte das Fadas: area-mestre/a-corte-das-fadas.md
-      - A Fortaleza Anã: area-mestre/a-fortaleza-ana.md
-      - A Torre da Ilha: area-mestre/a-torre-da-ilha.md
-      - A Grande Fenda: area-mestre/a-grande-fenda.md
-      - A Cidade Perdida: area-mestre/a-cidade-perdida.md
-      - A Terra Morta: area-mestre/a-terra-morta.md
-      - Os Drows da Treva: area-mestre/os-drows-da-treva.md
-      - As Colinas da Horda: area-mestre/as-colinas-da-horda.md
-      - A Colina Mansa: area-mestre/a-colina-mansa.md
-      - "A Treva: o Mapa": area-mestre/a-treva-o-mapa.md
-      - "O Mundo: o Mapa": area-mestre/o-mundo-o-mapa.md
-      - "Os Continentes": area-mestre/os-continentes.md
+    - "Na Mesa":
+      - area-mestre/mesa/index.md
+      - "Notas da Campanha": area-mestre/mesa/notas-da-campanha.md
+      - "Sessão 1: O Sino da Capela": area-mestre/mesa/sessao-1-o-sino-da-capela.md
+      - "De Java a Torre Vermelha": area-mestre/mesa/de-java-a-torre-vermelha.md
+      - "A Mãe dos Morros": area-mestre/mesa/a-mae-dos-morros.md
+      - "A Mina da Treva": area-mestre/mesa/a-mina-da-treva.md
+      - "Torre Vermelha: a Vila": area-mestre/mesa/torre-vermelha-a-vila.md
+      - "Quem É Quem em Torre Vermelha": area-mestre/mesa/quem-e-quem-em-torre-vermelha.md
+      - "Bestiário": area-mestre/mesa/bestiario.md
+      - "Cidadela Escarlate":
+        - "A Cidadela Escarlate": area-mestre/mesa/a-cidadela-escarlate.md
+        - "Miniaturas da Cidadela": area-mestre/mesa/miniaturas-da-cidadela.md
+    - "Aethelgard":
+      - area-mestre/aethelgard/index.md
+      - "Aldmere, O Império":
+        - area-mestre/aethelgard/aldmere/index.md
+        - "Drayone":
+          - area-mestre/aethelgard/aldmere/drayone/index.md
+          - "Java": area-mestre/aethelgard/aldmere/drayone/java.md
+          - "Torre Vermelha": area-mestre/aethelgard/aldmere/drayone/torre-vermelha.md
+          - "O Reino Élfico": area-mestre/aethelgard/aldmere/drayone/o-reino-elfico.md
+          - "A Corte das Fadas": area-mestre/aethelgard/aldmere/drayone/a-corte-das-fadas.md
+          - "A Fortaleza Anã": area-mestre/aethelgard/aldmere/drayone/a-fortaleza-ana.md
+          - "A Torre da Ilha": area-mestre/aethelgard/aldmere/drayone/a-torre-da-ilha.md
+          - "A Grande Fenda": area-mestre/aethelgard/aldmere/drayone/a-grande-fenda.md
+          - "A Cidade Perdida": area-mestre/aethelgard/aldmere/drayone/a-cidade-perdida.md
+          - "A Terra Morta": area-mestre/aethelgard/aldmere/drayone/a-terra-morta.md
+          - "As Colinas da Horda": area-mestre/aethelgard/aldmere/drayone/as-colinas-da-horda.md
+          - "A Colina Mansa": area-mestre/aethelgard/aldmere/drayone/a-colina-mansa.md
+          - "A Treva":
+            - area-mestre/aethelgard/aldmere/drayone/a-treva/index.md
+            - "Os Drows da Treva": area-mestre/aethelgard/aldmere/drayone/a-treva/os-drows-da-treva.md
+          - "Como a Região Funciona": area-mestre/aethelgard/aldmere/drayone/como-a-regiao-funciona.md
+          - "O Relógio do Fim": area-mestre/aethelgard/aldmere/drayone/o-relogio-do-fim.md
+      - "Sylmareth, As Terras Velhas": area-mestre/aethelgard/sylmareth.md
+      - "Ophidra, O Império Afogado": area-mestre/aethelgard/ophidra.md
+    - "Personagens":
+      - area-mestre/quem/index.md
+      - "A Teia": area-mestre/a-teia.md
+    - "Oficina do Mestre":
+      - area-mestre/oficina/index.md
+      - "Como Preencher": area-mestre/oficina/como-preencher.md
+      - "Mistura de Ideias": area-mestre/oficina/mistura-de-ideias.md
+      - "Os Mapas": area-mestre/oficina/os-mapas.md

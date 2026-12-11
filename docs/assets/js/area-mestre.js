@@ -78,7 +78,7 @@
       nota.appendChild(document.createElement('p')).textContent = p.texto;
       if (p.pagina) {
         const ir = nota.appendChild(document.createElement('p')).appendChild(document.createElement('a'));
-        ir.href = `../${p.pagina}`;
+        ir.href = p.pagina;   // o link já vem pronto, relativo à página da Teia
         ir.className = 'fj-teia-ir';
         ir.textContent = `Abrir a página de ${p.nome} →`;
       }
@@ -254,7 +254,7 @@
         d: arco(25, 25, 22, 0, -Math.PI / 2 + i * Math.PI / 2 + 0.06, -Math.PI / 2 + (i + 1) * Math.PI / 2 - 0.06)
       })));
       const titulo = topo.appendChild(document.createElement('a'));
-      titulo.href = `../${l.parte}/`;
+      titulo.href = l.href || `../${l.parte}/`;
       titulo.textContent = l.nome;
       const lista = art.appendChild(document.createElement('ol'));
       const itens = l.passos.map((passo, i) => {
@@ -832,7 +832,7 @@
         rolo.appendChild(caixa);
         caixa.appendChild(tab);
       });
-      raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre):not(.fj-arte-mapa)').forEach(img => {
+      raiz.querySelectorAll('.fj-area-conteudo img:not(.fj-retrato-mestre):not(.fj-arte-mapa):not(.fj-wiki-grade img):not(.fj-wiki-quem img)').forEach(img => {
         const caixa = document.createElement('button');
         caixa.type = 'button';
         caixa.className = 'fj-zoom';

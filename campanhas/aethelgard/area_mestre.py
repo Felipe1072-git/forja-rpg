@@ -1,29 +1,28 @@
-"""Área do Mestre do site: o mundo de Aethelgard em páginas, sem senha.
+"""Área do Mestre do site: o mundo de Aethelgard como uma wiki, sem senha.
 
 O conteúdo é o próprio `mundo-mestre.md` (ignorado pelo git, como toda nota
-`*-mestre.md`). O script divide o arquivo em páginas:
+`*-mestre.md`). A ARVORE, logo abaixo, diz em que página cada seção ## do mundo
+entra, do mundo para o continente, a região e o lugar:
 
-- Início (`docs/area-mestre/index.md`): a introdução, Os Lugares (com links),
-  A Teia, a Mistura de Ideias e Como Preencher;
-- uma página para cada lugar numerado (`## N. Nome`);
-- uma página para "A Teia Desenhada": as tabelas Personagens e Fios viram um
-  desenho interativo (o navegador desenha; veja `separar_teia`);
-- uma página para "O Relógio do Fim" (todos os passos de Agora juntos);
-- uma página para "A Treva: o Mapa", com o mapa da Treva (`mapa-treva.png`);
-- "O Mundo: o Mapa" (Aethelgard inteira) e "Os Continentes" (um mapa por continente), feitos por `mundo.py` (`mundo/*.webp`);
-- uma página para cada material de mesa da lista MATERIAL (notas da campanha,
-  viagem, vila, ganchos, bestiário, Cidadela Escarlate), com o PDF de impressão
-  para baixar, quando houver. Os nomes dos jogadores
-  (`fichas/personalizadas/jogadores.json`) viram os nomes dos personagens.
+- Início: a introdução e cartões para as partes da área;
+- Na Mesa: o material de mesa da lista MATERIAL (notas, sessões, viagem, vila,
+  bestiário, Cidadela Escarlate), cada um com o PDF para baixar, quando houver;
+  os nomes dos jogadores (`fichas/personalizadas/jogadores.json`) viram os nomes
+  dos personagens;
+- Aethelgard > Aldmere > Drayone > cada lugar numerado (`## N. Nome`), a Treva, o
+  Relógio do Fim; cada página com o mapa dela (`mundo/*.webp` de `mundo.py`,
+  `regioes/*.webp` de `regioes.py`, `mapa-treva.png`) e cartões para as de baixo;
+- Personagens: a galeria (uma página por personagem da Teia, em quem/) e A Teia;
+- Oficina do Mestre: como preencher, mistura de ideias e como os mapas são feitos.
 
 Cada parte vira HTML, com as imagens embutidas, e vai para
 `docs/assets/data/mestre/<parte>.json` (em base64, sem cifra: a área não tem
 mais senha, decisão do autor em 11/12/2026). As páginas em `docs/area-mestre/`
 são quase vazias; o navegador lê o JSON e monta o conteúdo
-(`docs/assets/js/area-mestre.js`).
+(`docs/assets/js/area-mestre.js`). O menu da Área do Mestre no `mkdocs.yml` é
+reescrito a partir da ARVORE: página nova entra só na ARVORE.
 
-Rode de novo sempre que mudar o mundo ou o mapa. Lugar novo pede também uma
-linha no `nav` do `mkdocs.yml`; o script avisa.
+Rode de novo sempre que mudar o mundo ou o mapa.
 
 Uso:
     python campanhas/aethelgard/area_mestre.py
@@ -49,42 +48,64 @@ PAGINAS = RAIZ / 'docs' / 'area-mestre'
 DADOS = RAIZ / 'docs' / 'assets' / 'data' / 'mestre'
 MKDOCS = RAIZ / 'mkdocs.yml'
 
-# Seções sem número que ganham página própria, e o que entra no começo delas.
-EXTRAS = {
-    'A Teia Desenhada': [],
-    'O Relógio do Fim': [],
-    'O Império de Aldmere': [],   # preenchida por mapas_do_mundo()
-    'Como a Região Funciona': [],
-    'A Treva: o Mapa': ['Toque no mapa para ampliar.', '',
-                        '![Mapa da Treva: cavernas sob a região, com o Mar Sem Sol no centro, '
-                        'a Cidade-Teia dos drows e a Garganta ao sul, e o lago da superfície '
-                        'em tracejado azul](mapa-treva.png)', ''],
-    'O Mundo: o Mapa': [],   # preenchidas por mapas_do_mundo()
-    'Os Continentes': [],
-}
+DRAYONE_P = 'aethelgard/aldmere/drayone/'
 
 
-def mapas_do_mundo():
-    """O começo das páginas do mundo (mundo.py): Aethelgard inteira, e um mapa por continente."""
-    from mundo import CONTINENTES, DRAYONE, MUNDO_NOME
-    EXTRAS['O Mundo: o Mapa'] = [
-        'Toque no mapa para ampliar. Os mapas de cada continente, maiores, ficam em Os Continentes.', '',
-        f'![{MUNDO_NOME}: os três continentes na mesma grade, com {DRAYONE[2].title()} marcada de vermelho]'
-        '(mundo/mundo.webp)', '']
-    linhas = ['Toque num mapa para ampliar.', '']
-    for arquivo, ((nome, epiteto), _) in CONTINENTES.items():
-        titulo = f'{nome}, {epiteto}' if epiteto else nome
-        linhas += [f'## {titulo}', '', f'![Mapa de {nome}](mundo/{arquivo}.webp)', '']
-    EXTRAS['Os Continentes'] = linhas + ['## Sobre os Mapas', '']
-    EXTRAS['O Império de Aldmere'] = [
-        'Toque no mapa para ampliar.', '',
-        '![O Império de Aldmere: as nove regiões, a capital Valcorte e os lugares de Drayone, '
-        'marcada de vermelho no meio](mundo/aldmere.webp)', '']
+def pag(titulo, pagina, secoes=(), filhos=(), **extra):
+    """Uma página da árvore. secoes: títulos ## do mundo-mestre.md, na ordem; a primeira abre a página
+    sem título, as outras ganham o ## delas (ou (título, outro título) para trocar o ## na página)."""
+    return dict(titulo=titulo, pagina=pagina, secoes=list(secoes), filhos=list(filhos), **extra)
 
 
-mapas_do_mundo()
-# Ordem das seções na página Início (as outras vêm depois, na ordem do arquivo).
-ORDEM_INICIO = ['Os Lugares', 'A Teia', 'Mistura de Ideias']
+# A árvore da Área do Mestre, como uma wiki: do mundo para a região, da região para o lugar.
+# O menu do mkdocs.yml (seção Área do Mestre) é escrito a partir daqui; mude só aqui.
+# pagina: caminho a partir de docs/area-mestre/, sem .md (".../index" é a página da seção).
+# mapa: imagem (de campanhas/aethelgard/) no alto da página e no cartão dela.
+# cartoes: título dos cartões das páginas de baixo; cartoes_no_fim: depois de todo o texto.
+# quem: a página ganha "Quem Aparece Aqui" com os retratos de quem ela cita.
+# Nos filhos, 'LUGARES' são os lugares numerados (## N. Nome) que não estão em outro canto, e um
+# texto solto é o nome de um lugar numerado.
+ARVORE = [
+    pag('Na Mesa', 'mesa/index', especial='mesa',
+        intro='O que se usa na sessão, com o PDF de impressão para baixar quando houver.'),
+    pag('Aethelgard', 'aethelgard/index', ['Aethelgard'], mapa='mundo/mundo.webp', cartoes='Os Continentes',
+        filhos=[
+            pag('O Império de Aldmere', 'aethelgard/aldmere/index', ['O Império de Aldmere'],
+                menu='Aldmere, O Império', mapa='mundo/aldmere.webp', quem=True,
+                cartoes='Por Dentro do Império', cartoes_no_fim=True, filhos=[
+                    pag('Drayone', DRAYONE_P + 'index', ['Drayone', ('Os Lugares', 'Hexágonos e Distâncias')],
+                        mapa='mundo/drayone.webp', cartoes='Os Lugares', filhos=[
+                            'LUGARES',
+                            pag('A Treva', DRAYONE_P + 'a-treva/index', ['A Treva'], mapa='mapa-treva.png',
+                                quem=True, cartoes='Na Treva', filhos=['Os Drows da Treva'],
+                                frase='O subterrâneo embaixo de Drayone: drows, anões cinzentos, '
+                                      'devoradores de mente e um mar sem sol.'),
+                            pag('Como a Região Funciona', DRAYONE_P + 'como-a-regiao-funciona',
+                                ['Como a Região Funciona'], quem=True),
+                            pag('O Relógio do Fim', DRAYONE_P + 'o-relogio-do-fim', ['O Relógio do Fim']),
+                        ]),
+                ]),
+            pag('Sylmareth, As Terras Velhas', 'aethelgard/sylmareth', ['Sylmareth, As Terras Velhas'],
+                mapa='mundo/sylmareth.webp'),
+            pag('Ophidra, O Império Afogado', 'aethelgard/ophidra', ['Ophidra, O Império Afogado'],
+                mapa='mundo/ophidra.webp'),
+        ]),
+    pag('Personagens', 'quem/index', especial='personagens',
+        frase='Todo mundo da Teia, com retrato, resumo e onde aparece.', filhos=[
+            pag('A Teia', 'a-teia', ['A Teia Desenhada', ('A Teia', 'Quem Quer o Quê')],
+                frase='Quem quer o quê de quem, num desenho que se toca.'),
+        ]),
+    pag('Oficina do Mestre', 'oficina/index',
+        intro='Para escrever o mundo: como preencher um lugar, o que fazer quando travar e como os mapas são feitos.',
+        filhos=[
+            pag('Como Preencher', 'oficina/como-preencher', ['Como Preencher']),
+            pag('Mistura de Ideias', 'oficina/mistura-de-ideias', ['Mistura de Ideias']),
+            pag('Os Mapas', 'oficina/os-mapas', ['Os Mapas']),
+        ]),
+]
+LUGARES_PRIMEIRO = ['Java', 'Torre Vermelha']   # a casa do grupo abre a lista; os outros, pelo número
+# Cartões da página Início, pelo título da página
+ATALHOS = ['Na Mesa', 'Aethelgard', 'Drayone', 'Personagens', 'A Teia', 'O Relógio do Fim', 'Oficina do Mestre']
 
 # Calendário de Aethelgard e o mês da marca 1 do Relógio do Fim (sugestão: November de 248)
 MESES = ['Janvar', 'Fevrar', 'Marcion', 'Abrel', 'Maiel', 'Junar', 'Julvar', 'Agoston', 'Setember',
@@ -93,21 +114,26 @@ INICIO_RELOGIO = {'mes': 10, 'ano': 248}
 
 CAMPANHAS = AQUI.parent
 JOGADORES = RAIZ / 'fichas' / 'personalizadas' / 'jogadores.json'
-# Material de mesa: (grupo, título da página, nota em campanhas/, PDF em campanhas/ ou None).
-# A página ganha o slug do título; o PDF vai junto, para baixar.
+# Material de mesa: (grupo, título da página, nota em campanhas/, PDF em campanhas/ ou None, lugares).
+# A página fica em mesa/<slug do título>, com o PDF para baixar; os lugares (títulos de páginas do
+# mundo) ganham um link para ela, e ela um link para eles.
 MATERIAL = [
-    ('Campanha', 'Notas da Campanha', 'aethelgard-mestre.md', None),
-    ('Campanha', 'Sessão 1: O Sino da Capela', 'o-sino-da-capela-mestre.md', 'o-sino-da-capela-v4-mestre.pdf'),
+    ('Campanha', 'Notas da Campanha', 'aethelgard-mestre.md', None, ()),
+    ('Campanha', 'Sessão 1: O Sino da Capela', 'o-sino-da-capela-mestre.md', 'o-sino-da-capela-v4-mestre.pdf',
+     ('Java',)),
     ('Campanha', 'De Java a Torre Vermelha', 'aethelgard/viagem-torre-vermelha-mestre.md',
-     'aethelgard/pdf/viagem-torre-vermelha.pdf'),
-    ('Campanha', 'A Mãe dos Morros', 'aethelgard/mae-dos-morros-mestre.md', 'aethelgard/pdf/mae-dos-morros.pdf'),
-    ('Campanha', 'A Mina da Treva', 'aethelgard/mina-da-treva-mestre.md', 'aethelgard/pdf/mina-da-treva.pdf'),
-    ('Campanha', 'Torre Vermelha: a Vila', 'aethelgard/torre-vermelha-mestre.md', 'aethelgard/pdf/torre-vermelha.pdf'),
+     'aethelgard/pdf/viagem-torre-vermelha.pdf', ('Java', 'Torre Vermelha')),
+    ('Campanha', 'A Mãe dos Morros', 'aethelgard/mae-dos-morros-mestre.md', 'aethelgard/pdf/mae-dos-morros.pdf',
+     ('Torre Vermelha',)),
+    ('Campanha', 'A Mina da Treva', 'aethelgard/mina-da-treva-mestre.md', 'aethelgard/pdf/mina-da-treva.pdf',
+     ('A Treva', 'Os Drows da Treva')),
+    ('Campanha', 'Torre Vermelha: a Vila', 'aethelgard/torre-vermelha-mestre.md', 'aethelgard/pdf/torre-vermelha.pdf',
+     ('Torre Vermelha',)),
     ('Campanha', 'Quem É Quem em Torre Vermelha', 'aethelgard/torre-vermelha-npcs.md',
-     'aethelgard/pdf/torre-vermelha-npcs.pdf'),
-    ('Campanha', 'Bestiário', 'bestiario-mestre.md', None),
-    ('Cidadela Escarlate', 'A Cidadela Escarlate', 'cidadela-escarlate-mestre.md', None),
-    ('Cidadela Escarlate', 'Miniaturas da Cidadela', 'cidadela-escarlate-miniaturas-mestre.md', None),
+     'aethelgard/pdf/torre-vermelha-npcs.pdf', ('Torre Vermelha',)),
+    ('Campanha', 'Bestiário', 'bestiario-mestre.md', None, ()),
+    ('Cidadela Escarlate', 'A Cidadela Escarlate', 'cidadela-escarlate-mestre.md', None, ('Torre Vermelha',)),
+    ('Cidadela Escarlate', 'Miniaturas da Cidadela', 'cidadela-escarlate-miniaturas-mestre.md', None, ()),
 ]
 
 
@@ -195,61 +221,208 @@ def dividir():
     return intro, secoes
 
 
-def montar():
-    """Devolve as partes: [(parte, título da página, markdown)], com o Início primeiro."""
-    intro, secoes = dividir()
-    lugares = {}   # número da tabela -> (título, parte)
-    paginas, inicio, agora = [], [], []
-    for titulo, corpo in secoes:
-        m = re.match(r'(\d+)\.\s+(.*)', titulo)
-        if m:
-            nome = m.group(2)
-            lugares[m.group(1)] = (nome, slug(nome))
-            paginas.append((slug(nome), nome, '\n'.join(corpo)))
-            passos = passos_agora(corpo)
-            if passos:
-                agora.append({'nome': nome, 'parte': slug(nome), 'passos': passos})
-        elif titulo in EXTRAS:
-            paginas.append((slug(titulo), titulo, '\n'.join(EXTRAS[titulo] + corpo)))
-        else:
-            inicio.append((titulo, corpo))
-    titulos = {nome: parte for nome, parte in lugares.values()}
+def caminho_de(pagina):
+    """'aethelgard/index' -> 'aethelgard/'; 'mesa/bestiario' -> 'mesa/bestiario/'; 'index' -> ''."""
+    if pagina == 'index':
+        return ''
+    return pagina[:-len('index')] if pagina.endswith('/index') else pagina + '/'
 
-    def ligar(texto, base):
-        # "(veja A Grande Fenda)" vira link para a página do lugar
+
+def frase(md):
+    """A linha do cartão: o **Numa frase.** da página ou, sem ele, a primeira frase do texto."""
+    m = re.search(r'^\*\*Numa frase\.\*\*\s*(.+)$', md, re.M)
+    if m:
+        texto = m.group(1)
+    else:
+        texto = next((l for l in md.split('\n') if l.strip() and not re.match(r'\s*[|!#<\-0-9]', l)
+                      and 'Toque no mapa' not in l), '')
+        texto = re.sub(r'^\*\*[^*]+\*\*\s*', '', texto.strip())
+        texto = re.split(r'(?<=[.!?])\s', texto, maxsplit=1)[0]
+    texto = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', texto)
+    return re.sub(r'[*_`]', '', texto).strip()
+
+
+def miniatura_mapa(arquivo, px=520):
+    """Mapa encolhido para o cartão, como data URI WebP."""
+    im = Image.open(AQUI / arquivo).convert('RGB')
+    im.thumbnail((px, px))
+    buf = io.BytesIO()
+    im.save(buf, 'WEBP', quality=74, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+
+
+def cartoes_html(alvos, de):
+    """Cartões no visual da galeria de classes: mapa (se houver), nome e a frase da página."""
+    h = '<div class="fj-classes fj-wiki-grade">\n'
+    for n in alvos:
+        arte = (f'<span class="fj-classe-arte fj-wiki-arte" aria-hidden="true">'
+                f'<img src="{miniatura_mapa(n["mapa_cartao"])}" alt="" loading="lazy" decoding="async"></span>'
+                if n.get('mapa_cartao') else '')
+        h += (f'<a class="fj-classe fj-wiki-cartao{"" if arte else " fj-wiki-sem-arte"}" '
+              f'href="{relativo(de, n["caminho"])}">{arte}'
+              f'<span class="fj-classe-nome">{escape(n.get("menu", n["titulo"]))}</span>'
+              f'<span class="fj-classe-info">{escape(n.get("frase", ""))}</span></a>\n')
+    return h + '</div>\n'
+
+
+def montar():
+    """Devolve (partes, menu): as páginas [{parte, titulo, pagina, caminho, md, ...}] e a árvore pronta
+    para o nav. Cada seção do mundo vai para a página que a ARVORE manda; as que sobram, para o Início."""
+    intro, secoes = dividir()
+    corpo = {t: '\n'.join(c) for t, c in secoes}
+    numerados = {}   # nome do lugar -> (número, título da seção)
+    for t, _ in secoes:
+        m = re.match(r'(\d+)\.\s+(.*)', t)
+        if m:
+            numerados[m.group(2)] = (int(m.group(1)), t)
+    citados = set()
+
+    def citar(filhos):
+        for f in filhos:
+            if isinstance(f, str) and f != 'LUGARES':
+                citados.add(f)
+            elif isinstance(f, dict):
+                citar(f['filhos'])
+    citar(ARVORE)
+
+    def lugar(nome, pasta):
+        n, t = numerados[nome]
+        return pag(nome, pasta + slug(nome), [t], quem=True, numero=n, lugar=True,
+                   mapa_cartao=f'regioes/{slug(nome)}.webp' if (AQUI / 'regioes' / f'{slug(nome)}.webp').exists()
+                   else None)
+
+    def resolver(no):
+        pasta = no['pagina'].rsplit('/', 1)[0] + '/' if '/' in no['pagina'] else ''
+        filhos = []
+        for f in no['filhos']:
+            if f == 'LUGARES':
+                livres = [nome for nome in numerados if nome not in citados]
+                livres.sort(key=lambda nome: (LUGARES_PRIMEIRO.index(nome) if nome in LUGARES_PRIMEIRO
+                                              else len(LUGARES_PRIMEIRO), numerados[nome][0]))
+                filhos += [lugar(nome, pasta) for nome in livres]
+            elif isinstance(f, str):
+                filhos.append(lugar(f, pasta))
+            else:
+                filhos.append(f)
+        no['filhos'] = [resolver(f) for f in filhos]
+        no['caminho'] = caminho_de(no['pagina'])
+        no['parte'] = {'personagens': 'personagens', 'mesa': 'na-mesa'}.get(no.get('especial'), slug(no['titulo']))
+        no.setdefault('mapa_cartao', no.get('mapa'))
+        primeira = no['secoes'][0] if no['secoes'] else None
+        primeira = primeira[0] if isinstance(primeira, tuple) else primeira
+        no['frase'] = no.get('frase') or (frase(corpo.get(primeira, '')) if primeira else no.get('intro', ''))
+        return no
+
+    arvore = [resolver(dict(n, filhos=list(n['filhos']))) for n in ARVORE]
+    todas = []
+
+    def andar(nos):
+        for n in nos:
+            todas.append(n)
+            andar(n['filhos'])
+    andar(arvore)
+    por_titulo = {n['titulo']: n for n in todas}
+    usadas = {(s[0] if isinstance(s, tuple) else s) for n in todas for s in n['secoes']}
+    sobras = [(t, c) for t, c in secoes if t not in usadas]
+    for t, _ in sobras:
+        print(f'Área do Mestre: a seção "{t}" não está na ARVORE; foi para o Início')
+
+    # material de mesa: mesa/<slug>, com os lugares dele
+    material = []
+    for grupo, titulo, arquivo, pdf, onde in MATERIAL:
+        m = pag(titulo, f'mesa/{slug(titulo)}', grupo=grupo, arquivo=arquivo, pdf=pdf, onde=onde, material=True)
+        m.update(caminho=caminho_de(m['pagina']), parte=slug(titulo))
+        material.append(m)
+        for nome in onde:
+            if nome not in por_titulo:
+                print(f'MATERIAL: "{titulo}" cita o lugar "{nome}", que não tem página')
+
+    def ligar(texto, de):
+        # "(veja A Grande Fenda)" vira link para a página
         def troca(m):
-            alvo = titulos.get(m.group(1))
-            return f'(veja [{m.group(1)}]({base}{alvo}/))' if alvo else m.group(0)
+            alvo = por_titulo.get(m.group(1))
+            return f'(veja [{m.group(1)}]({relativo(de, alvo["caminho"])}))' if alvo else m.group(0)
         return re.sub(r'\(veja ([^)]+)\)', troca, texto)
 
-    def linha_lugar(linha):
+    por_numero = {str(n): por_titulo[nome] for nome, (n, _) in numerados.items() if nome in por_titulo}
+
+    def linha_lugar(linha, de):
         m = re.match(r'\| (\d+) \| ([^|]+?) \|(.*)', linha)
-        if m and m.group(1) in lugares:
-            return f'| {m.group(1)} | [{m.group(2)}]({lugares[m.group(1)][1]}/) |{m.group(3)}'
+        if m and m.group(1) in por_numero:
+            return f'| {m.group(1)} | [{m.group(2)}]({relativo(de, por_numero[m.group(1)]["caminho"])}) |{m.group(3)}'
         return linha
 
-    inicio.sort(key=lambda s: ORDEM_INICIO.index(s[0]) if s[0] in ORDEM_INICIO else len(ORDEM_INICIO))
-    md_inicio = '\n'.join(intro)
-    # Material de Mesa logo depois da introdução: o que se usa na sessão
-    md_inicio += '\n\n## Material de Mesa\n'
-    grupo = None
-    for g, titulo, _, pdf in MATERIAL:
-        if g != grupo:
-            md_inicio += f'\n**{g}.**\n\n'
-            grupo = g
-        md_inicio += f'- [{titulo}]({slug(titulo)}/)' + (' (com PDF)' if pdf else '') + '\n'
-    for titulo, corpo in inicio:
-        md_inicio += f'\n\n## {titulo}\n' + '\n'.join(linha_lugar(l) for l in corpo)
-    partes = [{'parte': 'index', 'titulo': 'Área do Mestre', 'md': ligar(md_inicio, ''), 'base': AQUI}]
-    partes += [{'parte': p, 'titulo': t, 'md': ligar(md, '../'), 'base': AQUI} for p, t, md in paginas]
+    partes = []
+    agora = []   # os relógios dos lugares
+    for n in todas:
+        if n.get('especial') == 'personagens':
+            continue
+        md, teia, cartoes = [], None, None
+        if n.get('mapa'):
+            md += ['Toque no mapa para ampliar.', '', f'![Mapa de {n.get("menu", n["titulo"])}]({n["mapa"]})', '']
+        if n.get('intro'):
+            md += [n['intro'], '']
+        filhos = [f for f in n['filhos']]
+        if n.get('especial') == 'mesa':
+            grupo = None
+            for m in material:
+                if m['grupo'] != grupo:
+                    md += ['', f'**{m["grupo"]}.**', '']
+                    grupo = m['grupo']
+                onde = ', '.join(f'[{o}]({relativo(n["caminho"], por_titulo[o]["caminho"])})'
+                                 for o in m['onde'] if o in por_titulo)
+                md.append(f'- [{m["titulo"]}]({relativo(n["caminho"], m["caminho"])})'
+                          + (' (com PDF)' if m['pdf'] else '') + (f' · em {onde}' if onde else ''))
+            md.append('')
+        if filhos:
+            cartoes = cartoes_html(filhos, n['caminho'])
+        for i, s in enumerate(n['secoes']):
+            titulo_md, titulo_pag = s if isinstance(s, tuple) else (s, s)
+            texto = corpo[titulo_md]
+            if titulo_md == 'A Teia Desenhada':
+                texto, teia = separar_teia(texto)
+            if titulo_md == 'Os Lugares':
+                texto = '\n'.join(linha_lugar(l, n['caminho']) for l in texto.split('\n'))
+            if i == 1 and cartoes and not n.get('cartoes_no_fim'):
+                md += [f'## {n["cartoes"]}' if n.get('cartoes') else '', '', 'FJ-CARTOES', '']
+            md += ([f'## {titulo_pag}', ''] if i else []) + [texto, '']
+            if n.get('lugar'):
+                passos = passos_agora(texto.split('\n'))
+                if passos:
+                    agora.append({'nome': n['titulo'], 'parte': n['parte'], 'passos': passos,
+                                  'caminho': n['caminho']})
+        if cartoes and 'FJ-CARTOES' not in md:
+            md += [f'## {n["cartoes"]}' if n.get('cartoes') else '', '', 'FJ-CARTOES', '']
+        daqui = [m for m in material if n['titulo'] in m['onde']]
+        if daqui:
+            md += ['## Na Mesa', '']
+            md += [f'- [{m["titulo"]}]({relativo(n["caminho"], m["caminho"])})' + (' (com PDF)' if m['pdf'] else '')
+                   for m in daqui] + ['']
+        partes.append({'parte': n['parte'], 'titulo': n['titulo'], 'pagina': n['pagina'], 'caminho': n['caminho'],
+                       'md': ligar('\n'.join(md), n['caminho']), 'base': AQUI, 'teia': teia, 'cartoes': cartoes,
+                       'quem': n.get('quem')})
     for p in partes:
         if p['titulo'] == 'O Relógio do Fim':
+            for a in agora:
+                a['href'] = relativo(p['caminho'], a.pop('caminho'))
             p['md'], p['relogio'] = separar_relogio(p['md'], agora)
-    for _, titulo, arquivo, pdf in MATERIAL:
-        md, base = ler_material(arquivo)
-        partes.append({'parte': slug(titulo), 'titulo': titulo, 'md': md, 'base': base,
-                       'pdf': CAMPANHAS / pdf if pdf else None})
-    return partes
+
+    # o Início: a introdução, os atalhos e o que sobrou
+    md_inicio = '\n'.join(intro) + '\n\n## Por Onde Ir\n\nFJ-CARTOES\n'
+    for t, c in sobras:
+        md_inicio += f'\n\n## {t}\n' + '\n'.join(c)
+    atalhos = [por_titulo[t] for t in ATALHOS if t in por_titulo]
+    partes.insert(0, {'parte': 'index', 'titulo': 'Área do Mestre', 'pagina': 'index', 'caminho': '',
+                      'md': ligar(md_inicio, ''), 'base': AQUI, 'cartoes': cartoes_html(atalhos, '')})
+    for m in material:
+        md, base = ler_material(m['arquivo'])
+        onde = ', '.join(f'[{o}]({relativo(m["caminho"], por_titulo[o]["caminho"])})'
+                         for o in m['onde'] if o in por_titulo)
+        if onde:
+            md = f'**Onde.** {onde}.\n\n' + md
+        partes.append({'parte': m['parte'], 'titulo': m['titulo'], 'pagina': m['pagina'], 'caminho': m['caminho'],
+                       'md': md, 'base': base, 'pdf': CAMPANHAS / m['pdf'] if m['pdf'] else None, 'material': True})
+    return partes, arvore, material
 
 
 def passos_agora(corpo):
@@ -602,32 +775,98 @@ def pagina(parte, titulo, pdf=None):
     return f'# {titulo}\n\n<div id="fj-area-mestre" data-parte="{parte}"{extra}></div>\n'
 
 
+def quem_aparece(html, caminho, galeria, minis):
+    """No fim da página: os retratos de quem ela cita, na ordem em que aparecem."""
+    vistos = list(dict.fromkeys(re.findall(r'data-npc="([^"]+)"', html)))
+    if not vistos:
+        return html
+    h = '<h2>Quem Aparece Aqui</h2>\n<div class="fj-wiki-quem">\n'
+    for s in vistos:
+        d = galeria[s]
+        h += (f'<a class="fj-wiki-pessoa fj-teia-lado-{d["ls"]}" href="{relativo(caminho, f"quem/{s}/")}">'
+              f'<span class="fj-wiki-rosto" aria-hidden="true">{minis[s]}</span>'
+              f'<span class="fj-wiki-pessoa-nome">{escape(d["nome"])}</span></a>\n')
+    return html + h + '</div>\n'
+
+
+def escrever_menu(arvore, material):
+    """Reescreve a seção Área do Mestre do nav do mkdocs.yml (a última do nav) a partir da árvore."""
+    def q(t):
+        return '"' + t.replace('"', '\\"') + '"'
+    linhas = ['  - Área do Mestre:', '    - area-mestre/index.md']
+
+    def no(n, nivel):
+        ind = '  ' * nivel + '- '
+        menu = n.get('menu', n['titulo'])
+        if n.get('especial') == 'mesa':
+            linhas.append(ind + q(menu) + ':')
+            linhas.append('  ' * (nivel + 1) + f'- area-mestre/{n["pagina"]}.md')
+            grupos = list(dict.fromkeys(m['grupo'] for m in material))
+            for g in grupos:
+                itens = [m for m in material if m['grupo'] == g]
+                base = nivel + 1
+                if g != grupos[0]:
+                    linhas.append('  ' * base + '- ' + q(g) + ':')
+                    base += 1
+                for m in itens:
+                    linhas.append('  ' * base + f'- {q(m["titulo"])}: area-mestre/{m["pagina"]}.md')
+            return
+        if not n['filhos']:
+            linhas.append(ind + f'{q(menu)}: area-mestre/{n["pagina"]}.md')
+            return
+        linhas.append(ind + q(menu) + ':')
+        linhas.append('  ' * (nivel + 1) + f'- area-mestre/{n["pagina"]}.md')
+        for f in n['filhos']:
+            no(f, nivel + 1)
+    for n in arvore:
+        no(n, 2)
+    texto = MKDOCS.read_text(encoding='utf-8')
+    i = texto.index('\n  - Área do Mestre:\n')
+    novo = texto[:i + 1] + '\n'.join(linhas) + '\n'
+    if novo != texto:
+        MKDOCS.write_text(novo, encoding='utf-8')
+        print('Menu da Área do Mestre reescrito no mkdocs.yml')
+
+
 def main():
-    partes = montar()
+    partes, arvore, material = montar()
     pessoas, fios = ler_personagens()
     por_nome = {p['nome']: p for p in pessoas}
-    (PAGINAS / 'quem').mkdir(parents=True, exist_ok=True)
     DADOS.mkdir(parents=True, exist_ok=True)
     for p in partes:
-        md, teia = separar_teia(p['md'])
-        html = markdown.markdown(md, extensions=['tables', 'attr_list', 'md_in_html'])
+        html = markdown.markdown(p['md'], extensions=['tables', 'attr_list', 'md_in_html'])
+        teia = p.get('teia')
         if teia:
-            for ponto in teia['pontos']:   # a Teia leva o caminho da página de cada um
-                ponto.append(por_nome[ponto[0]]['caminho'] if ponto[0] in por_nome else '')
+            for ponto in teia['pontos']:   # a Teia leva o link da página de cada um
+                ponto.append(relativo(p['caminho'], por_nome[ponto[0]]['caminho']) if ponto[0] in por_nome else '')
             dados = escape(json.dumps(teia, ensure_ascii=False), quote=True)
             html = html.replace('<p>FJ-TEIA</p>', f'<div class="fj-teia" data-teia="{dados}"></div>')
         if p.get('relogio'):
             dados = escape(json.dumps(p['relogio'], ensure_ascii=False), quote=True)
             html = html.replace('<p>FJ-RELOGIO</p>', f'<div class="fj-relogio" data-relogio="{dados}"></div>')
-        p['caminho'] = '' if p['parte'] == 'index' else f'{p["parte"]}/'
+        if p.get('cartoes'):
+            html = html.replace('<p>FJ-CARTOES</p>', p['cartoes'])
+        html = html.replace('<h2></h2>\n', '')
         p['html'] = ligar_nomes(html, p['caminho'], pessoas)
-        p['pagina'] = p['parte']
     # páginas dos personagens: os trechos vêm do mundo, depois do Início, depois do material de mesa
-    material = {slug(t) for _, t, _, _ in MATERIAL}
-    ordem = ([p for p in partes if p['parte'] != 'index' and p['parte'] not in material]
-             + [p for p in partes if p['parte'] == 'index'] + [p for p in partes if p['parte'] in material])
+    ordem = ([p for p in partes if p['parte'] != 'index' and not p.get('material')]
+             + [p for p in partes if p['parte'] == 'index'] + [p for p in partes if p.get('material')])
     npcs = paginas_de_personagens([(p['parte'], p['titulo'], p['caminho'], p['html']) for p in ordem],
                                   pessoas, fios, ler_resumos())
+    # "Quem Aparece Aqui" nas páginas do mundo que pedem
+    indice = next(n for n in npcs if n['parte'] == 'personagens')
+    galeria = {d['slug']: d for d in json.loads(re.search(
+        r'<script type="application/json" class="fj-npc-dados">(.*?)</script>', indice['html'], re.S)
+        .group(1).replace('<\\/', '</'))}
+    resumos = ler_resumos()
+    minis = {}
+    for p_ in pessoas:
+        r = resumos.get(p_['nome'], {})
+        minis[p_['slug']] = (f'<img src="{miniatura(r["retrato"], 120)}" alt="" decoding="async">' if r.get('retrato')
+                             else silhueta(p_['exibir'], p_['lado']))
+    for p in partes:
+        if p.get('quem'):
+            p['html'] = quem_aparece(p['html'], p['caminho'], galeria, minis)
     feitas, paginas_feitas, mudadas = set(), set(), 0
     for p in partes + npcs:
         parte = p['parte']
@@ -640,22 +879,24 @@ def main():
             mudadas += gravar(DADOS / f'{pdf}.json', p['pdf'].read_bytes())
             feitas.add(pdf)
         destino = PAGINAS / f'{p["pagina"]}.md'
-        destino.write_text(pagina(parte, p['titulo'], pdf), encoding='utf-8')
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        conteudo = pagina(parte, p['titulo'], pdf)
+        if not destino.exists() or destino.read_text(encoding='utf-8') != conteudo:
+            destino.write_text(conteudo, encoding='utf-8')
         paginas_feitas.add(destino)
-    # apaga páginas e dados que saíram do mundo, da Teia ou da lista MATERIAL
-    for velho in list(PAGINAS.glob('*.md')) + list(PAGINAS.glob('quem/*.md')):
+    # apaga páginas e dados que saíram do mundo, da Teia, da árvore ou da lista MATERIAL
+    for velho in PAGINAS.rglob('*.md'):
         if velho not in paginas_feitas:
             velho.unlink()
+    for pasta in sorted((d for d in PAGINAS.rglob('*') if d.is_dir()), key=lambda d: -len(d.parts)):
+        if not any(pasta.iterdir()):
+            pasta.rmdir()
     for velho in DADOS.glob('*.json'):
         if velho.stem not in feitas:
             velho.unlink()
     total = sum(f.stat().st_size for f in DADOS.glob('*.json')) // 1024
     print(f'{len(partes)} páginas, {len(npcs) - 1} personagens, {total} KB, {mudadas} arquivos mudaram')
-    nav = MKDOCS.read_text(encoding='utf-8')
-    faltam = [f'    - "{p["titulo"]}": area-mestre/{p["pagina"]}.md' for p in partes + npcs[-1:]
-              if p['parte'] != 'index' and f'area-mestre/{p["pagina"]}.md' not in nav]
-    if faltam:
-        print('Faltam no nav do mkdocs.yml, na seção Área do Mestre:\n' + '\n'.join(faltam))
+    escrever_menu(arvore, material)
 
 
 if __name__ == '__main__':

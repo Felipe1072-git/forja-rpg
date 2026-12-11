@@ -2155,3 +2155,33 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
   .md-typeset .fj-npc-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .7rem; }
   .fj-npc-painel-arte { max-width: 11rem; }
 }
+
+/* Área do Mestre como wiki: cartões das páginas de baixo (mapa, nome, frase) e "Quem Aparece Aqui" */
+.md-typeset .fj-wiki-grade { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); margin: 1em 0 1.6em; }
+.md-typeset a.fj-wiki-cartao .fj-wiki-arte { aspect-ratio: 4 / 3; background: #fff; }
+.md-typeset a.fj-wiki-cartao .fj-wiki-arte img { object-position: 50% 50%; }
+.md-typeset a.fj-wiki-cartao .fj-classe-info {
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  padding-bottom: 0; margin-bottom: .6em;
+}
+.md-typeset a.fj-wiki-sem-arte { border-top: 6px solid var(--md-accent-fg-color); justify-content: center; min-height: 7rem; }
+.md-typeset a.fj-wiki-sem-arte .fj-classe-nome { font-size: 1.05rem; padding-top: .7em; }
+[data-md-color-scheme="slate"] .md-typeset a.fj-wiki-cartao .fj-wiki-arte { background: transparent; }
+.md-typeset .fj-wiki-quem { display: flex; flex-wrap: wrap; gap: .6rem .5rem; margin: .8em 0 1.4em; }
+.md-typeset a.fj-wiki-pessoa {
+  display: flex; flex-direction: column; align-items: center; width: 5.4rem; gap: .3em;
+  color: var(--md-default-fg-color); text-decoration: none; text-align: center;
+}
+.fj-wiki-rosto {
+  display: block; width: 4.4rem; height: 4.4rem; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--fj-teia-cor, var(--fj-linha)); transition: transform .18s;
+}
+.fj-wiki-rosto img, .fj-wiki-rosto svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.md-typeset a.fj-wiki-pessoa:hover .fj-wiki-rosto, .md-typeset a.fj-wiki-pessoa:focus-visible .fj-wiki-rosto { transform: scale(1.08); }
+.fj-wiki-pessoa-nome { font-size: .66rem; line-height: 1.2; }
+@media screen and (max-width: 44em) {
+  .md-typeset .fj-wiki-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .7rem; }
+  .md-typeset a.fj-wiki-pessoa { width: 4.6rem; }
+  .fj-wiki-rosto { width: 3.8rem; height: 3.8rem; }
+}
+[data-md-color-scheme="slate"] .md-typeset .fj-wiki-arte img { filter: invert(1) hue-rotate(180deg); }

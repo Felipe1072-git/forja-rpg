@@ -9,8 +9,8 @@ The Autumn Lands), fica marcada de vermelho.
     python campanhas/aethelgard/mundo.py
 
 Baixa as folhas que faltarem para campanhas/aethelgard/dyson/ (fora do git) e
-grava campanhas/aethelgard/mundo/*.webp; o area_mestre.py embute as imagens,
-cifradas, nas páginas "O Mundo: o Mapa" e "Os Continentes".
+grava campanhas/aethelgard/mundo/*.webp (um por continente, o do mundo e o recorte de
+Drayone); o area_mestre.py embute cada um na página do lugar que ele mostra.
 
 Como as folhas se encaixam (medido uma vez, guardado aqui):
 - GRADE: lado do hexágono e centro do hexágono (0, 0) de cada folha, em pixels
@@ -39,6 +39,7 @@ R3 = math.sqrt(3)
 TINTA = (20, 18, 16)
 L_TRABALHO = 64          # lado do hexágono enquanto monta (desenha grande e reduz no fim)
 L_FINAL = 34             # lado do hexágono nos mapas dos continentes
+L_DRAYONE = 50           # lado do hexágono no recorte de Drayone
 L_TRABALHO_MUNDO = 48    # lado enquanto monta Aethelgard inteira
 L_MUNDO = 22             # lado do hexágono no mapa de Aethelgard
 
@@ -427,7 +428,22 @@ def desenhar(arquivo):
         for texto, f, x, y, raio in nomes:
             ancora, xy, _ = lugar_do_nome(d, texto, f, x, y, raio + 4 * k, tinta, ocupado, r['dentro'], round(6 * k))
             escrever(d, xy, texto, f, TINTA, round(6 * k), ancora)
+        salvar_drayone(r)
     salvar(r, nome, epiteto, arquivo, L_FINAL)
+
+
+def salvar_drayone(r):
+    """Drayone com os lugares, recortada do mapa do continente, para a página da região."""
+    L, origem = r['L'], r['origem']
+    pontos = [p for h in r['drayone'] for p in hexagono(*centro(h, origem, L), L)]
+    m = 1.6 * L
+    caixa = (int(min(p[0] for p in pontos) - m), int(min(p[1] for p in pontos) - m),
+             int(max(p[0] for p in pontos) + m), int(max(p[1] for p in pontos) + m))
+    im = r['im'].crop(caixa).convert('RGB')
+    im = im.resize((round(im.width * L_DRAYONE / L), round(im.height * L_DRAYONE / L)), Image.LANCZOS)
+    SAIDA.mkdir(exist_ok=True)
+    im.save(SAIDA / 'drayone.webp', quality=86, method=6)
+    print('drayone', im.size)
 
 
 def nomes_regioes(r, folhas, nomes):
