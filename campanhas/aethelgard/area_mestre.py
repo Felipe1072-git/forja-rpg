@@ -769,8 +769,8 @@ def gravar(destino, dados):
 
 def pagina(parte, titulo, pdf=None):
     if parte == 'index':
-        return ('# Área do Mestre\n\nSó para o Mestre de Aethelgard. Jogador, volte para o '
-                '[Guia da Campanha](../campanhas/aethelgard.md).\n\n'
+        return ('# Área do Mestre\n\nSó para o Mestre de Aethelgard. Jogador, volte para a '
+                '[wiki de Aethelgard](../campanhas/aethelgard/index.md), em Campanhas.\n\n'
                 '<div id="fj-area-mestre" data-parte="index"></div>\n')
     extra = f' data-pdf="{pdf}"' if pdf else ''
     return f'# {titulo}\n\n<div id="fj-area-mestre" data-parte="{parte}"{extra}></div>\n'

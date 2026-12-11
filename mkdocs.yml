@@ -163,10 +163,17 @@ nav:
   - Gerador: gerador.md
   - Campanhas:
     - Aethelgard:
-      - Guia da Campanha: campanhas/aethelgard.md
+      - campanhas/aethelgard/index.md
+      - O Mundo: campanhas/aethelgard/mundo.md
+      - Aldmere, O Império: campanhas/aethelgard/imperio.md
+      - Drayone:
+        - campanhas/aethelgard/drayone.md
+        - Java: campanhas/aethelgard/java.md
+        - A Cidadela Escarlate: campanhas/cidadela-escarlate.md
+        - A Cidade Perdida: campanhas/cidade-perdida.md
+      - Os Deuses: campanhas/aethelgard/deuses.md
+      - Diário: campanhas/aethelgard/diario.md
       - Fichas do Grupo: campanhas/aethelgard-fichas.md
-      - A Cidadela Escarlate: campanhas/cidadela-escarlate.md
-      - A Cidade Perdida: campanhas/cidade-perdida.md
   - Área do Mestre:
     - area-mestre/index.md
     - "Na Mesa":

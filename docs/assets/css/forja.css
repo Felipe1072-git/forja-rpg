@@ -2185,3 +2185,5 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
   .md-typeset .fj-wiki-quem-fila > a.fj-npc-cartao { flex-basis: 7.2rem; }
 }
 [data-md-color-scheme="slate"] .md-typeset .fj-wiki-arte img { filter: invert(1) hue-rotate(180deg); }
+/* Wiki dos jogadores: miniatura colorida (mapa pintado, retrato) não inverte no tema escuro */
+[data-md-color-scheme="slate"] .md-typeset .fj-wiki-arte img.fj-cor { filter: none; }

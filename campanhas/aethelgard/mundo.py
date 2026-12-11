@@ -36,6 +36,10 @@ from regioes import MARCAS, lugar_do_nome
 AQUI = Path(__file__).resolve().parent
 FOLHAS = AQUI / 'dyson'
 SAIDA = AQUI / 'mundo'
+PUBLICO = AQUI.parent.parent / 'docs' / 'assets' / 'images' / 'aethelgard'   # mapas da wiki dos jogadores
+# Lugares de Drayone que o grupo já conhece: só esses aparecem no mapa de Aldmere dos jogadores.
+# Quando o grupo descobrir um lugar, ponha o nome dele aqui (igual ao de MARCAS, no regioes.py).
+CONHECIDOS = {'Java', 'Torre Vermelha', 'Cidadela', 'Cidade Perdida'}
 R3 = math.sqrt(3)
 TINTA = (20, 18, 16)
 L_TRABALHO = 64          # lado do hexágono enquanto monta (desenha grande e reduz no fim)
@@ -418,16 +422,18 @@ def salvar(r, nome, epiteto, arquivo, L_saida, tamanho=42):
     print(arquivo, final.size, f'{len(r["grupo"])} hexágonos')
 
 
-def desenhar(arquivo):
-    """Um continente em tinta, cortado nos hexágonos, com os lugares de Drayone se ela estiver nele."""
+def desenhar(arquivo, jogadores=False):
+    """Um continente em tinta, cortado nos hexágonos, com os lugares de Drayone se ela estiver nele.
+    Com jogadores, só os lugares de CONHECIDOS, e o mapa sai como <arquivo>-jogadores."""
     (nome, epiteto), folhas = CONTINENTES[arquivo]
+    marcas = {h: t for h, t in MARCAS.items() if not jogadores or t in CONHECIDOS}
     r = em_tinta(folhas, L_TRABALHO, DRAYONE[1])
     if r['drayone']:  # os lugares de Drayone, como nos mapas das regiões
         k, d = r['k'], r['d']
         fq, fr = folhas[DRAYONE[1]]
         f = fonte('lugar', 27 * k)
         ocupado, nomes = [], []   # primeiro os pontos e os nomes grandes; depois cada nome no melhor lado
-        for (q, rr), texto in MARCAS.items():
+        for (q, rr), texto in marcas.items():
             x, y = centro((q + DE_MAPA_PARA_FOLHA[0] + fq, rr + DE_MAPA_PARA_FOLHA[1] + fr), r['origem'], r['L'])
             raio = 8 * k
             d.ellipse([x - raio, y - raio, x + raio, y + raio], fill='white', outline=TINTA, width=round(3 * k))
@@ -440,8 +446,9 @@ def desenhar(arquivo):
         for texto, f, x, y, raio in nomes:
             ancora, xy, _ = lugar_do_nome(d, texto, f, x, y, raio + 4 * k, tinta, ocupado, r['dentro'], round(6 * k))
             escrever(d, xy, texto, f, TINTA, round(6 * k), ancora)
-        salvar_drayone(r)
-    salvar(r, nome, epiteto, arquivo, L_FINAL)
+        if not jogadores:
+            salvar_drayone(r)
+    salvar(r, nome, epiteto, f'{arquivo}-jogadores' if jogadores else arquivo, L_FINAL)
 
 
 def salvar_drayone(r):
@@ -832,11 +839,31 @@ def desenhar_mundo():
     print('mundo', final.size)
 
 
+def publicar_jogadores():
+    """Copia para o site os mapas que os jogadores podem ver: Aethelgard (sem lugares) e Aldmere só com
+    os lugares conhecidos. Vão para a wiki da campanha, em Campanhas."""
+    PUBLICO.mkdir(parents=True, exist_ok=True)
+    for origem, destino in (('mundo', 'mapa-aethelgard'), ('aldmere-jogadores', 'mapa-aldmere')):
+        im = Image.open(SAIDA / f'{origem}.webp')
+        if im.width > 2000:
+            im = im.resize((2000, round(im.height * 2000 / im.width)), Image.LANCZOS)
+        im.save(PUBLICO / f'{destino}.webp', quality=80, method=6)
+        print('site', destino, im.size)
+        # miniatura 4:3 do meio do mapa, para os cartões da wiki
+        w, h = im.size
+        cw, ch = (w, w * 3 // 4) if h >= w * 3 // 4 else (h * 4 // 3, h)
+        mini = im.crop(((w - cw) // 2, (h - ch) // 2, (w + cw) // 2, (h + ch) // 2)).resize((480, 360), Image.LANCZOS)
+        (PUBLICO / 'mini').mkdir(exist_ok=True)
+        mini.save(PUBLICO / 'mini' / f'{destino}.webp', quality=78, method=6)
+
+
 def main():
     baixar()
     for arq in CONTINENTES:
         desenhar(arq)
+    desenhar('aldmere', jogadores=True)
     desenhar_mundo()
+    publicar_jogadores()
 
 
 if __name__ == '__main__':

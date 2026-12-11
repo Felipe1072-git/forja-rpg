@@ -2,7 +2,7 @@
 
 ![D&D The Lost City](../assets/images/cidade-perdida/logo.webp){ .fj-arte .fj-arte-logo }
 
-Um destino da campanha Aethelgard (veja Para Onde Agora? em [Aethelgard](aethelgard.md)).
+Um destino da campanha Aethelgard (veja Para Onde Agora? em [Aethelgard](aethelgard/index.md)).
 
 ## A Proposta
 
