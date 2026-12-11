@@ -20,6 +20,7 @@ Como as folhas se encaixam (medido uma vez, guardado aqui):
   do desenho que continua de uma folha para a outra.
 Nome e epíteto de continente: mude em CONTINENTES. Lugar marcado: MARCAS do regioes.py.
 """
+import heapq
 import math
 import time
 import urllib.request
@@ -27,7 +28,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from mapa import FONTES, SANGUE
 from regioes import MARCAS, lugar_do_nome
@@ -88,13 +89,22 @@ CONTINENTES = {
         'ser-4': (0, 0), 'ser-3': (12, -6), 'ser-2': (24, -12), 'ser-1': (37, -18)}),
 }
 DRAYONE = ('aldmere', 'aut-a', 'DRAYONE')
-# As outras regiões do Império de Aldmere, uma por folha: nome (no meio da terra da folha) e
-# deslocamento em hexágonos a partir dali, para fugir de montanha ou de mar.
+# As outras regiões do Império de Aldmere: folha de onde a região nasce, nome (no meio da terra da
+# folha), deslocamento em hexágonos a partir dali (para fugir de montanha ou de mar) e cor.
+# O território não é a folha: cada região cresce a partir do nome, e custa mais atravessar
+# montanha, floresta fechada e mar (veja territorios). Drayone fica como está, em vermelho.
 REGIOES = {
-    'aut-f': ('TERRAS DA COROA', (0, -2)), 'aut-e': ('VALDREK', (0, 0)), 'aut-c': ('LORVANE', (0, 0)),
-    'aut-d': ('ILHAS DE SAL', (0, 0)), 'aut-b': ('ILHAS DO MEIO', (0, 0)), 'aut-i': ('COSTA ÂMBAR', (0, 0)),
-    'aut-h': ('MARCA DO SUL', (0, 0)), 'aut-g': ('BRENHOLD', (0, 0)),
+    'aut-f': ('TERRAS DA COROA', (0, -2), (34, 74, 178)), 'aut-e': ('VALDREK', (0, 0), (96, 100, 116)),
+    'aut-c': ('LORVANE', (0, 0), (14, 140, 150)), 'aut-d': ('ILHAS DE SAL', (0, 0), (126, 62, 170)),
+    'aut-b': ('ILHAS DO MEIO', (0, 0), (222, 96, 12)), 'aut-i': ('COSTA ÂMBAR', (0, 0), (214, 168, 0)),
+    'aut-h': ('MARCA DO SUL', (0, 0), (122, 70, 30)), 'aut-g': ('BRENHOLD', (0, 0), (30, 120, 50)),
 }
+# Quanto cada região se estende além do normal (menor = vai mais longe): a Coroa é a maior.
+_DONO_ALDMERE = {}   # as regiões do mapa de Aldmere, guardadas para o mapa do mundo
+ALCANCE = {'aut-f': 0.82, 'aut-g': 0.95}
+MAR = (172, 202, 222)      # o oceano do mapa do mundo
+COR_DRAYONE_MUNDO = (186, 72, 124)   # Drayone no mapa do mundo: uma região como as outras, sem o vermelho
+MAR_GRADE = (140, 172, 196)
 # A capital: folha e hexágono da folha
 CAPITAL = ('aut-f', (7, 9), 'Valcorte')
 # Hexágono (q, r) do mapa.py dentro da folha A -> hexágono da folha: (q - 1, r - 1)
@@ -333,7 +343,7 @@ def escrever(d, xy, texto, f, cor, contorno_branco, ancora='mm', espaco=0):
     return (min(b[0] for b in caixas), min(b[1] for b in caixas), max(b[2] for b in caixas), max(b[3] for b in caixas))
 
 
-def em_tinta(folhas, L, drayone_folha=None):
+def em_tinta(folhas, L, drayone_folha=None, borda=True):
     """Monta as folhas e pinta o recorte: tinta, grade cinza, borda, e Drayone em vermelho se estiver ali."""
     tela, dono, origem = montar(folhas, L)
     grupo = hexagonos_do_recorte(tela, dono, origem, L)
@@ -366,8 +376,9 @@ def em_tinta(folhas, L, drayone_folha=None):
     d = ImageDraw.Draw(im)
     if drayone:
         contorno(d, drayone, origem, L, SANGUE, round(5 * k))
-    contorno(d, grupo, origem, L, TINTA, round(4 * k))
-    return dict(im=im, d=d, grupo=grupo, origem=origem, drayone=drayone, de_quem=de_quem, k=k, L=L,
+    if borda:
+        contorno(d, grupo, origem, L, TINTA, round(4 * k))
+    return dict(im=im, d=d, grupo=grupo, origem=origem, drayone=drayone, de_quem=de_quem, k=k, L=L, tela=tela,
                 dentro=(np.asarray(dentro) > 0).astype(np.uint8))
 
 
@@ -422,6 +433,7 @@ def desenhar(arquivo):
             d.ellipse([x - raio, y - raio, x + raio, y + raio], fill='white', outline=TINTA, width=round(3 * k))
             ocupado.append((x - raio, y - raio, x + raio, y + raio))
             nomes.append((texto, f, x, y, raio))
+        territorios(r, folhas, r['drayone'])
         ocupado += nome_drayone(r)
         ocupado += nomes_regioes(r, folhas, nomes)
         tinta = (np.asarray(r['im'].convert('L')) < 140).astype(np.uint8)
@@ -446,19 +458,189 @@ def salvar_drayone(r):
     print('drayone', im.size)
 
 
+def ponto_regiao(r, folha):
+    """Onde vai o nome da região (e de onde o território dela cresce)."""
+    _, (dq, dr), _ = REGIOES[folha]
+    x, y = meio([h for h, n in r['de_quem'].items() if n == folha], r)
+    return x + dq * 1.5 * r['L'], y + (dr + dq / 2) * R3 * r['L']
+
+
+def terra_de(r):
+    """Os hexágonos com terra: o desenho fechado (as marcas de capim e árvore viram mancha) cobre
+    mais da metade do hexágono. Mar e lago ficam em branco, mesmo com a costa passando perto."""
+    if 'terra' not in r:
+        L = r['L']
+        tinta = (r['tela'] < 140).astype(np.uint8) * 255
+        s = 0.25
+        peq = (cv2.resize(tinta, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) > 20).astype(np.uint8)
+        raio = max(1, int(L * 0.32 * s))
+        fechado = cv2.morphologyEx(peq, cv2.MORPH_CLOSE,
+                                   cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * raio + 1, 2 * raio + 1)))
+        fechado = cv2.resize(fechado, (tinta.shape[1], tinta.shape[0]), interpolation=cv2.INTER_NEAREST)
+        r['fechado'] = fechado
+        r['terra'], r['cobertura'] = set(), {}
+        for h in r['grupo']:
+            t, m, _ = recorte_local(fechado, hexagono(*centro(h, r['origem'], L), L * 0.85))
+            r['cobertura'][h] = v = float(t[m > 0].mean()) if t is not None and m.any() else 0.0
+            if v > 0.6:
+                r['terra'].add(h)
+    return r['terra']
+
+
+def vizinhos(h):
+    return [(h[0] + dq, h[1] + dr) for dq, dr in VIZINHOS]
+
+
+def tracejado(d, p0, p1, L, k, cor, largura):
+    traco, vao = 11 * k, 8 * k
+    (x0, y0), (x1, y1) = p0, p1
+    a = 0
+    while a < 1:
+        b = min(1, a + traco / L)
+        d.line([(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a), (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)],
+               fill=cor, width=largura)
+        a += (traco + vao) / L
+
+
+def territorios(r, folhas, drayone=None, pintar_drayone=False, so_terra=False, reusar=False):
+    """Pinta as regiões do Império: cada uma cresce a partir do nome, hexágono por hexágono, e o
+    caminho custa mais em montanha e floresta fechada (muita tinta) e no mar; um relevo fixo deixa
+    as fronteiras tortas. Só a terra e os lagos ganham cor; entre duas regiões vai uma fronteira
+    tracejada. Drayone já vem pronta (a folha A) e não entra na disputa; com pintar_drayone ela
+    ganha a cor dela como as outras (no mapa do mundo, sem o destaque)."""
+    L, origem, grupo, k = r['L'], r['origem'], r['grupo'], r['k']
+    drayone = drayone or set()
+    imperio = {h for h in grupo if r['de_quem'].get(h) in CONTINENTES['aldmere'][1]}
+    for _ in range(4):   # hexágono em branco (sem folha que o desenhou) cercado pelo Império é do Império
+        imperio |= {h for h in grupo if r['de_quem'].get(h) is None and h not in imperio
+                    and sum(v in imperio for v in vizinhos(h)) >= 3}
+    terra = terra_de(r)
+    tinta = (r['tela'] < 140).astype(np.uint8)
+    dens = {}
+    for h in imperio:
+        t, m, _ = recorte_local(tinta, hexagono(*centro(h, origem, L), L * 0.8))
+        dens[h] = float(t[m > 0].mean()) if t is not None and m.any() else 0.0
+
+    def hex_de(x, y):
+        q = round((x - origem[0]) / (1.5 * L))
+        candidatos = [(q + a, round((y - origem[1]) / (R3 * L) - (q + a) / 2) + b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+        return min(candidatos, key=lambda h: math.dist(centro(h, origem, L), (x, y)))
+
+    sementes = {}
+    for folha in REGIOES:
+        if folha not in folhas:
+            continue
+        h = hex_de(*ponto_regiao(r, folha))
+        visto, fila = {h}, [h]
+        while h not in terra or h in drayone:   # o nome caiu no mar: a terra mais perto
+            h = fila.pop(0)
+            for v in vizinhos(h):
+                if v in imperio and v not in visto:
+                    visto.add(v)
+                    fila.append(v)
+        sementes[folha] = [h]
+    if CAPITAL[0] in folhas and 'aut-f' in sementes:   # a capital é da Coroa, onde quer que caia
+        f, (cq, cr), _ = CAPITAL
+        sementes['aut-f'].append((cq + folhas[f][0], cr + folhas[f][1]))
+
+    # cada região cresce a partir das sementes medindo num espaço entortado (um relevo de ondas
+    # largas desloca cada ponto até uns seis hexágonos), e atravessar o mar custa caro: as fronteiras
+    # saem curvas e uma região não pula para a ilha da outra
+    # medido na grade do continente (no mapa do mundo a grade anda), para as fronteiras saírem
+    # iguais nos dois mapas
+    base = CONTINENTES['aldmere'][1]['aut-a']
+    dq0, dr0 = folhas['aut-a'][0] - base[0], folhas['aut-a'][1] - base[1]
+
+    def torto(h):
+        q, rr = h[0] - dq0, h[1] - dr0
+        x, y = 1.5 * q, R3 * (rr + q / 2)
+        A = 6.0
+        return (x + A * (math.sin(y * 0.10 + 1.3) + 0.5 * math.sin(x * 0.23 + y * 0.07 + 2.1)),
+                y + A * (math.sin(x * 0.11 + 0.4) + 0.5 * math.cos(y * 0.21 - x * 0.06 + 1.1)))
+    tt = {h: torto(h) for h in imperio}
+    dono, heap = {}, [(0.0, f, h) for f, hs in sementes.items() for h in hs]
+    if reusar and _DONO_ALDMERE:   # no mapa do mundo, as mesmas regiões do mapa de Aldmere
+        dono = {(q + dq0, rr + dr0): f for (q, rr), f in _DONO_ALDMERE.items()}
+        dono = {h: f for h, f in dono.items() if h in imperio and h not in drayone}
+        heap = []
+    while heap:
+        dist, f, h = heapq.heappop(heap)
+        if h in dono:
+            continue
+        dono[h] = f
+        for v in vizinhos(h):
+            if v in imperio and v not in dono and v not in drayone:
+                passo = (math.dist(tt[h], tt[v]) if v in terra
+                         else 3 * math.dist(centro(h, origem, L), centro(v, origem, L)) / L)
+                heapq.heappush(heap, (dist + passo * ALCANCE.get(f, 1), f, v))
+    if not reusar:
+        _DONO_ALDMERE.update(dono)
+    # ilha que a grade não liga a nada: fica com a região do hexágono mais perto
+    soltos = [h for h in imperio if h not in dono and h not in drayone]
+    if soltos:
+        ja = [(centro(h, origem, L), f) for h, f in dono.items()]
+        for h in soltos:
+            c = centro(h, origem, L)
+            dono[h] = min(ja, key=lambda e: math.dist(e[0], c))[1]
+    # o mar aberto fica sem cor; lago (mar sem saída) é da região em volta
+    mar = grupo - terra
+    aberto = {h for h in mar if any(v not in grupo for v in vizinhos(h))}
+    pilha = list(aberto)
+    while pilha:
+        for v in vizinhos(pilha.pop()):
+            if v in mar and v not in aberto:
+                aberto.add(v)
+                pilha.append(v)
+    # ganha cor (e fronteira) o que tem terra: a terra cheia, o lago no meio dela e a ilha pequena
+    pintado = {h: f for h, f in dono.items() if h not in aberto or r['cobertura'].get(h, 0) > 0.15}
+    for _ in range(4):   # sem pedacinho de uma região perdido dentro da outra
+        for h, f in list(pintado.items()):
+            outros = [pintado.get(v) for v in vizinhos(h)]
+            for g in set(outros) - {None, f}:
+                if outros.count(g) >= 4:
+                    pintado[h] = g
+    if pintar_drayone:
+        pintado.update({h: DRAYONE[1] for h in drayone if h not in aberto})
+    r['territorios'] = pintado
+    cores = {f: REGIOES[f][2] for f in REGIOES}
+    cores[DRAYONE[1]] = COR_DRAYONE_MUNDO
+
+    # a cor segue a costa desenhada, não o hexágono: a mancha de cada região é cortada pela terra
+    # (o desenho fechado, mais os hexágonos de terra inteira e, fora do mapa do mundo, os lagos)
+    camada = Image.new('RGBA', r['im'].size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(camada)
+    chao = Image.fromarray((r['fechado'] > 0).astype(np.uint8) * 255)
+    dch = ImageDraw.Draw(chao)
+    for h, f in pintado.items():
+        poli = [tuple(p) for p in hexagono(*centro(h, origem, L), L)]
+        dc.polygon(poli, fill=cores[f] + (255,))
+        if h in terra or (not so_terra and h not in aberto):
+            dch.polygon(poli, fill=255)
+    alfa = ImageChops.multiply(camada.getchannel('A'), chao.point(lambda v: 66 if v else 0))
+    camada.putalpha(alfa)
+    r['im'].alpha_composite(camada)
+    d = r['d'] = ImageDraw.Draw(r['im'])
+    for h, f in pintado.items():   # fronteira tracejada entre duas regiões (cada lado desenhado uma vez)
+        c = hexagono(*centro(h, origem, L), L)
+        for i, v in enumerate(vizinhos(h)):
+            g = pintado.get(v)
+            if g is None or g == f or v < h:
+                continue
+            tracejado(d, c[i], c[(i + 1) % 6], L, k, TINTA, round(4 * k))
+    return pintado
+
+
 def nomes_regioes(r, folhas, nomes):
     """Os nomes das outras regiões do Império, em tinta, e o ponto da capital (o nome dela vai para nomes).
     Devolve as caixas ocupadas."""
     k, d = r['k'], r['d']
     ocupado = []
-    for folha, (texto, (dq, dr)) in REGIOES.items():
+    for folha, (texto, _, cor) in REGIOES.items():
         if folha not in folhas:
             continue
-        hs = [h for h, n in r['de_quem'].items() if n == folha]
-        x, y = meio(hs, r)
-        x += dq * 1.5 * r['L']
-        y += (dr + dq / 2) * R3 * r['L']
-        ocupado.append(escrever(d, (x, y), texto, fonte('regiao', 34 * k), TINTA, round(8 * k), espaco=round(5 * k)))
+        escuro = tuple(round(c * 0.72) for c in cor)
+        ocupado.append(escrever(d, ponto_regiao(r, folha), texto, fonte('regiao', 34 * k), escuro, round(8 * k),
+                                espaco=round(5 * k)))
     folha, (q, rr), texto = CAPITAL
     if folha in folhas:
         fq, fr = folhas[folha]
@@ -470,22 +652,164 @@ def nomes_regioes(r, folhas, nomes):
     return ocupado
 
 
+def rosa_dos_ventos(d, x, y, R, k):
+    """Uma rosa dos ventos simples, em tinta: anel, oito pontas e o N."""
+    d.ellipse([x - R, y - R, x + R, y + R], outline=TINTA, width=round(3 * k))
+    d.ellipse([x - R * 0.82, y - R * 0.82, x + R * 0.82, y + R * 0.82], outline=TINTA, width=round(1.5 * k))
+    for i in range(8):
+        a = math.radians(i * 45 - 90)
+        comp = R * (1.15 if i % 2 == 0 else 0.7)
+        larg = R * (0.16 if i % 2 == 0 else 0.11)
+        ponta = (x + comp * math.cos(a), y + comp * math.sin(a))
+        e = (x + larg * math.cos(a - math.pi / 2), y + larg * math.sin(a - math.pi / 2))
+        dd = (x + larg * math.cos(a + math.pi / 2), y + larg * math.sin(a + math.pi / 2))
+        d.polygon([ponta, e, (x, y)], fill=TINTA)
+        d.polygon([ponta, dd, (x, y)], fill='white', outline=TINTA)
+    escrever(d, (x, y - R * 1.15 - 6 * k), 'N', fonte('regiao', 34 * k), TINTA, round(5 * k), 'mb')
+
+
+def erodir_costa(r):
+    """Onde uma folha acaba em terra, a terra não termina em linha reta: um relevo fixo come de zero a
+    quatro hexágonos a partir da borda, e o que sobrar solto vira ilha. Devolve o que virou mar."""
+    grupo, terra = r['grupo'], terra_de(r)
+    dist, fila = {}, []
+    for h in grupo:
+        if any(v not in grupo for v in vizinhos(h)):
+            dist[h] = 1
+            fila.append(h)
+    i = 0
+    while i < len(fila):
+        h = fila[i]
+        i += 1
+        for v in vizinhos(h):
+            if v in grupo and v not in dist:
+                dist[v] = dist[h] + 1
+                fila.append(v)
+
+    def limite(h):
+        q, rr = h
+        v = (1.7 + 1.5 * math.sin(q * 0.37 + rr * 0.11 + 0.6) + 0.9 * math.sin(rr * 0.29 - q * 0.17 + 2.2)
+             + 0.6 * math.cos((q + rr) * 0.71 + 1.3))
+        return max(0.0, v)
+    drayone_f = DRAYONE[1]
+    cortado = {h for h in grupo if dist.get(h, 99) <= limite(h) and r['de_quem'].get(h) != drayone_f}
+    return cortado
+
+
+def agua_multiplicada(im, hexes, origem, L, cor):
+    """Pinta a água multiplicando: o papel vira azul e a tinta (ondas, costa) continua aparecendo."""
+    mascara = Image.new('L', im.size, 0)
+    dm = ImageDraw.Draw(mascara)
+    for h in hexes:
+        dm.polygon([tuple(p) for p in hexagono(*centro(h, origem, L), L)], fill=255)
+    azul = Image.new('RGB', im.size, cor)
+    rgb = im.convert('RGB')
+    mult = ImageChops.multiply(rgb, azul)
+    rgb.paste(mult, (0, 0), mascara)
+    return rgb.convert('RGBA')
+
+
 def desenhar_mundo():
-    """Aethelgard inteira: os três continentes na mesma grade, um encostado no outro."""
+    """Aethelgard inteira como um mapa-múndi de hexágonos: os três continentes na mesma grade, no meio
+    de um oceano que enche o retângulo todo, com as costas cortadas contornadas, as regiões do Império
+    pintadas (Drayone sem destaque), moldura, título e rosa dos ventos."""
     folhas = {}
     for arq, (dq, dr) in MUNDO.items():   # Aldmere primeiro: nas emendas, ganha a folha dele
         for n, (q, r) in CONTINENTES[arq][1].items():
             folhas[n] = (q + dq, r + dr)
-    r = em_tinta(folhas, L_TRABALHO_MUNDO, DRAYONE[1])
-    k, d = r['k'], r['d']
-    for arq, perto_de in ROTULOS.items():
+    r = em_tinta(folhas, L_TRABALHO_MUNDO, None, borda=False)
+    L, k = r['L'], r['k']
+    terra_de(r)
+    cortado = erodir_costa(r)
+    r['grupo'] = grupo = r['grupo'] - cortado
+    r['terra'] = terra = r['terra'] - cortado
+    drayone = sem_buracos({h for h, n in r['de_quem'].items() if n == DRAYONE[1]}) & grupo
+    territorios(r, folhas, drayone, pintar_drayone=True, reusar=True)
+    rotulos = [(arq, meio(drayone, r) if arq == 'aldmere' else
+                meio([h for h, n in r['de_quem'].items() if n in perto_de], r)) for arq, perto_de in ROTULOS.items()]
+    nomes = [(f, ponto_regiao(r, f)) for f in REGIOES if f in folhas]
+
+    # a tela cresce até um retângulo com margem de mar em volta
+    xs = [centro(h, r['origem'], L)[0] for h in grupo]
+    ys = [centro(h, r['origem'], L)[1] for h in grupo]
+    m = 3.2 * L
+    x0, y0 = int(min(xs) - m), int(min(ys) - m)
+    W, H = int(max(xs) + m) - x0, int(max(ys) + m) - y0
+    im = Image.new('RGBA', (W, H), (255, 255, 255, 255))
+    im.paste(r['im'], (-x0, -y0))
+    origem = (r['origem'][0] - x0, r['origem'][1] - y0)
+    mover = lambda p: (p[0] - x0, p[1] - y0)
+
+    # o oceano: todo hexágono do retângulo sem terra
+    mar = grupo - terra
+    aberto = {h for h in mar if any(v not in grupo for v in vizinhos(h))}
+    pilha = list(aberto)
+    while pilha:
+        for v in vizinhos(pilha.pop()):
+            if v in mar and v not in aberto:
+                aberto.add(v)
+                pilha.append(v)
+    agua = set()
+    qmin, qmax = int(-origem[0] / (1.5 * L)) - 2, int((W - origem[0]) / (1.5 * L)) + 2
+    for q in range(qmin, qmax):
+        for rr in range(int(-origem[1] / (R3 * L) - q / 2) - 2, int((H - origem[1]) / (R3 * L) - q / 2) + 2):
+            if (q, rr) not in grupo or (q, rr) in aberto:
+                agua.add((q, rr))
+    d = ImageDraw.Draw(im)
+    for h in agua | cortado:   # fora das folhas (e onde a costa foi comida), papel limpo antes do azul
+        if h not in grupo:
+            d.polygon([tuple(p) for p in hexagono(*centro(h, origem, L), L)], fill='white')
+    im = agua_multiplicada(im, agua, origem, L, MAR)   # lago e campo em branco ficam no papel, como na folha
+    d = ImageDraw.Draw(im)
+    for h in agua:
+        d.polygon([tuple(p) for p in hexagono(*centro(h, origem, L), L)], outline=MAR_GRADE, width=max(1, round(1.3 * k)))
+    seco = grupo - aberto
+    for h in seco:   # a costa onde a folha acabava: uma faixa de água rasa e a linha da terra
+        c = hexagono(*centro(h, origem, L), L)
+        for i, v in enumerate(vizinhos(h)):
+            if v not in grupo:
+                d.line([tuple(c[i]), tuple(c[(i + 1) % 6])], fill=MAR_GRADE, width=round(16 * k))
+    for h in seco:
+        c = hexagono(*centro(h, origem, L), L)
+        for i, v in enumerate(vizinhos(h)):
+            if v not in grupo:
+                d.line([tuple(c[i]), tuple(c[(i + 1) % 6])], fill=TINTA, width=round(3.5 * k))
+
+    # nomes: as regiões do Império, pequenas e na cor delas; os continentes, grandes
+    for f, p in nomes:
+        escuro = tuple(round(c * 0.7) for c in REGIOES[f][2])
+        escrever(d, mover(p), REGIOES[f][0], fonte('regiao', 30 * k), escuro, round(7 * k), espaco=round(4 * k))
+    for arq, p in rotulos:
         nome, epiteto = CONTINENTES[arq][0]
-        x, y = meio([h for h, n in r['de_quem'].items() if n in perto_de], r)
+        x, y = mover(p)
         escrever(d, (x, y), nome.upper(), fonte('regiao', 72 * k), TINTA, round(14 * k), espaco=round(12 * k))
         if epiteto:
             escrever(d, (x, y + 62 * k), epiteto, fonte('regiao', 40 * k), TINTA, round(10 * k), espaco=round(4 * k))
-    nome_drayone(r)
-    salvar(r, MUNDO_NOME, None, 'mundo', L_MUNDO, tamanho=60)
+
+    # moldura, título e rosa dos ventos
+    b = round(1.2 * L)
+    d.rectangle([0, 0, W, b], fill='white')
+    d.rectangle([0, H - b, W, H], fill='white')
+    d.rectangle([0, 0, b, H], fill='white')
+    d.rectangle([W - b, 0, W, H], fill='white')
+    d.rectangle([b, b, W - b, H - b], outline=TINTA, width=round(5 * k))
+    d.rectangle([b - 10 * k, b - 10 * k, W - b + 10 * k, H - b + 10 * k], outline=TINTA, width=round(2 * k))
+    f = fonte('regiao', 64 * k)
+    larg = sum(d.textlength(c, font=f) for c in MUNDO_NOME.upper()) + 14 * k * (len(MUNDO_NOME) - 1)
+    caixa = [W / 2 - larg / 2 - 34 * k, b - 46 * k, W / 2 + larg / 2 + 34 * k, b + 46 * k]
+    d.rectangle(caixa, fill='white', outline=TINTA, width=round(4 * k))
+    escrever(d, (W / 2, b), MUNDO_NOME.upper(), f, TINTA, 0, espaco=round(14 * k))
+    cantos = [(b + 4 * L, H - b - 4 * L), (W - b - 4 * L, H - b - 4 * L), (b + 4 * L, b + 4 * L), (W - b - 4 * L, b + 4 * L)]
+
+    def mar_em_volta(p):
+        return sum(1 for h in agua if math.dist(centro(h, origem, L), p) < 3.2 * L)
+    rosa = max(cantos, key=mar_em_volta)
+    rosa_dos_ventos(d, *rosa, 2.2 * L, k)
+
+    final = im.convert('RGB').resize((round(W * L_MUNDO / L), round(H * L_MUNDO / L)), Image.LANCZOS)
+    SAIDA.mkdir(exist_ok=True)
+    final.save(SAIDA / 'mundo.webp', quality=86, method=6)
+    print('mundo', final.size)
 
 
 def main():
