@@ -10,6 +10,7 @@ O que aconteceu em Aethelgard, em ordem. Inclui o que outras mesas fizeram no me
 |---|---|---|
 | 5 de November de 248 | O sino da capela toca sozinho pela primeira vez. | Java |
 | 8 de November de 248 | O grupo cala o sino, mata os soldados drows e põe Velistra para correr. | Java |
+| 9 de November a 11 de Dezember de 248 | Um mês em Java. O grupo descansa, se prepara, e a cidade inteira fala de quem calou o sino. | Java |
 
 ## Sessões
 
@@ -32,3 +33,13 @@ Por um canal sob o moinho, o grupo chegou às criptas da capela e enfrentou esqu
 Ali havia uma fenda que era um portal para a Treva, as cavernas sob o mundo. Os drows levavam os moradores de Java por ela para virar escravos.
 
 **Espólio.** O que havia com os drows e nos depósitos, e os pagamentos que Maren recebia. Cada um anotou o seu na ficha.
+
+### Sessão 2: A Estrada para Torre Vermelha
+
+**Na mesa.** 12 de dezembro de 2026. Nível 1.
+
+**Em Aethelgard.** 12 de Dezember de 248.
+
+**Antes da sessão.** Um mês se passou desde o sino. Java se enfeita para o fim do ano: ramos de café nas portas, velas acesas nas janelas, cheiro de café com canela e cravo na praça, a colheita vendida e as canções de inverno nas tavernas. Todo mundo sabe quem calou o sino, e sempre aparece alguém para pagar uma caneca. Com as estradas do sul cheias de refugiados, o grupo pega a estrada para o oeste, rumo a Torre Vermelha.
+
+**O que aconteceu.** A escrever depois da sessão.

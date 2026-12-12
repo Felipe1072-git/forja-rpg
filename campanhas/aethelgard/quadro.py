@@ -17,6 +17,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 
 import markdown
 
@@ -61,7 +62,7 @@ def campos(bloco):
 def ler():
     texto = FONTE.read_text(encoding='utf-8')
     topo, *secoes = re.split(r'^## ', texto, flags=re.M)
-    geral = dict(re.findall(r'^(Sessão|Quando|Onde): *(.*)$', topo, re.M))
+    geral = dict(re.findall(r'^(Sessão|Quando|Onde|Clima): *(.*)$', topo, re.M))
     partes = {}
     for s in secoes:
         titulo, corpo = s.split('\n', 1)
@@ -156,6 +157,8 @@ def montar():
     h += ('<header class="qm-topo"><div><p class="qm-camp">Aethelgard</p><h1>Quadro de Missões</h1></div>'
           f'<div class="qm-lado"><p><b>Sessão {esc(geral.get("Sessão", ""))}</b></p>'
           f'<p>{esc(geral.get("Quando", ""))}</p><p>{esc(geral.get("Onde", ""))}</p></div></header>')
+    if geral.get('Clima'):
+        h += f'<p class="qm-clima">{md_linha(geral["Clima"])}</p>'
     # patrono e missão principal
     h += '<div class="qm-cima"><section class="qm-patrono"><p class="qm-rot">Patrono</p>'
     if pat.get('Retrato'):
@@ -212,6 +215,8 @@ h1 { font-family: "IM Fell English SC", serif; font-weight: normal; font-size: 3
 .qm-lado { text-align: right; font-size: 9.5pt; font-style: italic; }
 .qm-lado p { margin: 0; }
 .qm-lado b { font-family: "IM Fell English SC", serif; font-style: normal; font-weight: normal; font-size: 13pt; }
+.qm-clima { margin: 0; padding: 1.2mm 3mm; border-left: 1.2mm solid #8e1b17; background: #f1efe9;
+  font-family: "IM Fell English", serif; font-style: italic; font-size: 10pt; line-height: 1.25; }
 .qm-rot { font-family: "IM Fell English SC", serif; font-size: 11.5pt; letter-spacing: .12em; text-transform: uppercase;
   margin: 0 0 1mm; display: flex; align-items: center; gap: 2mm; }
 .qm-rot::after { content: ""; flex: 1; border-bottom: .35mm solid #111; }
@@ -299,11 +304,19 @@ def main():
     html_path.write_text(pagina, encoding='utf-8')
     chrome = gf.achar_chrome()
     pdf = SAIDA / 'quadro-missoes.pdf'
-    gf.imprimir(chrome, html_path, pdf)
+    # o Chrome leva uns segundos para soltar o perfil depois de uma rodada; sem isso, ele sai sem gravar
+    antes = pdf.stat().st_mtime if pdf.exists() else 0
+    for tentativa in range(5):
+        gf.imprimir(chrome, html_path, pdf)
+        if pdf.exists() and pdf.stat().st_mtime > antes:
+            break
+        time.sleep(3)
+    else:
+        sys.exit('O Chrome não regravou o PDF. Feche outros Chromes headless e rode de novo.')
     print(pdf.relative_to(RAIZ))
     medida = BUILD / 'quadro-medida.html'
     medida.write_text(pagina.replace('</body>', MEDIDA + '</body>'), encoding='utf-8')
-    saida = subprocess.run([chrome, '--headless=new', '--disable-gpu', f'--user-data-dir={gf.BUILD / "perfil-chrome"}',
+    saida = subprocess.run([chrome, '--headless=new', '--disable-gpu', f'--user-data-dir={gf.BUILD / "perfil-medida"}',
                             '--virtual-time-budget=5000', '--dump-dom', medida.as_uri()],
                            capture_output=True, text=True, encoding='utf-8', timeout=120).stdout
     achado = re.search(r'<pre[^>]*id="medida"[^>]*>(.*?)</pre>', saida)
