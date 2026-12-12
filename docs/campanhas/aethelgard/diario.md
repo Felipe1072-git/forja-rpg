@@ -40,6 +40,6 @@ Ali havia uma fenda que era um portal para a Treva, as cavernas sob o mundo. Os 
 
 **Em Aethelgard.** 12 de Dezember de 248.
 
-**Antes da sessão.** Um mês se passou desde o sino. Java se enfeita para o fim do ano: ramos de café nas portas, velas acesas nas janelas, cheiro de café com canela e cravo na praça, a colheita vendida e as canções de inverno nas tavernas. Todo mundo sabe quem calou o sino, e sempre aparece alguém para pagar uma caneca. Com as estradas do sul cheias de refugiados, o grupo pega a estrada para o oeste, rumo a Torre Vermelha.
+**Antes da sessão.** Um mês se passou desde o sino. Java se enfeita para a Vigília da Aurora, a festa de fim de ano de Woltander (veja [Os Deuses](deuses.md#a-vigilia-da-aurora)): ramos de café nas portas, doze velas em cada janela, pão do sol e café com canela na praça, a colheita vendida e as canções de inverno nas tavernas. Todo mundo sabe quem calou o sino, e sempre aparece alguém para pagar uma caneca. Com as estradas do sul cheias de refugiados, o grupo pega a estrada para o oeste, rumo a Torre Vermelha.
 
 **O que aconteceu.** A escrever depois da sessão.

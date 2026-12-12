@@ -52,3 +52,5 @@ O ano atual é **248**.
 | 12 | Dezember | dezembro |
 
 **Como escrever.** Dia, mês e ano: 8 de November de 248.
+
+**Festas.** A Vigília da Aurora, de Woltander, ocupa Dezember inteiro e acaba no nascer do sol de 1 de Janvar (veja [Os Deuses](deuses.md#a-vigilia-da-aurora)).
