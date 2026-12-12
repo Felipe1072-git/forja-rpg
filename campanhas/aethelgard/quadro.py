@@ -177,8 +177,10 @@ def montar():
         h += cartao(*m)
     h += '</div>'
     # relógios e rumores
-    h += '<div class="qm-baixo"><section><p class="qm-rot">Relógios</p><div class="qm-relogios">'
-    for linha in re.findall(r'^- (.+)$', partes['Relógios'], re.M):
+    relogios = re.findall(r'^- (.+)$', partes['Relógios'], re.M)
+    h += ('<div class="qm-baixo"><section><p class="qm-rot">Relógios</p>'
+          f'<div class="qm-relogios" style="grid-template-columns: repeat({max(len(relogios), 2)}, 1fr)">')
+    for linha in relogios:
         h += relogio(*[c.strip() for c in linha.split('|')])
     h += ('</div><p class="qm-legenda">Quando um relógio enche, acontece. O Mestre marca; '
           'o que vocês fizerem pode atrasar ou parar.</p></section>')

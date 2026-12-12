@@ -107,10 +107,6 @@ LUGARES_PRIMEIRO = ['Java', 'Torre Vermelha']   # a casa do grupo abre a lista; 
 # Cartões da página Início, pelo título da página
 ATALHOS = ['Na Mesa', 'Aethelgard', 'Drayone', 'Personagens', 'A Teia', 'O Relógio do Fim', 'Oficina do Mestre']
 
-# Calendário de Aethelgard e o mês da marca 1 do Relógio do Fim (sugestão: November de 248)
-MESES = ['Janvar', 'Fevrar', 'Marcion', 'Abrel', 'Maiel', 'Junar', 'Julvar', 'Agoston', 'Setember',
-         'Otubrin', 'November', 'Dezember']
-INICIO_RELOGIO = {'mes': 10, 'ano': 248}
 
 CAMPANHAS = AQUI.parent
 JOGADORES = RAIZ / 'fichas' / 'personalizadas' / 'jogadores.json'
@@ -431,7 +427,8 @@ def passos_agora(corpo):
     """Os passos numerados depois do parágrafo **Agora.** de um lugar.
 
     Cada passo começa com *Marca N.* ou *Marca N, se X tomou o castelo.*; vira
-    {'texto', 'marca', 'dono'} para o relógio do lugar andar junto com o grande.
+    {'texto', 'marca', 'dono'}: o relógio do lugar anda quando o Mestre avança, e o grande
+    empurra (na marca N, os passos marcados até N acontecem).
     """
     passos, dentro = [], False
     for linha in corpo:
@@ -464,7 +461,7 @@ def separar_relogio(md, agora):
     md, n = re.subn(r'^\*\*Relógio\.\*\*.*$', 'FJ-RELOGIO', md, count=1, flags=re.M)
     if not n:
         print('Relógio: não achei a linha **Relógio.**')
-    return md, {'eras': eras, 'lugares': agora, 'meses': MESES, 'inicio': INICIO_RELOGIO}
+    return md, {'eras': eras, 'lugares': agora}
 
 
 def separar_teia(md):

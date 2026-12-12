@@ -2047,6 +2047,8 @@ html.fj-visor-aberto, html.fj-visor-aberto body { overflow: hidden; }
 .md-typeset .fj-rel-lugar { border: 2px solid var(--fj-linha); padding: .6em .8em; }
 .md-typeset .fj-rel-lugar.fj-rel-fim { border-color: var(--fj-rel-era-2); }
 .md-typeset .fj-rel-lugar-topo { display: flex; align-items: center; gap: .6em; }
+.md-typeset .fj-rel-lugar-botoes { margin: .5em 0 .3em; }
+.md-typeset .fj-rel-lugar-botoes .md-button { padding: .3em .9em; min-height: 2.4em; }
 .md-typeset .fj-rel-lugar-topo svg { width: 42px; height: 42px; flex: none; }
 .md-typeset .fj-rel-lugar-topo svg path { fill: transparent; stroke: var(--fj-rel-era-2); stroke-width: 1.6; }
 .md-typeset .fj-rel-lugar-topo svg path.fj-rel-cheia { fill: var(--fj-rel-era-2); }

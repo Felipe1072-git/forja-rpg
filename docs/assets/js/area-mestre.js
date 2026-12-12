@@ -130,14 +130,12 @@
       for (const k in attrs) e.setAttribute(k, attrs[k]);
       return e;
     };
-    let estado = { marca: 0, parados: {}, tomou: null };
+    const VAZIO = () => ({ marca: 0, parados: {}, tomou: null, lugares: {} });
+    let estado = VAZIO();
     try { Object.assign(estado, JSON.parse(localStorage.getItem(ESTADO_RELOGIO)) || {}); } catch (e) { /* nada */ }
+    estado.lugares = estado.lugares || {};
     const guardar = () => { try { localStorage.setItem(ESTADO_RELOGIO, JSON.stringify(estado)); } catch (e) { /* nada */ } };
     const eraDe = n => dados.eras.findIndex(e => n >= e.de && n <= e.ate);
-    const mesDe = n => {
-      const i = dados.inicio.mes + n - 1;
-      return `${dados.meses[((i % 12) + 12) % 12]} de ${dados.inicio.ano + Math.floor(i / 12)}`;
-    };
 
     caixa.innerHTML = `
       <div class="fj-rel-topo">
@@ -147,14 +145,14 @@
           <p class="fj-rel-era"></p>
           <p class="fj-rel-botoes">
             <button type="button" class="md-button fj-rel-voltar">− Voltar</button>
-            <button type="button" class="md-button md-button--primary fj-rel-avancar">Marcar o mês +</button>
+            <button type="button" class="md-button md-button--primary fj-rel-avancar">Avançar +</button>
           </p>
           <p class="fj-rel-ir"></p>
         </div>
       </div>
-      <p class="fj-rel-dica">Toque numa marca para ir direto a ela. Embaixo, toque em <em>Parar</em> num evento que o grupo impediu, e, na Era 4, em <em>Foi este</em> no dono do castelo.</p>
+      <p class="fj-rel-dica">O relógio grande só anda quando você marca, num marco grande. Toque numa marca para ir direto a ela. Embaixo, toque em <em>Parar</em> num evento que o grupo impediu, e, na Era 4, em <em>Foi este</em> no dono do castelo.</p>
       <h3 class="fj-rel-titulo">Relógios dos lugares</h3>
-      <p class="fj-rel-dica">Os mesmos eventos, agrupados por lugar. Eles andam sozinhos com o relógio grande: cada passo acontece na marca escrita nele. Toque num passo só se o grupo o impediu (ele fica riscado); toque de novo para desfazer.</p>
+      <p class="fj-rel-dica">Cada lugar anda sozinho: quando acontecer um marco ali, toque em <em>Avançar</em> no cartão dele. O relógio grande também empurra: na marca N, os passos marcados até N acontecem. Toque num passo se o grupo o impediu (ele fica riscado); toque de novo para desfazer.</p>
       <div class="fj-rel-lugares"></div>
       <details class="fj-rel-guardar">
         <summary>Levar para outro aparelho</summary>
@@ -175,7 +173,7 @@
       const a0 = -Math.PI / 2 + (n - 1) * Math.PI / 6 + 0.035;
       const a1 = -Math.PI / 2 + n * Math.PI / 6 - 0.035;
       const g = svg.appendChild(no('g', { class: `fj-rel-fatia fj-rel-era-${eraDe(n) + 1}`, tabindex: 0, role: 'button',
-        'aria-label': `Marca ${n}, ${mesDe(n)}` }));
+        'aria-label': `Marca ${n}` }));
       g.appendChild(no('path', { d: arco(100, 100, 94, 60, a0, a1) }));
       const meio = (a0 + a1) / 2;
       const t = g.appendChild(no('text', { x: 100 + 77 * Math.cos(meio), y: 100 + 77 * Math.sin(meio),
@@ -250,12 +248,17 @@
       topo.className = 'fj-rel-lugar-topo';
       const mini = no('svg', { viewBox: '0 0 50 50', 'aria-hidden': 'true' });
       topo.appendChild(mini);
-      const pedacos = [0, 1, 2, 3].map(i => mini.appendChild(no('path', {
-        d: arco(25, 25, 22, 0, -Math.PI / 2 + i * Math.PI / 2 + 0.06, -Math.PI / 2 + (i + 1) * Math.PI / 2 - 0.06)
+      const q = Math.max(l.passos.length, 1), fatia = 2 * Math.PI / q;
+      const pedacos = l.passos.map((_, i) => mini.appendChild(no('path', {
+        d: arco(25, 25, 22, 0, -Math.PI / 2 + i * fatia + 0.06, -Math.PI / 2 + (i + 1) * fatia - 0.06)
       })));
       const titulo = topo.appendChild(document.createElement('a'));
       titulo.href = l.href || `../${l.parte}/`;
       titulo.textContent = l.nome;
+      const botoes = art.appendChild(document.createElement('p'));
+      botoes.className = 'fj-rel-botoes fj-rel-lugar-botoes';
+      botoes.innerHTML = '<button type="button" class="md-button fj-rel-voltar">−</button>' +
+        '<button type="button" class="md-button md-button--primary fj-rel-avancar">Avançar +</button>';
       const lista = art.appendChild(document.createElement('ol'));
       const itens = l.passos.map((passo, i) => {
         const li = lista.appendChild(document.createElement('li'));
@@ -263,7 +266,7 @@
         li.setAttribute('role', 'button');
         const quando = li.appendChild(document.createElement('span'));
         quando.className = 'fj-rel-quando';
-        quando.textContent = passo.marca ? `Marca ${passo.marca}` + (passo.dono ? `, se ${passo.dono} tomou` : '') : '';
+        quando.textContent = passo.marca ? `Até a marca ${passo.marca}` + (passo.dono ? `, se ${passo.dono} tomou` : '') : '';
         li.appendChild(document.createTextNode(passo.texto));
         const chave = `${l.parte}:${i}`;
         const escolher = () => {
@@ -274,8 +277,33 @@
         li.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolher(); } });
         return li;
       });
-      return { l, art, pedacos, itens };
+      const c = { l, art, pedacos, itens, menos: botoes.firstChild, mais: botoes.lastChild };
+      c.mais.addEventListener('click', () => {
+        const i = l.passos.findIndex((_, k) => !estadoPasso(l, k).feito && !estadoPasso(l, k).fora);
+        if (i < 0) return;
+        estado.lugares[l.parte] = i + 1;
+        guardar(); atualizar();
+      });
+      c.menos.addEventListener('click', () => {
+        let j = (estado.lugares[l.parte] || 0) - 1;
+        while (j >= 0 && (estadoPasso(l, j).peloGrande || estadoPasso(l, j).fora)) j--;
+        estado.lugares[l.parte] = Math.max(0, j);
+        guardar(); atualizar();
+      });
+      return c;
     });
+
+    /* Um passo acontece se você avançou o lugar até ele, ou se o relógio grande chegou na marca dele */
+    function estadoPasso(l, i) {
+      const passo = l.passos[i];
+      const parado = !!estado.parados[`${l.parte}:${i}`];
+      const outroDono = !!passo.dono && !!estado.tomou && estado.tomou !== passo.dono;
+      const donoOk = !passo.dono || estado.tomou === passo.dono;
+      const peloGrande = !!passo.marca && passo.marca <= estado.marca && donoOk;
+      const naMao = i < (estado.lugares[l.parte] || 0) && donoOk;
+      const fora = parado || outroDono;
+      return { parado, outroDono, peloGrande, fora, feito: (peloGrande || naMao) && !fora };
+    }
 
     function atualizar() {
       const n = estado.marca;
@@ -284,11 +312,11 @@
         g.classList.toggle('fj-rel-ultima', i === n - 1);
       });
       centro.textContent = n ? `Marca ${n}` : 'Início';
-      centroMes.textContent = n ? mesDe(n) : 'nada marcado';
+      centroMes.textContent = n ? `de 12` : 'nada marcado';
       const era = n ? dados.eras[eraDe(n)] : null;
-      caixa.querySelector('.fj-rel-marca-atual').textContent = n ? `Marca ${n} de 12 · ${mesDe(n)}` : 'Nenhuma marca ainda';
+      caixa.querySelector('.fj-rel-marca-atual').textContent = n ? `Marca ${n} de 12` : 'Nenhuma marca ainda';
       caixa.querySelector('.fj-rel-era').textContent = era ? `Era ${eraDe(n) + 1}: ${era.nome}` :
-        `A marca 1 cai em ${mesDe(1)}.`;
+        'Marque quando o mundo deve andar.';
       const proxima = Math.min(12, n + 1);
       const ir = caixa.querySelector('.fj-rel-ir');
       ir.innerHTML = '';
@@ -316,13 +344,11 @@
         botao.textContent = este ? 'Foi este ✓' : 'Foi este';
         botao.setAttribute('aria-pressed', este);
       });
-      cartoes.forEach(({ l, art, pedacos, itens }) => {
-        let proximo = -1, feitos = 0;
+      cartoes.forEach(({ l, art, pedacos, itens, menos, mais }) => {
+        let proximo = -1, feitos = 0, naMao = false;
         l.passos.forEach((passo, i) => {
-          const parado = !!estado.parados[`${l.parte}:${i}`];
-          const outroDono = !!passo.dono && !!estado.tomou && estado.tomou !== passo.dono;
-          const chegou = passo.marca && passo.marca <= n && (!passo.dono || estado.tomou === passo.dono);
-          const feito = chegou && !parado && !outroDono;
+          const { parado, outroDono, feito, peloGrande } = estadoPasso(l, i);
+          if (feito && !peloGrande) naMao = true;
           if (feito) feitos++;
           if (!feito && !parado && !outroDono && proximo < 0) proximo = i;
           const li = itens[i];
@@ -334,6 +360,8 @@
         });
         itens.forEach((li, i) => li.classList.toggle('fj-rel-proximo', i === proximo));
         art.classList.toggle('fj-rel-fim', feitos === l.passos.length);
+        mais.disabled = proximo < 0;
+        menos.disabled = !naMao;
       });
     }
 
@@ -347,14 +375,14 @@
       const codigo = window.prompt('Cole o código do outro aparelho:');
       if (!codigo) return;
       try {
-        estado = Object.assign({ marca: 0, parados: {}, tomou: null },
-          JSON.parse(decodeURIComponent(escape(atob(codigo.trim())))));
+        estado = Object.assign(VAZIO(), JSON.parse(decodeURIComponent(escape(atob(codigo.trim())))));
+        estado.lugares = estado.lugares || {};
         guardar(); atualizar(); msg.textContent = 'Relógio carregado.';
       } catch (e) { msg.textContent = 'Esse código não funcionou.'; }
     });
     caixa.querySelector('.fj-rel-zerar').addEventListener('click', () => {
       if (!window.confirm('Zerar o relógio, os eventos parados e os relógios dos lugares?')) return;
-      estado = { marca: 0, parados: {}, tomou: null };
+      estado = VAZIO();
       guardar(); atualizar(); msg.textContent = 'Zerado.';
     });
     atualizar();
