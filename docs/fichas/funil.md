@@ -9,7 +9,6 @@ Uma página A4 com quatro personagens de nível 0 para O Funil (veja O Mestre). 
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-funil.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-funil.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-funil.pdf" title="Ficha de Funil (PDF)"></iframe>

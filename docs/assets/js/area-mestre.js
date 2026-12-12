@@ -797,7 +797,7 @@
 
     function mostrarConteudo(html) {
       const pdf = raiz.dataset.pdf;
-      raiz.innerHTML = (pdf ? `<p class="fj-baixar-linha"><button type="button" class="md-button fj-baixar">Baixar PDF para imprimir</button>
+      raiz.innerHTML = (pdf ? `<p class="fj-baixar-linha"><button type="button" class="md-button md-button--primary fj-baixar">Abrir para imprimir</button>
           <span class="fj-baixar-msg" role="status"></span></p>` : '') +
         `<div class="fj-area-conteudo">${html}</div>`;
       raiz.querySelectorAll('.fj-teia').forEach(desenharTeia);
@@ -805,20 +805,22 @@
       if (pdf) {
         const botao = raiz.querySelector('.fj-baixar');
         const msg = raiz.querySelector('.fj-baixar-msg');
+        let aberto = null;
         botao.addEventListener('click', async () => {
-          msg.textContent = 'Preparando…';
+          // abre a aba já no clique (senão o navegador bloqueia) e põe o PDF nela quando estiver pronto
+          const aba = window.open('', '_blank');
+          if (aba) aba.document.title = 'Abrindo o PDF…';
+          msg.textContent = 'Abrindo…';
           try {
-            const bytes = await decifrarBytes(null, pdf);
-            const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = pdf;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            if (!aberto) {
+              const bytes = await decifrarBytes(null, pdf);
+              aberto = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+            }
+            if (aba) aba.location.href = aberto;
+            else window.location.href = aberto;
             msg.textContent = '';
           } catch (e) {
+            if (aba) aba.close();
             msg.textContent = 'Não consegui abrir o PDF.';
           }
         });

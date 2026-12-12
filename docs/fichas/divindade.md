@@ -9,7 +9,6 @@ Uma folha A4, frente e verso, para quem segue uma divindade. Na frente você ano
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-divindade.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-divindade.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-divindade.pdf" title="Ficha de Divindade (PDF)"></iframe>

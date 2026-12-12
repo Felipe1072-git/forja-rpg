@@ -9,7 +9,6 @@ Três páginas A4 para o Mestre deixar na mesa, com todas as regras e tabelas de
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-tesouros.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-tesouros.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-tesouros.pdf" title="Tabelas de Tesouro (PDF)"></iframe>

@@ -9,7 +9,6 @@ Uma página A4 com o passo a passo para criar um personagem do zero ao nível 1:
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/guia-criacao.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/guia-criacao.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/guia-criacao.pdf" title="Criação de Personagem (PDF)"></iframe>

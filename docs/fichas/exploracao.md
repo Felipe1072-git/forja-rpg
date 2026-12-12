@@ -9,7 +9,6 @@ Uma página A4 para o Mestre acompanhar a exploração de uma masmorra (veja Exp
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-exploracao.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-exploracao.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-exploracao.pdf" title="Ficha de Exploração (PDF)"></iframe>

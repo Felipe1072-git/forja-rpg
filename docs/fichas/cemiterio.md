@@ -9,7 +9,6 @@ Uma folha A4, frente e verso, para a mesa enterrar os mortos do Funil (veja Mest
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-cemiterio.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-cemiterio.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-cemiterio.pdf" title="Cemitério do Funil (PDF)"></iframe>

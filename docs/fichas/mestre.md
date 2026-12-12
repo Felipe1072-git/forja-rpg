@@ -9,7 +9,6 @@ Uma página A4 para ficar ao lado do Mestre, no lugar de um escudo: CDs, explora
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/referencia-mestre.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/referencia-mestre.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/referencia-mestre.pdf" title="Referência do Mestre (PDF)"></iframe>

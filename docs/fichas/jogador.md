@@ -9,7 +9,6 @@ Uma página A4 com as regras que mais aparecem na mesa: testes, turno, ataque, M
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/referencia-jogador.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/referencia-jogador.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/referencia-jogador.pdf" title="Referência do Jogador (PDF)"></iframe>

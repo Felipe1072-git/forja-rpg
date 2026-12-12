@@ -9,7 +9,6 @@ Uma folha A4, frente e verso, para o grupo preencher junto antes de agir. Na fre
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-plano.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-plano.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-plano.pdf" title="O Plano (PDF)"></iframe>

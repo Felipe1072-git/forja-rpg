@@ -9,7 +9,6 @@ Uma folha A4, frente e verso, para o jogador criar a história do personagem. Na
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-quem-e-voce.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-quem-e-voce.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-quem-e-voce.pdf" title="Ficha Quem É Você? (PDF)"></iframe>

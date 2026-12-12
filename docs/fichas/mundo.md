@@ -9,7 +9,6 @@ Uma página A4 para o grupo criar o mundo junto na primeira sessão, antes dos p
 
 <div class="fj-pdf-acoes">
 <a class="md-button md-button--primary" href="../../assets/fichas/ficha-mundo.pdf" target="_blank" rel="noopener">Abrir para imprimir</a>
-<a class="md-button" href="../../assets/fichas/ficha-mundo.pdf" download>Baixar PDF</a>
 </div>
 
 <iframe class="fj-pdf" src="../../assets/fichas/ficha-mundo.pdf" title="Ficha de Mundo (PDF)"></iframe>
